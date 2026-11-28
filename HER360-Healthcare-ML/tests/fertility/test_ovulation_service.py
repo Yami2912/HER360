@@ -70,6 +70,7 @@ def test_confirmed_pcos_adds_limitation_but_changes_nothing_else():
     base, pcos = call(), call(pcos_diagnosis_status="confirmed")
     assert "PCOS_NOT_MODELLED" in codes(pcos)
     assert pcos["result"]["estimated_ovulation_day"] == base["result"]["estimated_ovulation_day"]
+    assert base["result"]["confidence_label"] == "moderate" and pcos["result"]["confidence_label"] == "low"
 
 
 def test_future_period_date_is_error():
@@ -110,3 +111,58 @@ def test_real_artefact_loads_if_present():
         pytest.skip("artefact not present")
     a = svc.load_artefact(p)
     assert a["approach"] == "calendar_offset" and -20 < a["offset_days"] < -5
+
+
+# ---------------- paused states, regularity and reliability (added in step 8b) ----------
+PAUSED = ["active_pregnancy", "loss_confirmed", "postpartum"]
+
+
+@pytest.mark.parametrize("state", PAUSED)
+def test_paused_states_return_no_estimate_and_neutral_text(state):
+    r = call(reproductive_state=state)
+    assert r["status"] == "paused" and r["data_quality"] == "not_applicable"
+    assert r["result"]["estimated_ovulation_day"] is None and r["result"]["estimated_ovulation_date"] is None
+    assert r["result"]["range_start_day"] is None
+    assert codes(r) == ["PAUSED"]
+    text = json.dumps(r).lower()
+    for word in ["loss", "pregnan", "postpartum", "miscarriage"]:
+        assert word not in text          # the reason must never be exposed
+
+
+@pytest.mark.parametrize("state", PAUSED)
+def test_paused_takes_precedence_over_other_checks(state):
+    r = call(reproductive_state=state, last_period_date="2026-12-31", previous_cycle_lengths=[])
+    assert r["status"] == "paused"
+
+
+@pytest.mark.parametrize("state", [None, "cycle_tracking", "unknown"])
+def test_default_and_unknown_state_still_estimate(state):
+    kw = {} if state is None else {"reproductive_state": state}
+    assert call(**kw)["status"] == "success"
+
+
+def test_invalid_state_is_error():
+    assert call(reproductive_state="expecting")["status"] == "error"
+
+
+def test_irregular_cycles_cap_confidence():
+    r = call(cycle_regularity="irregular")
+    assert r["result"]["confidence_label"] == "low" and "IRREGULAR_CYCLES_REPORTED" in codes(r)
+
+
+def test_regular_cycles_do_not_change_confidence():
+    assert call(cycle_regularity="regular")["result"]["confidence_label"] == "moderate"
+
+
+@pytest.mark.parametrize("kw", [{"cycle_regularity": "insufficient_history"}, {"menstrual_history_reliable": False}])
+def test_unreliable_menstrual_history_caps_confidence(kw):
+    r = call(**kw)
+    assert r["result"]["confidence_label"] == "low" and "MENSTRUAL_HISTORY_UNRELIABLE" in codes(r)
+
+
+def test_menstrual_history_reliable_true_changes_nothing():
+    assert call(menstrual_history_reliable=True)["result"]["confidence_label"] == "moderate"
+
+
+def test_invalid_regularity_value_is_error():
+    assert call(cycle_regularity="sometimes")["status"] == "error"

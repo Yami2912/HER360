@@ -30,6 +30,8 @@ VALID_MIN_LEN, VALID_MAX_LEN = 15, 60
 # roughly doubled the average error of the calendar rule. PROJECT convention, to be reviewed.
 HIGH_VARIATION_DAYS = 8
 N_LAGS = 3
+# States in which cycle-based estimates are paused. The reason is never shown to the user or returned.
+PAUSED_STATES = {"active_pregnancy", "loss_confirmed", "postpartum"}
 IST = timezone(timedelta(hours=5, minutes=30))
 
 
@@ -62,6 +64,12 @@ def predict_ovulation(payload, artefact=None, today=None):
                          warnings=[Warning_(code="INVALID_INPUT",
                                             message="Input could not be read. Check these fields: " + ", ".join(fields))],
                          user_id=(payload or {}).get("user_id") if isinstance(payload, dict) else None)
+
+    # 1b. safety: in these states no estimate is produced. Neutral wording; the reason is never exposed.
+    if req.reproductive_state in PAUSED_STATES:
+        return _envelope("paused", "not_applicable", user_id=req.user_id,
+                         result=OvulationResult(cycle_type_used="not_applicable", model_version=mv),
+                         warnings=[Warning_(code="PAUSED", message="Cycle-based estimates are paused.")])
 
     warnings = []
     if req.last_period_date > today:
@@ -104,6 +112,16 @@ def predict_ovulation(payload, artefact=None, today=None):
     missing = [] if quality == "sufficient" else [f"{N_LAGS - len(lengths)} more completed cycle length(s) for a more reliable estimate"]
 
     low_conf = quality == "limited"
+    if req.pcos_diagnosis_status == "confirmed":
+        low_conf = True            # the data behind this estimate cannot validate PCOS-related cycles
+    if req.cycle_regularity == "irregular":
+        low_conf = True
+        warnings.append(Warning_(code="IRREGULAR_CYCLES_REPORTED",
+                                 message="Your cycles are recorded as irregular, so this estimate is less reliable."))
+    if req.cycle_regularity == "insufficient_history" or req.menstrual_history_reliable is False:
+        low_conf = True
+        warnings.append(Warning_(code="MENSTRUAL_HISTORY_UNRELIABLE",
+                                 message="Your cycle history is not yet reliable enough, so this estimate is less reliable."))
     if len(lengths) >= 2 and (max(lengths) - min(lengths)) >= HIGH_VARIATION_DAYS:
         low_conf = True
         warnings.append(Warning_(code="HIGH_CYCLE_VARIATION",
