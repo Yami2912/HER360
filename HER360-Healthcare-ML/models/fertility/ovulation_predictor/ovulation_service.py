@@ -31,7 +31,7 @@ VALID_MIN_LEN, VALID_MAX_LEN = 15, 60
 HIGH_VARIATION_DAYS = 8
 N_LAGS = 3
 # States in which cycle-based estimates are paused. The reason is never shown to the user or returned.
-PAUSED_STATES = {"active_pregnancy", "loss_confirmed", "postpartum"}
+PAUSED_STATES = {"active_pregnancy", "loss_confirmed", "postpartum", "paused"}   # 'paused' = generic signal, no reason
 IST = timezone(timedelta(hours=5, minutes=30))
 
 

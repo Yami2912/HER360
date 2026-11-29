@@ -17,7 +17,7 @@ class OvulationRequest(BaseModel):
     # MOCK ordering assumption: chronological, MOST RECENT LAST. Confirm with teammate.
     pcos_diagnosis_status: Optional[Literal["confirmed", "not_diagnosed", "unknown"]] = None
     # MOCK enum. A confirmed diagnosis must stay distinct from any predicted PCOS risk.
-    reproductive_state: Literal["cycle_tracking", "active_pregnancy", "loss_confirmed", "postpartum", "unknown"] = "cycle_tracking"
+    reproductive_state: Literal["cycle_tracking", "active_pregnancy", "loss_confirmed", "postpartum", "unknown", "paused"] = "cycle_tracking"
     # PROPOSED shared enum (to agree with teammate). loss_confirmed is only ever set by the user's explicit confirmation.
     cycle_regularity: Optional[Literal["regular", "irregular", "insufficient_history"]] = None
     # MOCK: owned by the Menstrual module (FIGO-based). Fertility reads it and never redefines it.

@@ -166,3 +166,9 @@ def test_menstrual_history_reliable_true_changes_nothing():
 
 def test_invalid_regularity_value_is_error():
     assert call(cycle_regularity="sometimes")["status"] == "error"
+
+
+def test_generic_paused_state_pauses():
+    r = call(reproductive_state="paused")
+    assert r["status"] == "paused" and r["result"]["estimated_ovulation_day"] is None
+    assert codes(r) == ["PAUSED"]
