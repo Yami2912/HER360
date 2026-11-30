@@ -1,3 +1,6 @@
+from database import Base, engine
+import models  # noqa: F401
+from db_routes import router as db_router
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -16,6 +19,8 @@ services_store = {}
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    Base.metadata.create_all(bind=engine)
+    app.include_router(db_router)
     # Load MiniLM once and share across Feature A and Feature B
     embed_model = SentenceTransformer("all-MiniLM-L6-v2")
     services_store["career"] = CareerRecommenderService(embed_model)
