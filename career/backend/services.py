@@ -1,13 +1,19 @@
 import json
 import re
 from pathlib import Path
-from typing import Dict, List
+from typing import Dict, List, Optional
 
 import numpy as np
 import pandas as pd
 from sentence_transformers import SentenceTransformer
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
+
+from synergy import (
+    CrossModuleContext,
+    evaluate_career_synergy,
+    evaluate_rights_synergy,
+)
 
 DATA_DIR = Path(__file__).resolve().parent / "data"
 
@@ -159,6 +165,7 @@ class CareerRecommenderService:
         work_mode: str = "Flexible / Remote",
         weekly_hours: int = 8,
         top_k: int = 3,
+        cross_module_context: Optional[CrossModuleContext] = None,
     ) -> dict:
         profile_text = self._profile_to_text(summary_text, core_skills, software_tools)
 
@@ -239,13 +246,31 @@ class CareerRecommenderService:
                 "top_hot_tech_to_learn": missing_hot_tools[:5],
                 "related_transitions": self.occ_related_map.get(code, []),
             }
-            item["restart_roadmap"] = self._build_roadmap(item, work_mode, weekly_hours)
             recommendations.append(item)
+
+        # Evaluate Cross-Module Synergy (Healthcare pace + Finance budget/runway)
+        synergy_report = None
+        effective_hours = weekly_hours
+        if recommendations:
+            top_rec = recommendations[0]
+            synergy_report = evaluate_career_synergy(
+                top_role_title=top_rec["title"],
+                onet_soc_code=top_rec["onet_soc_code"],
+                requested_weekly_hours=weekly_hours,
+                missing_skills=top_rec["priority_skill_gaps"],
+                missing_hot_tech=top_rec["top_hot_tech_to_learn"],
+                context=cross_module_context,
+            )
+            effective_hours = synergy_report["effective_weekly_hours"]
+
+        for item in recommendations:
+            item["restart_roadmap"] = self._build_roadmap(item, work_mode, effective_hours)
 
         return {
             "model_version": "HER360-FeatureA-Hybrid-v1",
             "weights": {"semantic": a, "skills": b, "tfidf": g, "preference": d},
             "recommendations": recommendations,
+            "synergy": synergy_report,
         }
 
 
@@ -290,6 +315,7 @@ class WorkplaceRightsService:
                 ),
                 "citations": [],
                 "disclaimer": LEGAL_DISCLAIMER,
+                "cross_module_actions": [],
             }
 
         citations = []
@@ -308,6 +334,8 @@ class WorkplaceRightsService:
                     "similarity_score": round(float(scores[idx]), 4),
                 })
 
+        cross_module_actions = evaluate_rights_synergy(citations)
+
         return {
             "query": query,
             "status": "ANSWERED",
@@ -315,4 +343,5 @@ class WorkplaceRightsService:
             "answer": " ".join(answer_parts),
             "citations": citations,
             "disclaimer": LEGAL_DISCLAIMER,
+            "cross_module_actions": cross_module_actions,
         }

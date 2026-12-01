@@ -1,11 +1,11 @@
-from database import Base, engine
-import models  # noqa: F401
-from db_routes import router as db_router
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from sentence_transformers import SentenceTransformer
 
+from database import Base, engine
+import models  # noqa: F401
+from db_routes import router as db_router
 from schemas import (
     CareerRecommendRequest,
     CareerRecommendResponse,
@@ -72,6 +72,7 @@ def recommend_careers(payload: CareerRecommendRequest):
             work_mode=payload.work_mode,
             weekly_hours=payload.weekly_hours,
             top_k=payload.top_k,
+            cross_module_context=payload.cross_module_context,
         )
     except Exception as exc:
         raise HTTPException(status_code=500, detail=str(exc))

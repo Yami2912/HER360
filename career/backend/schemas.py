@@ -1,5 +1,7 @@
-from typing import List, Optional
+from typing import Any, Dict, List, Optional
 from pydantic import BaseModel, Field
+
+from synergy import CrossModuleContext
 
 
 # --- Feature A: Career Re-entry & Skill-Transfer ---
@@ -24,6 +26,10 @@ class CareerRecommendRequest(BaseModel):
     work_mode: str = Field(default="Flexible / Remote")
     weekly_hours: int = Field(default=8, ge=1, le=40)
     top_k: int = Field(default=3, ge=1, le=10)
+    cross_module_context: Optional[CrossModuleContext] = Field(
+        default=None,
+        description="Optional wellness and financial context from HER360 Healthcare and Finance modules."
+    )
 
 
 class RoadmapPhase(BaseModel):
@@ -55,6 +61,10 @@ class CareerRecommendResponse(BaseModel):
     model_version: str
     weights: dict
     recommendations: List[CareerRecommendationItem]
+    synergy: Optional[Dict[str, Any]] = Field(
+        default=None,
+        description="Cross-module Healthcare pace adaptation, Finance budget track, and runway handoff."
+    )
 
 
 # --- Feature B: Workplace Rights Assistant (India) ---
@@ -80,3 +90,7 @@ class RightsQueryResponse(BaseModel):
     answer: str
     citations: List[LegalCitation]
     disclaimer: str
+    cross_module_actions: List[Dict[str, str]] = Field(
+        default_factory=list,
+        description="Action cards linking retrieved legal provisions to HER360 Finance or Healthcare."
+    )
