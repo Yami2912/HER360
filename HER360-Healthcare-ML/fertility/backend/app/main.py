@@ -2,7 +2,7 @@ from fastapi import FastAPI
 
 from app.config import settings
 from app.database import Base, engine
-from app.models import partner, permission, shared_activity  # noqa: F401
+from app.models import mental_health, partner, permission, shared_activity  # noqa: F401
 from app.routes.mental_health import router as mental_health_router
 from app.routes.partner import router as partner_router
 

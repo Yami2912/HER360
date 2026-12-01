@@ -97,35 +97,64 @@ def test_mood_trend_and_non_recovery_feedback_rule(engine: MentalHealthSupportEn
     assert fb["next_action"] == "adjust_plan_and_offer_professional_support_if_needed"
 
 
-def test_mental_health_fastapi_routes():
-    client = TestClient(app)
+def test_mental_health_fastapi_routes_and_db_persistence():
+    with TestClient(app) as client:
+        plan_res = client.post(
+            "/mental-health/support-plan",
+            headers={"X-User-Id": "USR_001"},
+            json={
+                "user_text": "I feel drained from exams and lack of sleep.",
+                "stress_intensity_0_10": 6,
+                "sleep_duration_hours": 5.5,
+            },
+        )
+        assert plan_res.status_code == 200
+        body = plan_res.json()
+        assert body["plan_record_id"] >= 1
+        assert body["support_response"]["independent_of_fertility_module"] is True
+        assert body["support_response"]["private_by_default"] is True
 
-    plan_res = client.post(
-        "/mental-health/support-plan",
-        headers={"X-User-Id": "USR_001"},
-        json={
-            "user_text": "I feel drained from exams and lack of sleep.",
-            "stress_intensity_0_10": 6,
-            "sleep_duration_hours": 5.5,
-        },
-    )
-    assert plan_res.status_code == 200
-    body = plan_res.json()
-    assert body["support_response"]["independent_of_fertility_module"] is True
-    assert body["support_response"]["private_by_default"] is True
+        urgent_res = client.post(
+            "/mental-health/support-plan",
+            headers={"X-User-Id": "USR_002"},
+            json={
+                "user_text": "I can't go on anymore and feel like hurting myself.",
+                "self_harm_thoughts_indicator": True,
+            },
+        )
+        assert urgent_res.status_code == 200
+        assert urgent_res.json()["support_response"]["mode"] == "urgent_safety_escalation"
+        assert urgent_res.json()["support_response"]["wellness_plan"] == []
 
-    urgent_res = client.post(
-        "/mental-health/support-plan",
-        headers={"X-User-Id": "USR_002"},
-        json={
-            "user_text": "I can't go on anymore and feel like hurting myself.",
-            "self_harm_thoughts_indicator": True,
-        },
-    )
-    assert urgent_res.status_code == 200
-    assert urgent_res.json()["support_response"]["mode"] == "urgent_safety_escalation"
-    assert urgent_res.json()["support_response"]["wellness_plan"] == []
+        c_res = client.post(
+            "/mental-health/checkins",
+            headers={"X-User-Id": "USR_PYTEST_ISO"},
+            json={
+                "user_text": "Steady day, practiced breathing exercises.",
+                "mood_rating_0_10": 7,
+                "stress_intensity_0_10": 4,
+                "sleep_duration_hours": 7.5,
+            },
+        )
+        assert c_res.status_code == 200
+        assert c_res.json()["private_by_default"] is True
 
-    trends_res = client.get("/mental-health/trends/USR_001")
-    assert trends_res.status_code == 200
-    assert trends_res.json()["mood_trend"]["checkin_count"] == 5
+        f_res = client.post(
+            "/mental-health/feedback",
+            headers={"X-User-Id": "USR_PYTEST_ISO"},
+            json={
+                "intervention_id": "INT_001",
+                "completion_status": "completed",
+                "helpfulness_rating_1_5": 4,
+                "continued_support_required": True,
+            },
+        )
+        assert f_res.status_code == 200
+        assert f_res.json()["next_action"] == "adjust_plan_and_offer_professional_support_if_needed"
+
+        trends_res = client.get("/mental-health/trends/USR_PYTEST_ISO")
+        assert trends_res.status_code == 200
+        t_body = trends_res.json()
+        assert t_body["mood_trend"]["persisted_checkin_count"] >= 1
+        assert t_body["feedback_adjustment"]["persisted_feedback_count"] >= 1
+        assert t_body["feedback_adjustment"]["next_action"] == "adjust_plan_and_offer_professional_support_if_needed"
