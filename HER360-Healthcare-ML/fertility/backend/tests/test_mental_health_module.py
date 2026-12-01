@@ -1,6 +1,8 @@
 from pathlib import Path
+from fastapi.testclient import TestClient
 import pytest
 
+from app.main import app
 from app.services.mental_health.mental_health_nlp import MentalHealthTextAnalyzer
 from app.services.mental_health.mental_health_support import (
     MentalHealthSupportEngine,
@@ -93,3 +95,37 @@ def test_mood_trend_and_non_recovery_feedback_rule(engine: MentalHealthSupportEn
     fb = engine.evaluate_feedback_adjustment("USR_001")
     assert fb["persisting_support_need"] is True
     assert fb["next_action"] == "adjust_plan_and_offer_professional_support_if_needed"
+
+
+def test_mental_health_fastapi_routes():
+    client = TestClient(app)
+
+    plan_res = client.post(
+        "/mental-health/support-plan",
+        headers={"X-User-Id": "USR_001"},
+        json={
+            "user_text": "I feel drained from exams and lack of sleep.",
+            "stress_intensity_0_10": 6,
+            "sleep_duration_hours": 5.5,
+        },
+    )
+    assert plan_res.status_code == 200
+    body = plan_res.json()
+    assert body["support_response"]["independent_of_fertility_module"] is True
+    assert body["support_response"]["private_by_default"] is True
+
+    urgent_res = client.post(
+        "/mental-health/support-plan",
+        headers={"X-User-Id": "USR_002"},
+        json={
+            "user_text": "I can't go on anymore and feel like hurting myself.",
+            "self_harm_thoughts_indicator": True,
+        },
+    )
+    assert urgent_res.status_code == 200
+    assert urgent_res.json()["support_response"]["mode"] == "urgent_safety_escalation"
+    assert urgent_res.json()["support_response"]["wellness_plan"] == []
+
+    trends_res = client.get("/mental-health/trends/USR_001")
+    assert trends_res.status_code == 200
+    assert trends_res.json()["mood_trend"]["checkin_count"] == 5
