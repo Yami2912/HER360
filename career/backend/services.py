@@ -1,7 +1,7 @@
 import json
 import re
 from pathlib import Path
-from typing import Dict, List, Optional
+from typing import Any, Dict, List, Optional
 
 import numpy as np
 import pandas as pd
@@ -54,12 +54,20 @@ class CareerRecommenderService:
         self.tfidf_vectorizer = TfidfVectorizer(stop_words="english", ngram_range=(1, 2), min_df=1)
         self.occ_tfidf_matrix = self.tfidf_vectorizer.fit_transform(self.occ_final["Occupation_Text"])
 
-        # 2. Dense semantic embeddings (MiniLM)
-        self.occ_embeddings = self.embed_model.encode(
-            self.occ_final["Occupation_Text"].tolist(),
-            normalize_embeddings=True,
-            show_progress_bar=False,
-        )
+        # 2. Dense semantic embeddings (MiniLM) — cached on disk for fast startup
+        occ_emb_cache = DATA_DIR / "occ_embeddings.npy"
+        self.occ_embeddings = None
+        if occ_emb_cache.exists():
+            cached_occ = np.load(occ_emb_cache)
+            if cached_occ.shape[0] == len(self.occ_final):
+                self.occ_embeddings = cached_occ
+        if self.occ_embeddings is None:
+            self.occ_embeddings = self.embed_model.encode(
+                self.occ_final["Occupation_Text"].tolist(),
+                normalize_embeddings=True,
+                show_progress_bar=False,
+            )
+            np.save(occ_emb_cache, self.occ_embeddings)
 
         # 3. Weighted 35-skill matrix
         skills_df = self.career_skills_35.copy()
@@ -103,6 +111,24 @@ class CareerRecommenderService:
             .apply(lambda s: [self.occ_titles_map[c] for c in s[:3] if c in self.occ_titles_map])
             .to_dict()
         )
+
+        # 7. Indian labor market localization lookup (NCO-2015, INR CTC, returnships)
+        loc_path = DATA_DIR / "india_localization.json"
+        if loc_path.exists():
+            with open(loc_path, "r", encoding="utf-8") as f:
+                self.india_loc = json.load(f)
+        else:
+            self.india_loc = {"exact_roles": {}, "major_groups": {}, "default": None}
+
+    def _get_india_localization(self, soc_code: str) -> Optional[Dict[str, Any]]:
+        exact = self.india_loc.get("exact_roles", {})
+        if soc_code in exact:
+            return exact[soc_code]
+        major_prefix = soc_code[:2] if soc_code else ""
+        major_groups = self.india_loc.get("major_groups", {})
+        if major_prefix in major_groups:
+            return major_groups[major_prefix]
+        return self.india_loc.get("default")
 
     def _profile_to_text(self, summary_text: str, core_skills: List[str], software_tools: List[str]) -> str:
         return f"{summary_text} Skills: {', '.join(core_skills)}. Tools: {', '.join(software_tools)}."
@@ -245,6 +271,7 @@ class CareerRecommenderService:
                 "matched_tools": matched_tools[:5],
                 "top_hot_tech_to_learn": missing_hot_tools[:5],
                 "related_transitions": self.occ_related_map.get(code, []),
+                "india_context": self._get_india_localization(code),
             }
             recommendations.append(item)
 
@@ -290,11 +317,21 @@ class WorkplaceRightsService:
             self.corpus_df["topic"] + ": " +
             self.corpus_df["text"]
         )
-        self.corpus_embeddings = self.embed_model.encode(
-            self.corpus_df["search_text"].tolist(),
-            normalize_embeddings=True,
-            show_progress_bar=False,
-        )
+
+        # Cached on disk for fast startup
+        corpus_emb_cache = DATA_DIR / "corpus_embeddings.npy"
+        self.corpus_embeddings = None
+        if corpus_emb_cache.exists():
+            cached_corpus = np.load(corpus_emb_cache)
+            if cached_corpus.shape[0] == len(self.corpus_df):
+                self.corpus_embeddings = cached_corpus
+        if self.corpus_embeddings is None:
+            self.corpus_embeddings = self.embed_model.encode(
+                self.corpus_df["search_text"].tolist(),
+                normalize_embeddings=True,
+                show_progress_bar=False,
+            )
+            np.save(corpus_emb_cache, self.corpus_embeddings)
 
     def ask(self, query: str, top_k: int = 2, threshold: float = ABSTENTION_THRESHOLD) -> dict:
         q_emb = self.embed_model.encode([query], normalize_embeddings=True)[0]

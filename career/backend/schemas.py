@@ -45,6 +45,14 @@ class RestartRoadmap(BaseModel):
     Phases: List[RoadmapPhase]
 
 
+class IndiaLocalizationContext(BaseModel):
+    nco_2015_reference: str
+    indian_job_titles: List[str]
+    estimated_reentry_ctc_inr: str
+    indian_returnship_programs: List[str]
+    indian_tools_context: List[str]
+
+
 class CareerRecommendationItem(BaseModel):
     onet_soc_code: str
     title: str
@@ -55,6 +63,10 @@ class CareerRecommendationItem(BaseModel):
     top_hot_tech_to_learn: List[str]
     related_transitions: List[str]
     restart_roadmap: RestartRoadmap
+    india_context: Optional[IndiaLocalizationContext] = Field(
+        default=None,
+        description="Indian labor market localization (NCO-2015 code, local titles, INR CTC range, and returnships)."
+    )
 
 
 class CareerRecommendResponse(BaseModel):
