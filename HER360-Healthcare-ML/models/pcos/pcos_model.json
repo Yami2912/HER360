@@ -1,67 +1,61 @@
 {
+  "model_version": "pcos_lr_6q_v2",
   "features": [
     "age",
-    "bmi",
     "irregular_cycles",
     "weight_gain",
     "excess_hair_growth",
     "skin_darkening",
-    "hair_loss",
-    "pimples",
-    "fast_food",
-    "regular_exercise"
+    "pimples"
   ],
   "fill_values": [
     31.0,
-    24.23822715,
     0.0,
     0.0,
     0.0,
     0.0,
-    0.0,
-    0.0,
-    1.0,
     0.0
   ],
   "mean": [
     31.430683918669132,
-    24.31128466696858,
     0.27726432532347506,
     0.37707948243992606,
     0.2735674676524954,
     0.3068391866913124,
-    0.45286506469500926,
-    0.4898336414048059,
-    0.5157116451016636,
-    0.2476894639556377
+    0.4898336414048059
   ],
   "scale": [
     5.406002456869452,
-    4.052648369545726,
     0.44764809753465196,
     0.4846550797864019,
     0.4457895336307216,
     0.46118206838723286,
-    0.4977733398584082,
-    0.4998966344684808,
-    0.49975308324031315,
-    0.43167046853011215
+    0.4998966344684808
   ],
   "coef": [
-    -0.396322045731211,
-    -0.11919458992198681,
-    0.6128996855338734,
-    0.6020624132310883,
-    0.6275183180647731,
-    0.5918323608669859,
-    -0.09202604052295331,
-    0.4277235144841791,
-    0.34817618740640616,
-    0.12490563851195588
+    -0.3863261271713739,
+    0.607238289916691,
+    0.5820156116932027,
+    0.6361939565449933,
+    0.6703685420586984,
+    0.48499514934992716
   ],
-  "intercept": -1.1485481022598303,
-  "threshold_higher": 0.23035876215489545,
-  "threshold_moderate": 0.06254749184400961,
+  "intercept": -1.1050310747316756,
+  "threshold_higher": 0.23982318171075576,
+  "threshold_moderate": 0.058683937794339704,
   "min_age": 20,
-  "trained_on": "PCOS 541-patient dataset, 10 self-reportable questions"
+  "out_of_fold_auc": 0.876,
+  "answer_rates": {
+    "irregular_cycles": 0.277,
+    "weight_gain": 0.377,
+    "excess_hair_growth": 0.274,
+    "skin_darkening": 0.307,
+    "pimples": 0.49
+  },
+  "trained_on": "PCOS 541-patient dataset (Kerala hospitals), 6 self-reportable questions",
+  "notes": [
+    "Screening hint only, not a diagnosis.",
+    "Age effect reflects the hospital sample; no one under 20 in the data, so ages under 20 are scored as 20.",
+    "Probabilities come from a sample where 32.7% have PCOS: show the band, never the number."
+  ]
 }
