@@ -76,3 +76,33 @@ def test_v2_widens_window_when_biomarker_signal_present():
     reg_span = reg["result"]["range_end_day"] - reg["result"]["range_start_day"]
     wide_span = widened["result"]["range_end_day"] - widened["result"]["range_start_day"]
     assert wide_span > reg_span
+
+
+def test_v2_post_ovulation_bbt_only_widens_further_and_warns():
+    lh_env = predict_ovulation_v2(
+        {
+            "user_id": "u_lh",
+            "last_period_date": date(2026, 11, 1),
+            "previous_cycle_lengths": [26, 38, 29],
+            "cycle_regularity": "irregular",
+            "lh_surge_positive": True,
+        },
+        today=date(2026, 11, 15),
+    )
+    bbt_env = predict_ovulation_v2(
+        {
+            "user_id": "u_bbt",
+            "last_period_date": date(2026, 11, 1),
+            "previous_cycle_lengths": [26, 38, 29],
+            "cycle_regularity": "irregular",
+            "bbt_rise_detected": True,
+        },
+        today=date(2026, 11, 15),
+    )
+    codes = [w["code"] for w in bbt_env["warnings"]]
+    assert "POST_OVULATION_BBT_ONLY" in codes
+    assert bbt_env["result"]["window_widened"] is True
+
+    lh_span = lh_env["result"]["range_end_day"] - lh_env["result"]["range_start_day"]
+    bbt_span = bbt_env["result"]["range_end_day"] - bbt_env["result"]["range_start_day"]
+    assert bbt_span >= lh_span

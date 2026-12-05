@@ -54,19 +54,22 @@ def _envelope(status, quality, result=None, warnings=None, user_id=None):
     ).model_dump(mode="json")
 
 
-def _active_signals(req: OvulationRequestV2):
-    signals = []
+def _classify_signals(req: OvulationRequestV2):
+    pre_ovulation = []
     if req.lh_surge_positive is True:
-        signals.append("lh_surge_positive")
+        pre_ovulation.append("lh_surge_positive")
     if req.cervical_mucus_peak is True:
-        signals.append("cervical_mucus_peak")
+        pre_ovulation.append("cervical_mucus_peak")
+
+    post_ovulation = []
     if req.bbt_rise_detected is True:
-        signals.append("bbt_rise_detected")
-    return signals
+        post_ovulation.append("bbt_rise_detected")
+
+    return pre_ovulation, post_ovulation
 
 
 def predict_ovulation_v2(payload, artefact=None, today=None):
-    """Confidence-gated ovulation estimation with multi-signal widening and abstention."""
+    """Confidence-gated ovulation estimation with pre/post-ovulation signal handling."""
     artefact = artefact or load_artefact()
     today = today or date.today()
     mv = artefact["model_version"]
@@ -162,7 +165,8 @@ def predict_ovulation_v2(payload, artefact=None, today=None):
         or req.pcos_diagnosis_status == "confirmed"
         or has_high_var
     )
-    signals = _active_signals(req)
+    pre_signals, post_signals = _classify_signals(req)
+    signals = pre_signals + post_signals
 
     # Tier 3: Abstain when irregular/high-variation cycle has no supporting physiological signals
     if is_irregular_context and not signals:
@@ -196,12 +200,29 @@ def predict_ovulation_v2(payload, artefact=None, today=None):
             warnings=warnings,
         )
 
-    # Tier 1 / Tier 2: Calendar estimate (widened window if irregular/high-variation with signals)
+    # Tier 1 / Tier 2: Calendar estimate with distinct pre- vs post-ovulation signal widening
     mean_len = sum(lengths) / len(lengths)
     est = mean_len + artefact["offset_days"]
     base_half = artefact["interval_half_width_days"]
-    widen = is_irregular_context and bool(signals)
-    half = base_half * 1.5 if widen else base_half
+
+    widen = False
+    half = base_half
+    if is_irregular_context and signals:
+        widen = True
+        if pre_signals:
+            half = base_half * 1.5
+        else:
+            # Post-ovulation BBT rise alone in an irregular/high-variation context uses a wider window
+            half = base_half * 1.8
+            warnings.append(
+                WarningV2(
+                    code="POST_OVULATION_BBT_ONLY",
+                    message=(
+                        "Only a BBT temperature rise was reported; ovulation may have already passed "
+                        "and the estimate window is widened."
+                    ),
+                )
+            )
 
     day = max(1, round(est))
     lo, hi = max(1, round(est - half)), max(1, round(est + half))
