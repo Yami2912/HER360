@@ -1,0 +1,23 @@
+question_set,model,auc,auc_sd,healthy_flagged_at_85_recall,brier,wrong_direction,exercise_effect,auc_vs_lr,rounds_better_than_lr
+10 questions,logistic_regression (chosen),0.8799,0.0025,0.2409,0.1199,"bmi, hair_loss",0.0343,0.0,0.0
+10 questions,decision_tree,0.829,0.0057,0.3527,0.1496,none,0.0,-0.0509,0.0
+10 questions,random_forest,0.8855,0.0018,0.2305,0.123,none,0.0531,0.0056,0.9
+10 questions,extra_trees,0.8883,0.0021,0.2236,0.1215,none,0.0664,0.0084,1.0
+10 questions,gradient_boosting,0.8677,0.0061,0.2588,0.1311,none,0.0427,-0.0122,0.0
+10 questions,svm_rbf,0.8711,0.0054,0.2418,0.1238,bmi,0.0048,-0.0088,0.1
+10 questions,knn,0.8977,0.0028,0.2442,0.1156,none,0.07,0.0178,1.0
+10 questions,naive_bayes,0.8776,0.0008,0.2541,0.1408,none,0.0263,-0.0023,0.2
+10 questions,mlp_neural_net,0.8195,0.0164,0.4118,0.1791,skin_darkening,0.0684,-0.0604,0.0
+10 questions,xgboost,0.8644,0.0054,0.2885,0.1335,hair_loss,0.0433,-0.0155,0.0
+10 questions,lightgbm,0.8613,0.0053,0.2871,0.1357,none,0.0509,-0.0185,0.0
+8 questions (no lifestyle),logistic_regression (chosen),0.8782,0.0022,0.2407,0.1191,"bmi, hair_loss",,0.0,0.0
+8 questions (no lifestyle),decision_tree,0.8302,0.0043,0.3415,0.1487,none,,-0.0481,0.0
+8 questions (no lifestyle),random_forest,0.8739,0.0027,0.2525,0.1267,none,,-0.0044,0.2
+8 questions (no lifestyle),extra_trees,0.8701,0.0034,0.239,0.1256,none,,-0.0082,0.0
+8 questions (no lifestyle),gradient_boosting,0.8601,0.0053,0.256,0.1334,none,,-0.0181,0.0
+8 questions (no lifestyle),svm_rbf,0.843,0.0086,0.3187,0.1277,bmi,,-0.0352,0.0
+8 questions (no lifestyle),knn,0.8677,0.0032,0.3591,0.1248,none,,-0.0105,0.0
+8 questions (no lifestyle),naive_bayes,0.8741,0.001,0.2728,0.1367,none,,-0.0042,0.0
+8 questions (no lifestyle),mlp_neural_net,0.7993,0.0146,0.4486,0.184,none,,-0.0789,0.0
+8 questions (no lifestyle),xgboost,0.8549,0.0042,0.2832,0.1378,none,,-0.0233,0.0
+8 questions (no lifestyle),lightgbm,0.8541,0.0038,0.2813,0.1389,none,,-0.0241,0.0
