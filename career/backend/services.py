@@ -18,7 +18,16 @@ from synergy import (
 DATA_DIR = Path(__file__).resolve().parent / "data"
 
 LOCKED_WEIGHTS = (0.5, 0.2, 0.2, 0.1)  # (semantic, skill, tfidf, preference)
-ABSTENTION_THRESHOLD = 0.44
+ABSTENTION_THRESHOLD = 0.50
+
+# Jurisdictional scope guard: immediately abstain on non-Indian statutory queries
+FOREIGN_JURISDICTION_RE = re.compile(
+    r"\b(united states|usa|us|u\.s\.a?\.?|america|american|fmla|california|new york|texas|"
+    r"united kingdom|uk|u\.k\.?|britain|british|england|canada|canadian|australia|australian|"
+    r"european union|germany|singapore|dubai|uae|u\.a\.e\.?|h1b|h-1b|green card|401k|irs)\b",
+    re.IGNORECASE,
+)
+
 LEGAL_DISCLAIMER = (
     "Disclaimer: This response is for general workplace-rights awareness in India and does not constitute "
     "legal advice. HER360 is not an official complaint portal. For formal action or case-specific guidance, "
@@ -307,7 +316,11 @@ class WorkplaceRightsService:
     def __init__(self, embed_model: SentenceTransformer):
         self.embed_model = embed_model
 
-        with open(DATA_DIR / "HER360_Workplace_Rights_Corpus_v1.json", "r", encoding="utf-8") as f:
+        corpus_v2_path = DATA_DIR / "HER360_Workplace_Rights_Corpus_v2.json"
+        corpus_v1_path = DATA_DIR / "HER360_Workplace_Rights_Corpus_v1.json"
+        active_corpus_path = corpus_v2_path if corpus_v2_path.exists() else corpus_v1_path
+
+        with open(active_corpus_path, "r", encoding="utf-8") as f:
             corpus = json.load(f)
 
         self.corpus_df = pd.DataFrame(corpus)
@@ -318,7 +331,7 @@ class WorkplaceRightsService:
             self.corpus_df["text"]
         )
 
-        # Cached on disk for fast startup
+        # Cached on disk for fast startup (auto-refreshes when corpus size changes)
         corpus_emb_cache = DATA_DIR / "corpus_embeddings.npy"
         self.corpus_embeddings = None
         if corpus_emb_cache.exists():
@@ -333,27 +346,36 @@ class WorkplaceRightsService:
             )
             np.save(corpus_emb_cache, self.corpus_embeddings)
 
+    def _abstain_response(self, query: str, confidence: float) -> dict:
+        return {
+            "query": query,
+            "status": "ABSTAINED",
+            "confidence_score": round(confidence, 4),
+            "answer": (
+                "I cannot provide a reliable, source-grounded answer to this question from my verified "
+                "Indian workplace-rights corpus. Please consult a qualified legal professional or check "
+                "official Government of India portals (India Code: https://www.indiacode.nic.in/, "
+                "Ministry of Labour & Employment: https://labour.gov.in/)."
+            ),
+            "citations": [],
+            "disclaimer": LEGAL_DISCLAIMER,
+            "cross_module_actions": [],
+        }
+
     def ask(self, query: str, top_k: int = 2, threshold: float = ABSTENTION_THRESHOLD) -> dict:
+        # Step 1: Jurisdictional scope guard (blocks foreign labor law queries immediately)
+        if FOREIGN_JURISDICTION_RE.search(query):
+            return self._abstain_response(query, confidence=0.0)
+
+        # Step 2: Dense semantic retrieval against verified Indian statutory corpus
         q_emb = self.embed_model.encode([query], normalize_embeddings=True)[0]
         scores = np.array(np.dot(self.corpus_embeddings, q_emb), dtype=float)
         top_idx = np.argsort(scores)[::-1][:top_k]
         top_score = float(scores[top_idx[0]])
 
+        # Step 3: Conservative confidence gate
         if top_score < threshold:
-            return {
-                "query": query,
-                "status": "ABSTAINED",
-                "confidence_score": round(top_score, 4),
-                "answer": (
-                    "I cannot provide a reliable, source-grounded answer to this question from my verified "
-                    "Indian workplace-rights corpus. Please consult a qualified legal professional or check "
-                    "official Government of India portals (India Code: https://www.indiacode.nic.in/, "
-                    "Ministry of Labour & Employment: https://labour.gov.in/)."
-                ),
-                "citations": [],
-                "disclaimer": LEGAL_DISCLAIMER,
-                "cross_module_actions": [],
-            }
+            return self._abstain_response(query, confidence=top_score)
 
         citations = []
         answer_parts = []

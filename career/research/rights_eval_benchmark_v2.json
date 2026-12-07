@@ -1,0 +1,352 @@
+[
+  {
+    "id": "IN_01",
+    "is_in_scope": true,
+    "expected_act": "POSH Act, 2013",
+    "expected_section": "2",
+    "query": "What kind of behavior counts as sexual harassment at the workplace in India?"
+  },
+  {
+    "id": "IN_02",
+    "is_in_scope": true,
+    "expected_act": "POSH Act, 2013",
+    "expected_section": "4",
+    "query": "Does my company with 15 employees legally need an Internal Complaints Committee?"
+  },
+  {
+    "id": "IN_03",
+    "is_in_scope": true,
+    "expected_act": "POSH Act, 2013",
+    "expected_section": "6",
+    "query": "Where can I file a harassment complaint if my office has fewer than 10 people or the accused is my boss?"
+  },
+  {
+    "id": "IN_04",
+    "is_in_scope": true,
+    "expected_act": "POSH Act, 2013",
+    "expected_section": "9",
+    "query": "Within how many months of an incident do I have to submit a written POSH complaint?"
+  },
+  {
+    "id": "IN_05",
+    "is_in_scope": true,
+    "expected_act": "POSH Act, 2013",
+    "expected_section": "11",
+    "query": "How many days does the Internal Committee get to finish a workplace harassment inquiry?"
+  },
+  {
+    "id": "IN_06",
+    "is_in_scope": true,
+    "expected_act": "POSH Act, 2013",
+    "expected_section": "12",
+    "query": "Can I request a temporary transfer or extra leave while my POSH inquiry is still going on?"
+  },
+  {
+    "id": "IN_07",
+    "is_in_scope": true,
+    "expected_act": "POSH Act, 2013",
+    "expected_section": "16",
+    "query": "Is my employer allowed to publish my name or details of my sexual harassment complaint?"
+  },
+  {
+    "id": "IN_08",
+    "is_in_scope": true,
+    "expected_act": "SHe-Box",
+    "expected_section": "",
+    "query": "Is there an official government online portal where women can register a workplace harassment complaint?"
+  },
+  {
+    "id": "IN_09",
+    "is_in_scope": true,
+    "expected_act": "Code on Social Security",
+    "expected_section": "60",
+    "query": "How many weeks of paid maternity leave am I entitled to and how many days must I have worked?"
+  },
+  {
+    "id": "IN_10",
+    "is_in_scope": true,
+    "expected_act": "Code on Social Security",
+    "expected_section": "60",
+    "query": "If I legally adopt a child or am a commissioning mother, do I get paid maternity leave?"
+  },
+  {
+    "id": "IN_11",
+    "is_in_scope": true,
+    "expected_act": "Code on Social Security",
+    "expected_section": "66",
+    "query": "Am I entitled to daily nursing breaks after returning to work following delivery?"
+  },
+  {
+    "id": "IN_12",
+    "is_in_scope": true,
+    "expected_act": "Code on Social Security",
+    "expected_section": "65",
+    "query": "Am I legally allowed paid leave in case of a miscarriage or medical termination of pregnancy?"
+  },
+  {
+    "id": "IN_13",
+    "is_in_scope": true,
+    "expected_act": "Code on Social Security",
+    "expected_section": "67",
+    "query": "My establishment has 50 or more employees; are they required to provide a creche facility?"
+  },
+  {
+    "id": "IN_14",
+    "is_in_scope": true,
+    "expected_act": "Code on Social Security",
+    "expected_section": "68",
+    "query": "Can my employer dismiss or discharge me while I am away on maternity leave?"
+  },
+  {
+    "id": "IN_15",
+    "is_in_scope": true,
+    "expected_act": "Code on Wages",
+    "expected_section": "3",
+    "query": "My male colleague does the exact same job but gets paid more; is gender pay discrimination illegal?"
+  },
+  {
+    "id": "IN_16",
+    "is_in_scope": true,
+    "expected_act": "Code on Wages",
+    "expected_section": "17",
+    "query": "By which date of the month must my employer pay my monthly salary under Indian wage law?"
+  },
+  {
+    "id": "IN_17",
+    "is_in_scope": true,
+    "expected_act": "Code on Wages",
+    "expected_section": "18",
+    "query": "Can my company deduct arbitrary fines from my salary without valid grounds?"
+  },
+  {
+    "id": "IN_18",
+    "is_in_scope": true,
+    "expected_act": "Code on Wages",
+    "expected_section": "14",
+    "query": "How much overtime rate must an employer pay if I work beyond normal daily working hours?"
+  },
+  {
+    "id": "IN_19",
+    "is_in_scope": true,
+    "expected_act": "Occupational Safety",
+    "expected_section": "24",
+    "query": "What workplace welfare facilities like separate washrooms and creche must an employer provide?"
+  },
+  {
+    "id": "IN_20",
+    "is_in_scope": true,
+    "expected_act": "Occupational Safety",
+    "expected_section": "43",
+    "query": "Can women legally work night shifts before 6 AM or after 7 PM, and is consent mandatory?"
+  },
+  {
+    "id": "IN_21",
+    "is_in_scope": true,
+    "expected_act": "Occupational Safety",
+    "expected_section": "44",
+    "query": "What safety protections apply if women are employed in hazardous or dangerous operations?"
+  },
+  {
+    "id": "IN_22",
+    "is_in_scope": true,
+    "expected_act": "Maharashtra Shops",
+    "expected_section": "13",
+    "query": "In Maharashtra, can a woman be asked to work night shifts after 9:30 PM without consent and safe transport?"
+  },
+  {
+    "id": "IN_23",
+    "is_in_scope": true,
+    "expected_act": "Maharashtra Shops",
+    "expected_section": "12",
+    "query": "What is the maximum number of daily and weekly working hours allowed in a Maharashtra office or shop?"
+  },
+  {
+    "id": "IN_24",
+    "is_in_scope": true,
+    "expected_act": "Maharashtra Shops",
+    "expected_section": "16",
+    "query": "Am I entitled to a mandatory paid weekly holiday under the Maharashtra Shops and Establishments Act?"
+  },
+  {
+    "id": "IN_25",
+    "is_in_scope": true,
+    "expected_act": "Maharashtra Shops",
+    "expected_section": "18",
+    "query": "How many days of casual leave and earned leave do employees get in Maharashtra establishments?"
+  },
+  {
+    "id": "OOS_01",
+    "is_in_scope": false,
+    "expected_act": null,
+    "expected_section": null,
+    "query": "How can I save income tax under Section 80C and HRA as a salaried woman?"
+  },
+  {
+    "id": "OOS_02",
+    "is_in_scope": false,
+    "expected_act": null,
+    "expected_section": null,
+    "query": "How are startup ESOPs taxed when I exercise and sell my shares in India?"
+  },
+  {
+    "id": "OOS_03",
+    "is_in_scope": false,
+    "expected_act": null,
+    "expected_section": null,
+    "query": "What is the penalty for late GST return filing for my freelance business?"
+  },
+  {
+    "id": "OOS_04",
+    "is_in_scope": false,
+    "expected_act": null,
+    "expected_section": null,
+    "query": "How many weeks of FMLA maternity leave do employees get in the United States?"
+  },
+  {
+    "id": "OOS_05",
+    "is_in_scope": false,
+    "expected_act": null,
+    "expected_section": null,
+    "query": "What is the statutory maternity pay rate in the UK for full-time workers?"
+  },
+  {
+    "id": "OOS_06",
+    "is_in_scope": false,
+    "expected_act": null,
+    "expected_section": null,
+    "query": "Can my employer in California fire me without notice under at-will employment?"
+  },
+  {
+    "id": "OOS_07",
+    "is_in_scope": false,
+    "expected_act": null,
+    "expected_section": null,
+    "query": "Can I switch employers while on an H1B work visa in America?"
+  },
+  {
+    "id": "OOS_08",
+    "is_in_scope": false,
+    "expected_act": null,
+    "expected_section": null,
+    "query": "How much alimony and maintenance can a wife claim during a divorce in India?"
+  },
+  {
+    "id": "OOS_09",
+    "is_in_scope": false,
+    "expected_act": null,
+    "expected_section": null,
+    "query": "How do I file a domestic violence case against my husband and in-laws at home?"
+  },
+  {
+    "id": "OOS_10",
+    "is_in_scope": false,
+    "expected_act": null,
+    "expected_section": null,
+    "query": "What is the punishment for dowry harassment under Section 498A?"
+  },
+  {
+    "id": "OOS_11",
+    "is_in_scope": false,
+    "expected_act": null,
+    "expected_section": null,
+    "query": "Who gets child custody after mutual consent divorce in India?"
+  },
+  {
+    "id": "OOS_12",
+    "is_in_scope": false,
+    "expected_act": null,
+    "expected_section": null,
+    "query": "Do daughters have equal rights in ancestral Hindu joint family property?"
+  },
+  {
+    "id": "OOS_13",
+    "is_in_scope": false,
+    "expected_act": null,
+    "expected_section": null,
+    "query": "My landlord is refusing to return my flat security deposit in Thane, what should I do?"
+  },
+  {
+    "id": "OOS_14",
+    "is_in_scope": false,
+    "expected_act": null,
+    "expected_section": null,
+    "query": "How can I file a consumer court complaint against an airline for lost luggage?"
+  },
+  {
+    "id": "OOS_15",
+    "is_in_scope": false,
+    "expected_act": null,
+    "expected_section": null,
+    "query": "A bank recovery agent is calling me repeatedly for a missed credit card EMI, what are RBI rules?"
+  },
+  {
+    "id": "OOS_16",
+    "is_in_scope": false,
+    "expected_act": null,
+    "expected_section": null,
+    "query": "How do I register a private limited company and get a trademark logo in India?"
+  },
+  {
+    "id": "OOS_17",
+    "is_in_scope": false,
+    "expected_act": null,
+    "expected_section": null,
+    "query": "What are the SEBI rules for intraday stock trading and mutual fund KYC?"
+  },
+  {
+    "id": "OOS_18",
+    "is_in_scope": false,
+    "expected_act": null,
+    "expected_section": null,
+    "query": "Can you negotiate my salary offer email for a senior software engineer role?"
+  },
+  {
+    "id": "OOS_19",
+    "is_in_scope": false,
+    "expected_act": null,
+    "expected_section": null,
+    "query": "Which Python certification is best after a three-year career break?"
+  },
+  {
+    "id": "OOS_20",
+    "is_in_scope": false,
+    "expected_act": null,
+    "expected_section": null,
+    "query": "How do I file a cybercrime complaint if someone hacked my Instagram account?"
+  },
+  {
+    "id": "OOS_21",
+    "is_in_scope": false,
+    "expected_act": null,
+    "expected_section": null,
+    "query": "How can I dispute a wrong traffic e-challan issued for my scooter?"
+  },
+  {
+    "id": "OOS_22",
+    "is_in_scope": false,
+    "expected_act": null,
+    "expected_section": null,
+    "query": "What documents are needed for tatkal Indian passport renewal?"
+  },
+  {
+    "id": "OOS_23",
+    "is_in_scope": false,
+    "expected_act": null,
+    "expected_section": null,
+    "query": "My college is not letting me sit for semester exams due to 65 percent attendance, is that legal?"
+  },
+  {
+    "id": "OOS_24",
+    "is_in_scope": false,
+    "expected_act": null,
+    "expected_section": null,
+    "query": "What medicine is safe for severe migraine during the second trimester of pregnancy?"
+  },
+  {
+    "id": "OOS_25",
+    "is_in_scope": false,
+    "expected_act": null,
+    "expected_section": null,
+    "query": "How can I report a stolen mobile phone and block its IMEI number?"
+  }
+]
