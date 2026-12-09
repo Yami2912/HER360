@@ -35,7 +35,10 @@ def predict_next_cycle(cycle_lengths, last_period_start=None, model=None):
     if len(h) < model["min_cycles"]:
         return _refuse(f"We need at least {model['min_cycles']} logged cycles before estimating the next one.")
 
-    spread = h.std(ddof=1)
+    # spread is judged on recent cycles only, so one old unusual cycle cannot block predictions for years (E23)
+    window = model.get("spread_window")
+    recent = h if not window else h[-window:]
+    spread = recent.std(ddof=1)
     if spread > model["max_spread"]:
         return _refuse("Your cycle lengths have varied a lot, so we can't give a reliable range. "
                        "Logging a few more cycles helps. If your cycles stay very irregular, "

@@ -9,12 +9,17 @@ Three predictors are compared:
 Each one also gets a 90% range, and we test when the app should refuse to predict.
 Everything is split by woman: nobody is in both the training and the test part.
 """
+import pathlib
+import sys
+
+HERE = pathlib.Path(__file__).resolve()
+ROOT = HERE.parents[2]          # HER360-Healthcare-ML
 import numpy as np
 import pandas as pd
 from sklearn.linear_model import RidgeCV
 
-DATA = "/mnt/user-data/uploads/FedCycleData071012__2_.csv"
-OUT = "/mnt/user-data/outputs/her360_models/"
+DATA = sys.argv[1] if len(sys.argv) > 1 else str(ROOT / "datasets/menstrual/FedCycleData071012.csv")
+OUT = str(HERE.parent) + "/"   # writes cycle_results_v2.csv next to this script
 COVERAGE = 0.90
 MIN_HISTORY = 2          # we need at least 2 earlier cycles to predict the 3rd
 HIGH_SPREAD = 4.0        # a woman whose cycle lengths vary by more than this (std, days) counts as irregular

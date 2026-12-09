@@ -14,7 +14,7 @@ from pydantic import BaseModel, Field
 
 CONTRACT_VERSION = "coordinator-draft-0.1"
 ASSESSMENT_BY_BAND = {"higher": "elevated_screening_risk", "moderate": "some_features_present", "low": "few_features_present"}
-FLAG_CODES = {"BAND_CERTAIN_EARLY", "FIRST_YEAR_CYCLES_NORMAL", "LOG_AND_ANSWER_DISAGREE", "CYCLE_ANSWER_FROM_LOG", "TOO_FEW_ANSWERS", "AGE_MISSING",
+FLAG_CODES = {"BAND_CERTAIN_EARLY", "FIRST_YEAR_CYCLES_NORMAL", "LOG_AND_ANSWER_DISAGREE", "CYCLE_ANSWER_FROM_LOG", "BAND_NOT_SETTLED", "AGE_MISSING",
               "AGE_OUTSIDE_TRAINING", "PAUSED", "INVALID_INPUT"}
 LIMITATION = "Screening hint from self-reported answers, not a diagnosis; built on a hospital sample."
 

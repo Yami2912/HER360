@@ -25,7 +25,7 @@ from menstrual_schemas import Envelope, MenstrualRequest, MenstrualResult, Warni
 from cycle_predictor import load_model, predict_next_cycle
 from cycle_regularity import assess_pcos_cycle_pattern, assess_regularity
 
-MODEL_VERSION = "menstrual_recency_v1"
+MODEL_VERSION = "menstrual_recency_v2_window12"
 PAUSED_STATES = {"active_pregnancy", "loss_confirmed", "postpartum", "paused"}   # same set as Fertility
 VALID_MIN_LEN, VALID_MAX_LEN = 10, 180      # gaps outside this are treated as logging errors
 NO_PERIOD_ALERT_DAYS = 90

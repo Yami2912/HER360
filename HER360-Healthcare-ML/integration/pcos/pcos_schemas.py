@@ -38,6 +38,7 @@ class PcosResult(BaseModel):
     main_reasons_lowering: List[str] = Field(default_factory=list)
     suggest_doctor: bool = False
     unanswered: List[str] = Field(default_factory=list)
+    possible_bands: List[Literal["low", "moderate", "higher"]] = Field(default_factory=list)   # when not yet settled
     irregular_cycles_source: Optional[Literal["cycle_log", "self_report", "missing"]] = None
     confidence_label: Optional[Literal["moderate", "low"]] = None
     model_version: Optional[str] = None

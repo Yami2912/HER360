@@ -1,0 +1,21 @@
+{
+  "rows_in": 1665,
+  "rows_without_cycle_length_dropped": 0,
+  "repeated_cycles_removed": 16,
+  "women_with_repeats": [
+    "nfp8106",
+    "nfp8107",
+    "nfp8109",
+    "nfp8114"
+  ],
+  "repeats_with_different_length": 1,
+  "implausible_lengths_flagged": 0,
+  "rows_out": 1649,
+  "women": 159,
+  "women_usable_for_prediction": 134,
+  "length_min": 18,
+  "length_max": 54,
+  "women_with_age": 138,
+  "values_imputed": 0,
+  "lengths_modified": 0
+}

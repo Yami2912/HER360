@@ -1,0 +1,12 @@
+model,auroc,auroc_sd,healthy_flagged_at_85pct_recall,worst_wrong_direction,wrong_direction_symptoms
+Naive Bayes,0.8824470727013098,0.0007357704603821612,0.2337912087912088,0.0,none
+Random Forest,0.8808996088657105,0.003514861431610749,0.2631868131868132,0.18299445471349354,"irr 6%, Weight gain(Y/N) 8%, hair growth(Y/N) 6%, Skin darkening (Y/N) 4%, Pimples(Y/N) 18%"
+Logistic regression,0.8798697771155398,0.0018212801198711982,0.239010989010989,0.0,none
+KNN (k=25),0.8776649903768547,0.002107543194930493,0.2554945054945055,0.17744916820702403,"irr 5%, Weight gain(Y/N) 6%, hair growth(Y/N) 1%, Skin darkening (Y/N) 3%, Pimples(Y/N) 18%"
+Extra Trees,0.8770604395604396,0.0047348624813467405,0.22252747252747254,0.18114602587800369,"irr 6%, Weight gain(Y/N) 4%, hair growth(Y/N) 8%, Skin darkening (Y/N) 3%, Pimples(Y/N) 18%"
+XGBoost,0.8641949152542374,0.0045811847776717,0.268956043956044,0.13493530499075784,"Weight gain(Y/N) 1%, hair growth(Y/N) 3%, Skin darkening (Y/N) 1%, Pimples(Y/N) 13%"
+Gradient Boosting,0.8590232507605389,0.0057843545052405155,0.2887362637362637,0.033271719038817,"irr 2%, hair growth(Y/N) 3%, Skin darkening (Y/N) 2%, Pimples(Y/N) 3%"
+LightGBM,0.856504935742224,0.006048905137605764,0.3203296703296703,0.2199630314232902,"irr 12%, Weight gain(Y/N) 14%, hair growth(Y/N) 13%, Skin darkening (Y/N) 10%, Pimples(Y/N) 22%"
+Neural net (MLP),0.8508032222015272,0.008781330020327318,0.3197802197802198,0.4417744916820702,"irr 19%, Weight gain(Y/N) 28%, hair growth(Y/N) 44%, Skin darkening (Y/N) 44%, Pimples(Y/N) 30%"
+SVM (RBF),0.84861162848451,0.007080348951117915,0.31126373626373627,0.3345656192236599,"irr 28%, Weight gain(Y/N) 28%, hair growth(Y/N) 33%, Skin darkening (Y/N) 29%, Pimples(Y/N) 22%"
+Decision Tree,0.8268214130502267,0.012801961074487622,0.3634615384615384,0.23475046210720887,"Weight gain(Y/N) 7%, hair growth(Y/N) 7%, Skin darkening (Y/N) 23%"

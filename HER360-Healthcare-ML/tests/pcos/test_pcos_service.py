@@ -62,6 +62,28 @@ def test_too_few_answers_gives_no_band_when_band_is_still_open():
     # two "no" answers: the other three could still move her from low to higher, so no band yet
     out = screen_pcos(dict(user_id="p7", age=30, pimples=False, weight_gain=False))
     assert out["status"] == "insufficient_data" and out["result"]["risk_band"] is None
+    assert out["result"]["possible_bands"][0] == "low" and "BAND_NOT_SETTLED" in [w["code"] for w in out["warnings"]]
+
+
+def test_skipped_questions_never_understate_the_band():
+    """The review's Weakness 1: for every pattern of answered/skipped questions, a band is given only if
+    every possible completion of the skipped questions gives that same band."""
+    import itertools
+    sys.path.insert(0, str(ROOT / "models" / "pcos"))
+    from pcos_adaptive import _band, _score
+    m = json.loads((ROOT / "models" / "pcos" / "pcos_model.json").read_text())
+    syms = list(ALL_YES)
+    for age in (17, 22, 30, 39):
+        for pattern in itertools.product([None, 0, 1], repeat=5):
+            answers = dict(zip(syms, pattern))
+            out = screen_pcos(dict(user_id="w1", age=age, **{k: (None if v is None else bool(v)) for k, v in answers.items()}))
+            free = [s for s in syms if answers[s] is None]
+            completions = {_band(m, _score(m, {**{s: answers[s] or 0 for s in syms}, **dict(zip(free, c)), "age": age}))
+                           for c in itertools.product([0, 1], repeat=len(free))}
+            if out["status"] == "success":
+                assert completions == {out["result"]["risk_band"]}
+            else:
+                assert len(completions) > 1
 
 
 @pytest.mark.parametrize("state", ["active_pregnancy", "postpartum", "loss_confirmed", "paused"])

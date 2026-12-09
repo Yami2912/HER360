@@ -17,9 +17,14 @@ from sklearn.metrics import roc_auc_score
 from sklearn.model_selection import RepeatedStratifiedKFold, StratifiedKFold, cross_val_predict
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
+import pathlib
+import sys
 
-PATH = "/mnt/user-data/uploads/PCOS_data_without_infertility.xlsx"
-OUT = "/mnt/user-data/outputs/her360_models/"
+HERE = pathlib.Path(__file__).resolve()
+ROOT = HERE.parents[2]          # HER360-Healthcare-ML
+
+PATH = sys.argv[1] if len(sys.argv) > 1 else str(ROOT / "datasets/pcos/PCOS_data_without_infertility.xlsx")
+OUT = str(HERE.parent) + "/"
 RECALL_TARGET = 0.85
 
 data = pd.read_excel(PATH, sheet_name="Full_new")

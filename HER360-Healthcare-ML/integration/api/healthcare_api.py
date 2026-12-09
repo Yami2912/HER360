@@ -1,0 +1,122 @@
+"""
+HER360 Healthcare API: Menstrual + PCOS (questionnaire, ultrasound, three-feature summary). FastAPI router (v1).
+
+The team backend adds it with two lines:
+    from healthcare_api import router
+    app.include_router(router)            # every route is under /healthcare
+Run alone for a demo:  uvicorn healthcare_app:app --reload   (from integration/api)
+
+Every route returns the shared HER360 envelope (status, data_quality, result, warnings), so the Coordinator and the
+Flutter app read all submodules the same way. Nothing is stored here: the backend saves what it needs in PostgreSQL.
+"""
+import json
+import pathlib
+import sys
+from datetime import date
+from typing import Dict, List, Literal, Optional
+
+from fastapi import APIRouter, File, Form, UploadFile
+from pydantic import BaseModel, Field
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+for sub in ("models/menstrual", "models/pcos", "models/pcos_ultrasound", "integration/menstrual", "integration/pcos"):
+    sys.path.insert(0, str(ROOT / sub))
+
+import menstrual_coordinator_adapter as m_adapter          # noqa: E402
+import pcos_coordinator_adapter as p_adapter               # noqa: E402
+from menstrual_guidance import build_guidance              # noqa: E402
+from menstrual_schemas import MenstrualRequest, SymptomDay  # noqa: E402
+from menstrual_service import analyse_cycles               # noqa: E402
+from pcos_adaptive import next_question                    # noqa: E402
+from pcos_management import build_plan                     # noqa: E402
+from pcos_monitoring import track                          # noqa: E402
+from pcos_schemas import PcosRequest                       # noqa: E402
+from pcos_service import screen_pcos                       # noqa: E402
+from pcos_summary import summarise                         # noqa: E402
+from symptom_analysis import analyse_symptoms              # noqa: E402
+from us_service import analyse_scan, load_model            # noqa: E402
+
+PCOS_MODEL = json.loads((ROOT / "models" / "pcos" / "pcos_model.json").read_text())
+router = APIRouter(prefix="/healthcare", tags=["healthcare"])
+State = Literal["cycle_tracking", "active_pregnancy", "loss_confirmed", "postpartum", "unknown", "paused"]
+
+
+class MenstrualAnalyseRequest(MenstrualRequest):
+    symptom_days: List[SymptomDay] = Field(default_factory=list)
+    period_pain: Optional[Literal["none", "mild", "moderate", "severe"]] = None
+
+
+class NextQuestionRequest(BaseModel):
+    age: Optional[int] = Field(default=None, ge=10, le=60)
+    answers: Dict[str, Optional[bool]] = Field(default_factory=dict)
+
+
+class Screen(BaseModel):
+    screened_on: date
+    answers: Dict[str, Optional[bool]] = Field(default_factory=dict)
+    risk_band: Optional[Literal["low", "moderate", "higher"]] = None
+
+
+class TrackRequest(BaseModel):
+    history: List[Screen] = Field(default_factory=list)
+
+
+class SummaryRequest(BaseModel):
+    user_id: str = Field(min_length=1)
+    age: Optional[int] = Field(default=None, ge=10, le=60)
+    age_at_first_period: Optional[int] = Field(default=None, ge=8, le=20)
+    reproductive_state: State = "cycle_tracking"
+    period_start_dates: List[date] = Field(default_factory=list)
+    pcos_answers: Dict[str, Optional[bool]] = Field(default_factory=dict)
+    ultrasound_envelope: Optional[dict] = None       # what /pcos/scan returned, if the user uploaded a scan
+
+
+@router.get("/health")
+def health():
+    return dict(status="ok", ultrasound_model_loaded=load_model() is not None,
+                pcos_model=PCOS_MODEL.get("model_version"))
+
+
+@router.post("/menstrual/analyse")
+def menstrual_analyse(req: MenstrualAnalyseRequest):
+    payload = req.model_dump(exclude={"symptom_days", "period_pain"})
+    cycle = analyse_cycles(payload)
+    symptoms = analyse_symptoms(req.period_start_dates, req.symptom_days) if req.symptom_days else None
+    guidance = build_guidance(cycle, age=req.age, period_pain=req.period_pain, symptom_summary=symptoms)
+    return dict(cycle=cycle, symptoms=symptoms, guidance=guidance,
+                coordinator=m_adapter.to_coordinator_format(cycle), for_pcos=m_adapter.to_pcos_inputs(cycle))
+
+
+@router.post("/pcos/screen")
+def pcos_screen(req: PcosRequest):
+    env = screen_pcos(req.model_dump())
+    return dict(screen=env, plan=build_plan(env, age=req.age), coordinator=p_adapter.to_coordinator_format(env))
+
+
+@router.post("/pcos/next-question")
+def pcos_next_question(req: NextQuestionRequest):
+    q, band = next_question(PCOS_MODEL, req.age, req.answers)
+    return dict(next_question=q, band_settled=band)
+
+
+@router.post("/pcos/track")
+def pcos_track(req: TrackRequest):
+    return track([s.model_dump() for s in req.history])
+
+
+@router.post("/pcos/scan")
+async def pcos_scan(file: UploadFile = File(...), user_id: str = Form(...), age: Optional[int] = Form(None),
+                    age_at_first_period: Optional[int] = Form(None), reproductive_state: State = Form("cycle_tracking")):
+    data = await file.read()
+    return analyse_scan(data, user_id, age=age, age_at_first_period=age_at_first_period,
+                        reproductive_state=reproductive_state)
+
+
+@router.post("/pcos/summary")
+def pcos_summary(req: SummaryRequest):
+    menstrual = analyse_cycles(dict(user_id=req.user_id, period_start_dates=req.period_start_dates, age=req.age,
+                                    age_at_first_period=req.age_at_first_period,
+                                    reproductive_state=req.reproductive_state)) if req.period_start_dates else None
+    return summarise(req.user_id, menstrual_envelope=menstrual, pcos_answers=req.pcos_answers,
+                     ultrasound_envelope=req.ultrasound_envelope, age=req.age,
+                     age_at_first_period=req.age_at_first_period, reproductive_state=req.reproductive_state)

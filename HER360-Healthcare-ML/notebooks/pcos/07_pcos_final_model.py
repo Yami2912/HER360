@@ -14,9 +14,14 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import StratifiedKFold, cross_val_predict
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
+import pathlib
+import sys
 
-PATH = "/mnt/user-data/uploads/PCOS_data_without_infertility.xlsx"
-OUT = "/mnt/user-data/outputs/her360_models/"
+HERE = pathlib.Path(__file__).resolve()
+ROOT = HERE.parents[2]          # HER360-Healthcare-ML
+
+PATH = sys.argv[1] if len(sys.argv) > 1 else str(ROOT / "datasets/pcos/PCOS_data_without_infertility.xlsx")
+OUT = str(HERE.parent) + "/"
 HIGH_RECALL, LOW_RECALL = 0.85, 0.95
 MIN_AGE = 20
 
@@ -44,7 +49,9 @@ model = dict(features=list(X.columns), fill_values=imputer.statistics_.tolist(),
              scale=scaler.scale_.tolist(), coef=lr.coef_[0].tolist(), intercept=float(lr.intercept_[0]),
              threshold_higher=t_high, threshold_moderate=t_low, min_age=MIN_AGE,
              trained_on="PCOS 541-patient dataset, 10 self-reportable questions")
-json.dump(model, open(OUT + "pcos_model.json", "w"), indent=2)
+# SUPERSEDED by 10_pcos_6q_final_model.py (6 questions). Saved under a separate name so it never
+# overwrites the live models/pcos/pcos_model.json.
+json.dump(model, open(OUT + "pcos_model_10q_superseded.json", "w"), indent=2)
 print(f"thresholds: higher >= {t_high:.3f}, moderate >= {t_low:.3f}")
 
 # global importance: average size of each feature's push on the score (log-odds)

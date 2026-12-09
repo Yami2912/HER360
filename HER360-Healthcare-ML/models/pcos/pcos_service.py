@@ -11,8 +11,10 @@ Rules:
     replaces the user's own answer about irregular periods: the log wins. With 'insufficient_history' the
     user's answer is used. In the first year after the first period, irregular cycles are normal (guideline
     rec 1.1.1), so the question is left out.
-  - At least 3 of the 5 symptom questions must be answered, unless the band is already certain
-    (no combination of the unanswered questions could change it; see pcos_adaptive.py).
+  - A band is given only when it is settled: no combination of answers to the unanswered questions
+    could change it (see pcos_adaptive.py). Otherwise the result says which bands are still possible and
+    which questions would settle it. (Before 5 Dec the unanswered questions were silently treated as "no",
+    which reported the lowest possible band; see the code review.)
 """
 import pathlib
 import sys
@@ -30,7 +32,7 @@ from pcos_predictor import load_model, predict_pcos_risk
 
 PAUSED_STATES = {"active_pregnancy", "loss_confirmed", "postpartum", "paused"}
 SYMPTOMS = ["irregular_cycles", "weight_gain", "excess_hair_growth", "skin_darkening", "pimples"]
-MIN_ANSWERED = 3
+BAND_ORDER = ["low", "moderate", "higher"]
 IST = timezone(timedelta(hours=5, minutes=30))
 
 
@@ -82,12 +84,15 @@ def screen_pcos(payload, model=None):
     if certain and len(answered) < len(SYMPTOMS):
         warnings.append(Warning_(code="BAND_CERTAIN_EARLY",
                                  message="Your answers so far already settle the result, so the other questions were not needed."))
-    if len(answered) < MIN_ANSWERED and not certain:
+    if not certain:
+        possible = BAND_ORDER[BAND_ORDER.index(lo):BAND_ORDER.index(hi) + 1]
+        missing = [s for s in SYMPTOMS if answers[s] is None]
         return _envelope("insufficient_data", "insufficient", user_id=req.user_id,
-                         result=PcosResult(unanswered=[s for s in SYMPTOMS if answers[s] is None],
+                         result=PcosResult(unanswered=missing, possible_bands=possible,
                                            irregular_cycles_source=source, model_version=mv),
-                         warnings=warnings + [Warning_(code="TOO_FEW_ANSWERS",
-                                                       message=f"Please answer at least {MIN_ANSWERED} of the {len(SYMPTOMS)} questions.")])
+                         warnings=warnings + [Warning_(code="BAND_NOT_SETTLED",
+                                                       message=f"With these answers the result could be anywhere from {lo} to {hi}. "
+                                                               "Please answer the remaining questions.")])
 
     if req.age is None:
         warnings.append(Warning_(code="AGE_MISSING", message="Age was not given; a typical age was assumed."))

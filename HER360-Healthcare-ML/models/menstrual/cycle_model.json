@@ -1,10 +1,12 @@
 {
   "population_mean": 29.178,
-  "typical_spread": 2.249,
+  "typical_spread": 2.241,
   "multiplier": 2.161,
   "alpha": 0.1,
   "shrink": 1.0,
   "min_cycles": 3,
   "max_spread": 4.0,
-  "trained_on": "FedCycleData, 135 women, 1,358 out-of-fold predictions"
+  "spread_window": 12,
+  "model_version": "menstrual_recency_v2_window12",
+  "trained_on": "FedCycleData, 135 women, 1,358 predictions; spread from the last 12 cycles (E23)"
 }
