@@ -1,10 +1,20 @@
 import json
 import re
+import subprocess
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+import av
+import cv2
+import librosa
+import mediapipe as mp
 import numpy as np
 import pandas as pd
+import torch
+import torch.nn as nn
+from faster_whisper import WhisperModel
+from mediapipe.tasks import python as mp_python
+from mediapipe.tasks.python import vision as mp_vision
 from sentence_transformers import SentenceTransformer
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
@@ -15,7 +25,9 @@ from synergy import (
     evaluate_rights_synergy,
 )
 
-DATA_DIR = Path(__file__).resolve().parent / "data"
+BASE_DIR = Path(__file__).resolve().parent
+DATA_DIR = BASE_DIR / "data"
+MODELS_DIR = BASE_DIR / "models"
 
 LOCKED_WEIGHTS = (0.5, 0.2, 0.2, 0.1)  # (semantic, skill, tfidf, preference)
 ABSTENTION_THRESHOLD = 0.50
@@ -33,6 +45,12 @@ LEGAL_DISCLAIMER = (
     "legal advice. HER360 is not an official complaint portal. For formal action or case-specific guidance, "
     "consult a qualified legal professional or use official Government of India channels."
 )
+
+# Feature C audio & speech constants (must match RAVDESS training config)
+AUDIO_SR = 22050
+CHUNK_DURATION = 3.0
+TARGET_CHUNK_LEN = int(AUDIO_SR * CHUNK_DURATION)
+FILLER_WORDS = {"um", "uh", "erm", "like", "actually", "basically", "literally"}
 
 
 def _minmax_norm(scores: np.ndarray) -> np.ndarray:
@@ -403,4 +421,274 @@ class WorkplaceRightsService:
             "citations": citations,
             "disclaimer": LEGAL_DISCLAIMER,
             "cross_module_actions": cross_module_actions,
+        }
+
+
+class VocalConfidenceCNNBiLSTM(nn.Module):
+    """1D-CNN + BiLSTM vocal prosody classifier trained on RAVDESS."""
+
+    def __init__(self, in_channels: int = 82):
+        super().__init__()
+        self.conv = nn.Sequential(
+            nn.Conv1d(in_channels, 128, kernel_size=5, padding=2),
+            nn.BatchNorm1d(128),
+            nn.ReLU(),
+            nn.MaxPool1d(2),
+            nn.Dropout(0.2),
+            nn.Conv1d(128, 128, kernel_size=3, padding=1),
+            nn.BatchNorm1d(128),
+            nn.ReLU(),
+            nn.MaxPool1d(2),
+            nn.Dropout(0.2),
+        )
+        self.bilstm = nn.LSTM(
+            input_size=128,
+            hidden_size=64,
+            num_layers=1,
+            batch_first=True,
+            bidirectional=True,
+        )
+        self.classifier = nn.Sequential(
+            nn.Linear(256, 64),
+            nn.ReLU(),
+            nn.Dropout(0.3),
+            nn.Linear(64, 1),
+        )
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        h = self.conv(x)
+        h = h.permute(0, 2, 1)
+        lstm_out, _ = self.bilstm(h)
+        mean_pool = lstm_out.mean(dim=1)
+        max_pool = lstm_out.max(dim=1).values
+        fused = torch.cat([mean_pool, max_pool], dim=1)
+        return self.classifier(fused).squeeze(-1)
+
+
+class InterviewCoachService:
+    """Feature C: 3-Stream Multimodal Video Interview & Pitch Analyzer (Audio DL + MediaPipe + Whisper)."""
+
+    def __init__(self):
+        self.device = torch.device("cpu")
+        self.is_ready = False
+        self.vocal_model: Optional[VocalConfidenceCNNBiLSTM] = None
+        self.chan_mean: Optional[np.ndarray] = None
+        self.chan_std: Optional[np.ndarray] = None
+        self.face_landmarker: Optional[mp_vision.FaceLandmarker] = None
+        self.whisper_asr: Optional[WhisperModel] = None
+
+        model_path = MODELS_DIR / "feature_c_vocal_model.pt"
+        scaler_path = MODELS_DIR / "feature_c_scaler.npz"
+        landmarker_path = MODELS_DIR / "face_landmarker.task"
+
+        if model_path.exists() and scaler_path.exists() and landmarker_path.exists():
+            scaler_data = np.load(scaler_path)
+            self.chan_mean = scaler_data["mean"]
+            self.chan_std = scaler_data["std"]
+
+            self.vocal_model = VocalConfidenceCNNBiLSTM(in_channels=82).to(self.device)
+            self.vocal_model.load_state_dict(torch.load(model_path, map_location=self.device))
+            self.vocal_model.eval()
+
+            base_options = mp_python.BaseOptions(model_asset_path=str(landmarker_path))
+            landmarker_options = mp_vision.FaceLandmarkerOptions(
+                base_options=base_options,
+                running_mode=mp_vision.RunningMode.IMAGE,
+                num_faces=1,
+            )
+            self.face_landmarker = mp_vision.FaceLandmarker.create_from_options(landmarker_options)
+            self.whisper_asr = WhisperModel("tiny.en", device="cpu", compute_type="int8")
+            self.is_ready = True
+
+    def _extract_mono_audio(self, video_path: str, target_sr: int = AUDIO_SR) -> np.ndarray:
+        """Extracts mono float32 waveform directly from video using bundled PyAV (no external ffmpeg needed)."""
+        try:
+            with av.open(video_path) as container:
+                if not container.streams.audio:
+                    return np.zeros(target_sr, dtype=np.float32)
+                resampler = av.AudioResampler(format="fltp", layout="mono", rate=target_sr)
+                chunks = []
+                for frame in container.decode(audio=0):
+                    for resampled_frame in resampler.resample(frame):
+                        chunks.append(resampled_frame.to_ndarray().flatten())
+                if chunks:
+                    return np.concatenate(chunks).astype(np.float32)
+        except Exception:
+            pass
+
+        # Fallback if system ffmpeg is available
+        wav_tmp = f"{video_path}.wav"
+        subprocess.run(
+            ["ffmpeg", "-y", "-i", video_path, "-ac", "1", "-ar", str(target_sr), wav_tmp],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            check=True,
+        )
+        y, _ = librosa.load(wav_tmp, sr=target_sr, mono=True)
+        Path(wav_tmp).unlink(missing_ok=True)
+        return y.astype(np.float32)
+
+    def _analyze_video_stream(self, video_path: str, sample_fps: int = 3) -> dict:
+        cap = cv2.VideoCapture(video_path)
+        native_fps = cap.get(cv2.CAP_PROP_FPS) or 25.0
+        step = max(1, int(round(native_fps / sample_fps)))
+
+        face_detected_frames = 0
+        eye_contact_frames = 0
+        nose_positions = []
+
+        frame_idx = 0
+        while cap.isOpened():
+            ret, frame = cap.read()
+            if not ret:
+                break
+            if frame_idx % step == 0:
+                rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+                mp_img = mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb)
+                res = self.face_landmarker.detect(mp_img)
+
+                if res.face_landmarks:
+                    face_detected_frames += 1
+                    lm = res.face_landmarks[0]
+                    nose = np.array([lm[1].x, lm[1].y])
+                    left_eye = np.array([lm[33].x, lm[33].y])
+                    right_eye = np.array([lm[263].x, lm[263].y])
+                    forehead = np.array([lm[10].x, lm[10].y])
+                    chin = np.array([lm[152].x, lm[152].y])
+
+                    nose_positions.append(nose)
+
+                    d_left = np.linalg.norm(nose - left_eye)
+                    d_right = np.linalg.norm(nose - right_eye)
+                    yaw_ratio = d_left / (d_left + d_right + 1e-6)
+
+                    d_top = np.linalg.norm(nose - forehead)
+                    d_full = np.linalg.norm(chin - forehead) + 1e-6
+                    pitch_ratio = d_top / d_full
+
+                    if 0.36 <= yaw_ratio <= 0.64 and 0.35 <= pitch_ratio <= 0.68:
+                        eye_contact_frames += 1
+            frame_idx += 1
+        cap.release()
+
+        if face_detected_frames == 0:
+            return {"eye_contact_pct": 0.0, "posture_stability_pct": 0.0, "visual_score": 0.0}
+
+        eye_contact_pct = (eye_contact_frames / face_detected_frames) * 100.0
+        jitter = float(np.mean(np.std(np.array(nose_positions), axis=0))) if len(nose_positions) > 1 else 0.0
+        stability_pct = max(0.0, min(100.0, (1.0 - jitter * 6.0) * 100.0))
+        visual_score = 0.65 * eye_contact_pct + 0.35 * stability_pct
+
+        return {
+            "eye_contact_pct": round(eye_contact_pct, 1),
+            "posture_stability_pct": round(stability_pct, 1),
+            "visual_score": round(visual_score, 1),
+        }
+
+    def _analyze_audio_and_speech(self, y: np.ndarray) -> dict:
+        duration_sec = max(1.0, len(y) / AUDIO_SR)
+
+        # 1. Sliding 3-sec window inference using trained 1D-CNN-BiLSTM
+        chunk_probs = []
+        for start in range(0, max(1, len(y) - TARGET_CHUNK_LEN + 1), TARGET_CHUNK_LEN):
+            chunk = y[start : start + TARGET_CHUNK_LEN]
+            if len(chunk) < TARGET_CHUNK_LEN:
+                chunk = np.pad(chunk, (0, TARGET_CHUNK_LEN - len(chunk)))
+            if np.max(np.abs(chunk)) > 0:
+                chunk = chunk / np.max(np.abs(chunk))
+            mfcc = librosa.feature.mfcc(y=chunk, sr=AUDIO_SR, n_mfcc=40)
+            seq = np.vstack([
+                mfcc,
+                librosa.feature.delta(mfcc),
+                librosa.feature.rms(y=chunk),
+                librosa.feature.zero_crossing_rate(y=chunk),
+            ]).astype(np.float32)
+            seq_norm = (seq[None, :, :] - self.chan_mean) / self.chan_std
+            with torch.no_grad():
+                prob = torch.sigmoid(self.vocal_model(torch.tensor(seq_norm).to(self.device))).item()
+                chunk_probs.append(prob)
+
+        vocal_confidence = float(np.mean(chunk_probs)) * 100.0 if chunk_probs else 50.0
+
+        # Hesitation pause count (> 0.6s low-energy silence)
+        intervals = librosa.effects.split(y, top_db=28)
+        hesitation_pauses = 0
+        for i in range(1, len(intervals)):
+            gap_sec = (intervals[i][0] - intervals[i - 1][1]) / AUDIO_SR
+            if gap_sec >= 0.6:
+                hesitation_pauses += 1
+
+        # 2. Whisper speech metrics (pass 16kHz numpy array directly)
+        y_16k = librosa.resample(y, orig_sr=AUDIO_SR, target_sr=16000)
+        segments, _ = self.whisper_asr.transcribe(y_16k.astype(np.float32), beam_size=1)
+        transcript = " ".join(s.text.strip() for s in segments).strip()
+        words = re.findall(r"\b\w+\b", transcript.lower())
+        wpm = (len(words) / duration_sec) * 60.0
+        filler_count = sum(1 for w in words if w in FILLER_WORDS)
+
+        pace_penalty = max(0.0, abs(wpm - 130.0) - 20.0) * 0.8
+        filler_penalty = filler_count * 4.0
+        fluency_score = max(0.0, min(100.0, 100.0 - pace_penalty - filler_penalty))
+
+        return {
+            "vocal_confidence_score": round(vocal_confidence, 1),
+            "hesitation_pauses": hesitation_pauses,
+            "speaking_rate_wpm": round(wpm, 1),
+            "filler_word_count": filler_count,
+            "fluency_score": round(fluency_score, 1),
+            "transcript_preview": transcript,
+        }
+
+    def analyze_video(
+        self,
+        video_path: str,
+        target_role: str = "Data Analyst",
+        feature_a_skill_match_pct: float = 84.0,
+    ) -> dict:
+        if not self.is_ready:
+            raise RuntimeError(
+                "Feature C model weights not found in career/backend/models/. "
+                "Place feature_c_vocal_model.pt, feature_c_scaler.npz, and face_landmarker.task there."
+            )
+
+        y = self._extract_mono_audio(video_path, target_sr=AUDIO_SR)
+        vis = self._analyze_video_stream(video_path)
+        aud = self._analyze_audio_and_speech(y)
+
+        # Late Multimodal Fusion (45% Vocal DL + 35% Visual MediaPipe + 20% Speech Fluency)
+        delivery_score = round(
+            0.45 * aud["vocal_confidence_score"]
+            + 0.35 * vis["visual_score"]
+            + 0.20 * aud["fluency_score"],
+            1,
+        )
+
+        # Novelty Metric: On-Paper Skill Readiness (Feature A) vs On-Camera Delivery (Feature C)
+        readiness_gap = round(feature_a_skill_match_pct - delivery_score, 1)
+
+        tips = []
+        recommended_videos = []
+        if vis["eye_contact_pct"] < 70.0:
+            tips.append("Look directly at the webcam lens rather than reading notes on screen to improve eye contact.")
+            recommended_videos.append({"topic": "Camera Eye-Contact & Posture Drill (3 min)", "tag": "video_coaching_gaze"})
+        if aud["vocal_confidence_score"] < 65.0 or aud["hesitation_pauses"] >= 3:
+            tips.append("Your vocal tone showed slight tension/pauses; pause silently for 1 second between thoughts instead of rushing.")
+            recommended_videos.append({"topic": "Vocal Pacing & Confident Pitch Control (4 min)", "tag": "video_coaching_voice"})
+        if aud["speaking_rate_wpm"] > 155:
+            tips.append(f"Your speaking speed ({aud['speaking_rate_wpm']} WPM) is fast; aim for 120–140 WPM for executive clarity.")
+        if aud["filler_word_count"] >= 3:
+            tips.append(f"Detected {aud['filler_word_count']} filler words ('um/uh/like'); replace fillers with a brief breath.")
+        if not tips:
+            tips.append("Strong, composed on-camera delivery! Your vocal tone and eye contact match your on-paper readiness.")
+
+        return {
+            "model_version": "HER360-FeatureC-Multimodal-v1",
+            "target_role": target_role,
+            "on_paper_skill_score_pct": feature_a_skill_match_pct,
+            "on_camera_delivery_score_pct": delivery_score,
+            "paper_vs_camera_gap_pct": readiness_gap,
+            "visual_metrics": vis,
+            "audio_and_fluency_metrics": aud,
+            "deterministic_coaching_tips": tips,
+            "recommended_micro_videos": recommended_videos,
         }
