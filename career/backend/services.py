@@ -50,7 +50,163 @@ LEGAL_DISCLAIMER = (
 AUDIO_SR = 22050
 CHUNK_DURATION = 3.0
 TARGET_CHUNK_LEN = int(AUDIO_SR * CHUNK_DURATION)
-FILLER_WORDS = {"um", "uh", "erm", "like", "actually", "basically", "literally"}
+
+# Common English, Hinglish, and Hindi/Marathi spoken filler words
+FILLER_WORDS = {
+    "um", "uh", "erm", "like", "actually", "basically", "literally",
+    "matlab", "toh", "woh", "haan",
+    "मतलब", "तो", "वो", "हाँ", "म्हणजे",
+}
+
+# Verified multilingual micro-coaching video catalog (en, hi, mr)
+MICRO_COACHING_VIDEO_CATALOG: Dict[str, Dict[str, Dict[str, str]]] = {
+    "en": {
+        "video_coaching_gaze": {
+            "tag": "video_coaching_gaze",
+            "language": "en",
+            "topic": "Camera Eye-Contact & Posture Drill",
+            "title": "How To Talk to the Camera (Maintain Eye Contact without Memorising)",
+            "channel": "Salma Jafri",
+            "duration": "5:13",
+            "youtube_url": "https://www.youtube.com/watch?v=n1yILT7-8F0",
+            "embed_url": "https://www.youtube.com/embed/n1yILT7-8F0",
+        },
+        "video_coaching_voice": {
+            "tag": "video_coaching_voice",
+            "language": "en",
+            "topic": "Vocal Tone & Confident Delivery",
+            "title": "Interview Tip: Perfect Your Tone of Voice",
+            "channel": "ATD",
+            "duration": "2:20",
+            "youtube_url": "https://www.youtube.com/watch?v=8znxH49xz9k",
+            "embed_url": "https://www.youtube.com/embed/8znxH49xz9k",
+        },
+        "video_coaching_pace": {
+            "tag": "video_coaching_pace",
+            "language": "en",
+            "topic": "Speaking Speed & Pacing Control",
+            "title": "How to Avoid Speaking Too Fast",
+            "channel": "London Speech Workshop",
+            "duration": "2:05",
+            "youtube_url": "https://www.youtube.com/watch?v=xiPZwvuNmu0",
+            "embed_url": "https://www.youtube.com/embed/xiPZwvuNmu0",
+        },
+        "video_coaching_fillers": {
+            "tag": "video_coaching_fillers",
+            "language": "en",
+            "topic": "Eliminating Filler Words",
+            "title": "How to Avoid Filler Words",
+            "channel": "Alexander Lyon Communication Coach",
+            "duration": "3:04",
+            "youtube_url": "https://www.youtube.com/watch?v=hUY8DiQgUUg",
+            "embed_url": "https://www.youtube.com/embed/hUY8DiQgUUg",
+        },
+        "video_coaching_confidence": {
+            "tag": "video_coaching_confidence",
+            "language": "en",
+            "topic": "Closing the On-Paper vs On-Camera Confidence Gap",
+            "title": "Interview Confidence | 3 Steps to Feel Confident & Impress the Hiring Manager",
+            "channel": "Dr. Shadé Zahrai",
+            "duration": "7:59",
+            "youtube_url": "https://www.youtube.com/watch?v=NA5_WyR6xYM",
+            "embed_url": "https://www.youtube.com/embed/NA5_WyR6xYM",
+        },
+    },
+    "hi": {
+        "video_coaching_gaze": {
+            "tag": "video_coaching_gaze",
+            "language": "hi",
+            "topic": "Interview Body Language & Eye Contact (Hindi)",
+            "title": "Body Language in Interview in Hindi",
+            "channel": "PD Classes (Manoj Sharma)",
+            "duration": "11:52",
+            "youtube_url": "https://www.youtube.com/watch?v=FwQ0Px6PNmM",
+            "embed_url": "https://www.youtube.com/embed/FwQ0Px6PNmM",
+        },
+        "video_coaching_voice": {
+            "tag": "video_coaching_voice",
+            "language": "hi",
+            "topic": "Nervous Voice & Vocal Confidence (Hindi)",
+            "title": "Interview Nervous Voice & Voice Confidence Tips in Hindi",
+            "channel": "Media Master Class",
+            "duration": "13:57",
+            "youtube_url": "https://www.youtube.com/watch?v=kYXyi7WD0j4",
+            "embed_url": "https://www.youtube.com/embed/kYXyi7WD0j4",
+        },
+        "video_coaching_pace": {
+            "tag": "video_coaching_pace",
+            "language": "hi",
+            "topic": "Speaking Pace & Clear Delivery (Hindi)",
+            "title": "Speed Mein Bolne Ki Aadat Kaise Sudharein",
+            "channel": "Media Master Class",
+            "duration": "8:39",
+            "youtube_url": "https://www.youtube.com/watch?v=XOXPhjN4n1M",
+            "embed_url": "https://www.youtube.com/embed/XOXPhjN4n1M",
+        },
+        "video_coaching_fillers": {
+            "tag": "video_coaching_fillers",
+            "language": "hi",
+            "topic": "Fluent Communication Without Hesitation (Hindi)",
+            "title": "Communication Skills Technique for Introverts in Hindi",
+            "channel": "GREAT IDEAS GREAT LIFE",
+            "duration": "10:18",
+            "youtube_url": "https://www.youtube.com/watch?v=5BDOUOWKN7E",
+            "embed_url": "https://www.youtube.com/embed/5BDOUOWKN7E",
+        },
+        "video_coaching_confidence": {
+            "tag": "video_coaching_confidence",
+            "language": "hi",
+            "topic": "Dealing with Interview Anxiety (Hindi)",
+            "title": "Dealing with Interview Anxiety",
+            "channel": "Anubhav Jain",
+            "duration": "6:07",
+            "youtube_url": "https://www.youtube.com/watch?v=KVY4z9aNdOc",
+            "embed_url": "https://www.youtube.com/embed/KVY4z9aNdOc",
+        },
+    },
+    "mr": {
+        "video_coaching_gaze": {
+            "tag": "video_coaching_gaze",
+            "language": "mr",
+            "topic": "Interview Confidence & Presence (Marathi)",
+            "title": "Interview Madhye Kase Confident Rahal (Marathi)",
+            "channel": "Rahul Sawant",
+            "duration": "9:13",
+            "youtube_url": "https://www.youtube.com/watch?v=IqT26aRBnVM",
+            "embed_url": "https://www.youtube.com/embed/IqT26aRBnVM",
+        },
+        "video_coaching_confidence": {
+            "tag": "video_coaching_confidence",
+            "language": "mr",
+            "topic": "Overcoming Interview Fear (Marathi)",
+            "title": "Interview Chi Bhiti Door Kara (Marathi)",
+            "channel": "Rahul Sawant",
+            "duration": "5:17",
+            "youtube_url": "https://www.youtube.com/watch?v=jEBcJEoAoNA",
+            "embed_url": "https://www.youtube.com/embed/jEBcJEoAoNA",
+        },
+    },
+}
+
+
+def _get_coaching_video(tag: str, preferred_language: str = "en") -> Dict[str, Any]:
+    """Returns a curated video in the requested language, falling back with YouTube auto-captions."""
+    lang = (preferred_language or "en").strip().lower()[:2]
+    if not lang.isalpha():
+        lang = "en"
+
+    if lang in MICRO_COACHING_VIDEO_CATALOG and tag in MICRO_COACHING_VIDEO_CATALOG[lang]:
+        item = dict(MICRO_COACHING_VIDEO_CATALOG[lang][tag])
+        item["captions_fallback"] = False
+        return item
+
+    # For Marathi gaps not yet in Marathi catalog, fall back to Hindi; otherwise English + localized captions
+    fallback_lang = "hi" if (lang == "mr" and tag in MICRO_COACHING_VIDEO_CATALOG["hi"]) else "en"
+    item = dict(MICRO_COACHING_VIDEO_CATALOG[fallback_lang][tag])
+    item["embed_url"] = f"{item['embed_url']}?cc_load_policy=1&cc_lang_pref={lang}"
+    item["captions_fallback"] = True
+    item["requested_language"] = lang
+    return item
 
 
 def _minmax_norm(scores: np.ndarray) -> np.ndarray:
@@ -466,7 +622,7 @@ class VocalConfidenceCNNBiLSTM(nn.Module):
 
 
 class InterviewCoachService:
-    """Feature C: 3-Stream Multimodal Video Interview & Pitch Analyzer (Audio DL + MediaPipe + Whisper)."""
+    """Feature C: 3-Stream Multimodal Video Interview & Pitch Analyzer (Audio DL + MediaPipe + Multilingual Whisper)."""
 
     def __init__(self):
         self.device = torch.device("cpu")
@@ -497,7 +653,8 @@ class InterviewCoachService:
                 num_faces=1,
             )
             self.face_landmarker = mp_vision.FaceLandmarker.create_from_options(landmarker_options)
-            self.whisper_asr = WhisperModel("tiny.en", device="cpu", compute_type="int8")
+            # Multilingual Whisper ("tiny") supports English, Hindi, Marathi, and other Indian languages
+            self.whisper_asr = WhisperModel("tiny", device="cpu", compute_type="int8")
             self.is_ready = True
 
     def _extract_mono_audio(self, video_path: str, target_sr: int = AUDIO_SR) -> np.ndarray:
@@ -588,7 +745,7 @@ class InterviewCoachService:
     def _analyze_audio_and_speech(self, y: np.ndarray) -> dict:
         duration_sec = max(1.0, len(y) / AUDIO_SR)
 
-        # 1. Sliding 3-sec window inference using trained 1D-CNN-BiLSTM
+        # 1. Sliding 3-sec window inference using trained 1D-CNN-BiLSTM (language-agnostic prosody)
         chunk_probs = []
         for start in range(0, max(1, len(y) - TARGET_CHUNK_LEN + 1), TARGET_CHUNK_LEN):
             chunk = y[start : start + TARGET_CHUNK_LEN]
@@ -618,11 +775,15 @@ class InterviewCoachService:
             if gap_sec >= 0.6:
                 hesitation_pauses += 1
 
-        # 2. Whisper speech metrics (pass 16kHz numpy array directly)
+        # 2. Multilingual Whisper speech metrics (pass 16kHz numpy array directly)
         y_16k = librosa.resample(y, orig_sr=AUDIO_SR, target_sr=16000)
-        segments, _ = self.whisper_asr.transcribe(y_16k.astype(np.float32), beam_size=1)
+        segments, info = self.whisper_asr.transcribe(y_16k.astype(np.float32), beam_size=1)
         transcript = " ".join(s.text.strip() for s in segments).strip()
-        words = re.findall(r"\b\w+\b", transcript.lower())
+        detected_language = getattr(info, "language", "en") or "en"
+
+        # Whitespace tokenization preserves Devanagari combining marks (matras) accurately
+        cleaned_text = re.sub(r"[^\w\s\u0900-\u097F]", " ", transcript.lower())
+        words = [w for w in cleaned_text.split() if w]
         wpm = (len(words) / duration_sec) * 60.0
         filler_count = sum(1 for w in words if w in FILLER_WORDS)
 
@@ -636,6 +797,7 @@ class InterviewCoachService:
             "speaking_rate_wpm": round(wpm, 1),
             "filler_word_count": filler_count,
             "fluency_score": round(fluency_score, 1),
+            "detected_language": detected_language,
             "transcript_preview": transcript,
         }
 
@@ -644,6 +806,7 @@ class InterviewCoachService:
         video_path: str,
         target_role: str = "Data Analyst",
         feature_a_skill_match_pct: float = 84.0,
+        preferred_language: str = "auto",
     ) -> dict:
         if not self.is_ready:
             raise RuntimeError(
@@ -666,24 +829,46 @@ class InterviewCoachService:
         # Novelty Metric: On-Paper Skill Readiness (Feature A) vs On-Camera Delivery (Feature C)
         readiness_gap = round(feature_a_skill_match_pct - delivery_score, 1)
 
+        # Resolve coaching language (auto-detected spoken language or explicit user choice)
+        pref = (preferred_language or "auto").strip().lower()
+        active_lang = aud.get("detected_language", "en") if pref == "auto" else pref[:2]
+
         tips = []
         recommended_videos = []
+        seen_urls = set()
+
+        def _add_video(tag: str) -> None:
+            vid = _get_coaching_video(tag, active_lang)
+            if vid["youtube_url"] not in seen_urls:
+                seen_urls.add(vid["youtube_url"])
+                recommended_videos.append(vid)
+
         if vis["eye_contact_pct"] < 70.0:
             tips.append("Look directly at the webcam lens rather than reading notes on screen to improve eye contact.")
-            recommended_videos.append({"topic": "Camera Eye-Contact & Posture Drill (3 min)", "tag": "video_coaching_gaze"})
+            _add_video("video_coaching_gaze")
+
         if aud["vocal_confidence_score"] < 65.0 or aud["hesitation_pauses"] >= 3:
             tips.append("Your vocal tone showed slight tension/pauses; pause silently for 1 second between thoughts instead of rushing.")
-            recommended_videos.append({"topic": "Vocal Pacing & Confident Pitch Control (4 min)", "tag": "video_coaching_voice"})
+            _add_video("video_coaching_voice")
+
         if aud["speaking_rate_wpm"] > 155:
             tips.append(f"Your speaking speed ({aud['speaking_rate_wpm']} WPM) is fast; aim for 120–140 WPM for executive clarity.")
+            _add_video("video_coaching_pace")
+
         if aud["filler_word_count"] >= 3:
-            tips.append(f"Detected {aud['filler_word_count']} filler words ('um/uh/like'); replace fillers with a brief breath.")
+            tips.append(f"Detected {aud['filler_word_count']} filler words; replace fillers with a brief silent breath.")
+            _add_video("video_coaching_fillers")
+
+        if readiness_gap >= 15.0:
+            _add_video("video_coaching_confidence")
+
         if not tips:
             tips.append("Strong, composed on-camera delivery! Your vocal tone and eye contact match your on-paper readiness.")
 
         return {
             "model_version": "HER360-FeatureC-Multimodal-v1",
             "target_role": target_role,
+            "coaching_language": active_lang,
             "on_paper_skill_score_pct": feature_a_skill_match_pct,
             "on_camera_delivery_score_pct": delivery_score,
             "paper_vs_camera_gap_pct": readiness_gap,

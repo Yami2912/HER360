@@ -105,8 +105,9 @@ async def analyze_interview_video(
     file: UploadFile = File(..., description="Short .mp4 or .webm webcam response video"),
     target_role: str = Form("Data Analyst"),
     feature_a_skill_match_pct: float = Form(84.0),
+    preferred_language: str = Form("auto", description="auto, en, hi, mr, ta, te, bn"),
 ):
-    """Feature C: Analyzes uploaded video across Audio (1D-CNN-BiLSTM), Video (MediaPipe), and Fluency (Whisper)."""
+    """Feature C: Analyzes uploaded video across Audio (1D-CNN-BiLSTM), Video (MediaPipe), and Multilingual Fluency (Whisper)."""
     suffix = Path(file.filename or "clip.mp4").suffix or ".mp4"
     tmp_path = None
     try:
@@ -118,6 +119,7 @@ async def analyze_interview_video(
             video_path=tmp_path,
             target_role=target_role,
             feature_a_skill_match_pct=feature_a_skill_match_pct,
+            preferred_language=preferred_language,
         )
     except Exception as exc:
         raise HTTPException(status_code=500, detail=str(exc))
