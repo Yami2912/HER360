@@ -5,6 +5,7 @@ import requests
 
 
 def haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
+    """Calculate distance in kilometers between two GPS coordinates."""
     earth_radius_km = 6371.0
     p1, p2 = math.radians(lat1), math.radians(lat2)
     dp = math.radians(lat2 - lat1)
@@ -66,7 +67,7 @@ class PsychiatristLocatorService:
                 "status": "configuration_required",
                 "provider": None,
                 "results": [],
-                "message": "Set GOOGLE_MAPS_API_KEY for text/area search, or pass (lat, lng) for OpenStreetMap lookup.",
+                "message": "Set GOOGLE_MAPS_API_KEY for area text search, or pass (lat, lng) for OpenStreetMap lookup.",
             }
 
         return {
