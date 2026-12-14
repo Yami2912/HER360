@@ -7,20 +7,20 @@ except ImportError:
     from psychiatrist_locator import PsychiatristLocatorService
 
 
-CRISIS_SUPPORT_NOTE = (
-    "If you are experiencing overwhelming distress or thoughts of self-harm, "
-    "please reach out immediately to local emergency services or a 24/7 mental health helpline "
-    "(e.g., Tele-MANAS in India: 14416 / 1800-891-4416)."
+CRISIS_SUPPORT_MESSAGE = (
+    "If you are in severe distress or having thoughts of self-harm, please contact "
+    "local emergency services or a 24/7 helpline immediately (for example, "
+    "Tele-MANAS in India: 14416 or 1800-891-4416)."
 )
 
 
 class MentalHealthCoordinatorAdapter:
-    COMPAT_VERSION = "coordinator-draft-0.1"
+    CONTRACT_VERSION = "coordinator-draft-0.1"
 
     def __init__(self, locator_service: Optional[PsychiatristLocatorService] = None):
         self.locator_service = locator_service or PsychiatristLocatorService()
 
-    def enrich_payload(
+    def attach_nearby_psychiatrists(
         self,
         coordinator_payload: Dict[str, Any],
         lat: Optional[float] = None,
@@ -28,28 +28,26 @@ class MentalHealthCoordinatorAdapter:
         area_query: Optional[str] = None,
         radius_meters: int = 5000,
         max_results: int = 5,
-        high_distress_flag: bool = False,
+        high_distress: bool = False,
     ) -> Dict[str, Any]:
-        payload = deepcopy(coordinator_payload)
-        payload.setdefault("coordinator_compat", self.COMPAT_VERSION)
+        updated = deepcopy(coordinator_payload)
+        updated.setdefault("coordinator_compat", self.CONTRACT_VERSION)
 
-        aux = payload.setdefault("auxiliary_outputs", {})
-        mh_block = aux.setdefault("mental_health", {})
+        aux = updated.setdefault("auxiliary_outputs", {})
+        mh_section = aux.setdefault("mental_health", {})
 
-        directory_response = self.locator_service.find_nearby(
+        mh_section["nearby_psychiatrists"] = self.locator_service.find_nearby(
             lat=lat,
             lng=lng,
             area_query=area_query,
             radius_meters=radius_meters,
             max_results=max_results,
         )
-
-        mh_block["nearby_psychiatrists"] = directory_response
-        mh_block["non_diagnostic_notice"] = (
-            "HER360 provides supportive well-being tracking and clinician discovery, "
-            "not medical or psychiatric diagnosis."
+        mh_section["non_diagnostic_disclaimer"] = (
+            "This feature helps locate mental health professionals for support and "
+            "scheduling; it does not provide clinical diagnosis."
         )
-        if high_distress_flag:
-            mh_block["urgent_support"] = CRISIS_SUPPORT_NOTE
+        if high_distress:
+            mh_section["crisis_support"] = CRISIS_SUPPORT_MESSAGE
 
-        return payload
+        return updated
