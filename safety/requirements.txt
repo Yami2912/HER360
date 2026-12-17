@@ -1,0 +1,14 @@
+numpy
+scipy
+scikit-learn
+librosa
+soundfile
+joblib
+fastapi>=0.110
+pydantic>=2
+uvicorn
+python-multipart
+requests
+torch            # only for the CNN in the notebook
+pytest
+httpx            # for FastAPI's TestClient
