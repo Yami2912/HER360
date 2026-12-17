@@ -84,3 +84,10 @@ layer-wise learning rates, full), trained on PCOSGen only, Borna = unseen hospit
 best single runs: EfficientNet-B0 gradual 0.837, ViT-small full 0.82-0.83, VGG16 full 0.807. Two identical runs differed by up to
 0.16 for ViT (GPU randomness). Stage B (more copies / 1,000 per class): no consistent gain; D3 overfits (train loss 0.004, val loss rising).
 Logs of both runs included. The app model is unchanged (v3.1). v6 (5-seed repeats + app setting) pending.
+
+## v6 · 5-seed repeats + app setting (17 Dec 2026) — `v6_seed_repeats_2026-12-17/`
+Part 1 (PCOSGen training, Borna unseen, mean ± SD of 5 seeds): VGG16 last block 0.864 ± 0.006 (best, most stable);
+ResNet-50 gradual 0.819 ± 0.039 (winner by the pre-set rule: highest mean validation AUROC, 0.989); ViT-small full 0.786 ± 0.062;
+EfficientNet-B0 gradual 0.766 ± 0.058; VGG16 full 0.683 ± 0.116; VGG16 layer-wise D2 0.682 ± 0.202 (its single v5 run of 0.901 was luck).
+Earlier best in this setting: 0.776 ± 0.025. Part 2 (app setting, 2 seeds): ViT-small full 0.932 ± 0.028, ResNet-50 gradual 0.921 ± 0.015,
+vs the deployed v3.1 model 0.942 → **deployed model kept**. Fine-tuning helps most on a hospital never seen in training.

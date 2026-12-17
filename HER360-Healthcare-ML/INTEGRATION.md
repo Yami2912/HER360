@@ -132,7 +132,7 @@ Integration checklist (team backend):
 
 ## 6. Updating the ultrasound model later
 
-Fine-tuning experiments (v5/v6 notebooks in `notebooks/pcos_ultrasound/`) may produce a better model. If one beats
+Fine-tuning experiments (v5/v6, 17 Dec) did not beat the deployed model in the app setting (0.921–0.932 vs 0.942), so v3.1 stays. If a later model beats
 the current app model (Borna cross-fitted AUROC 0.942) in the same app setting:
 1. Replace `pcos_us_model.pt` (Drive) and `pcos_us_config.json` (git) with the new pair. The config carries the new
    `model_version`, cut-off and preprocessing; the service reads them, so **no code or route changes**.

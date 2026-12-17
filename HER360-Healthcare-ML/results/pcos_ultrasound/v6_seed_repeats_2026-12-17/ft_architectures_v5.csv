@@ -1,0 +1,17 @@
+model,strategy,trainable_M,share
+VGG16,S0,0.001,0%
+VGG16,S1,7.08,48%
+VGG16,S2,12.98,88%
+VGG16,S5,14.715,100%
+ResNet-50,S0,0.002,0%
+ResNet-50,S1,14.967,64%
+ResNet-50,S2,22.065,94%
+ResNet-50,S5,23.51,100%
+EfficientNet-B0,S0,0.001,0%
+EfficientNet-B0,S1,1.131,28%
+EfficientNet-B0,S2,3.157,79%
+EfficientNet-B0,S5,4.009,100%
+ViT-small,S0,0.0,0%
+ViT-small,S1,5.325,25%
+ViT-small,S2,10.648,49%
+ViT-small,S5,21.666,100%
