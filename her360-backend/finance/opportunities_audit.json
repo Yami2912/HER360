@@ -1,0 +1,211 @@
+﻿[
+    {
+        "availability_status":  "information_resource",
+        "category":  "assistance",
+        "description":  "Portal for state scholarships, fee reimbursement and maintenance allowances; not itself a benefit.",
+        "eligibility_capture_status":  "not_applicable_or_scheme_specific",
+        "id":  14,
+        "is_demo":  false,
+        "name":  "MahaDBT Scholarship and Benefit Portal",
+        "provider":  "Government of Maharashtra",
+        "record_kind":  "discovery_and_application_portal"
+    },
+    {
+        "availability_status":  "information_resource",
+        "category":  "assistance",
+        "description":  "Portal for scheme discovery, eligibility checking and applications; One Time Registration required.",
+        "eligibility_capture_status":  "not_applicable_or_scheme_specific",
+        "id":  13,
+        "is_demo":  false,
+        "name":  "National Scholarship Portal",
+        "provider":  "Government of India",
+        "record_kind":  "discovery_and_application_portal"
+    },
+    {
+        "availability_status":  "paused_pending_confirmation",
+        "category":  "assistance",
+        "description":  "Guideline dated 07-12-2023: no income ceiling; new project; special-category contribution 5%; subsidy 25% urban / 35% rural; project ceiling ₹50 lakh manufacturing / ₹20 lakh service-business.",
+        "eligibility_capture_status":  "paused_pending_confirmation_of_fy_2026_27_continuation",
+        "id":  11,
+        "is_demo":  false,
+        "name":  "Prime Minister\u0027s Employment Generation Programme",
+        "provider":  "Ministry of MSME / KVIC",
+        "record_kind":  "government_scheme"
+    },
+    {
+        "availability_status":  "information_resource",
+        "category":  "assistance",
+        "description":  "Directory for discovering finance, grants and schemes relevant to women entrepreneurs; this portal is not itself a grant.",
+        "eligibility_capture_status":  "individual_schemes_require_separate_review",
+        "id":  4,
+        "is_demo":  false,
+        "name":  "Women Entrepreneurship Platform — Access to Finance",
+        "provider":  "Women Entrepreneurship Platform, NITI Aayog",
+        "record_kind":  "discovery_directory"
+    },
+    {
+        "availability_status":  "information_resource",
+        "category":  "investment_education",
+        "description":  "Explains goals, horizon, risk appetite, knowledge, safety, returns and liquidity.",
+        "eligibility_capture_status":  "not_applicable_or_scheme_specific",
+        "id":  9,
+        "is_demo":  false,
+        "name":  "SEBI Investor — Factors to Consider Before Investing",
+        "provider":  "SEBI",
+        "record_kind":  "financial_education_resource"
+    },
+    {
+        "availability_status":  "information_resource",
+        "category":  "investment_education",
+        "description":  "Explains mutual-fund risk levels and how Riskometer communicates scheme risk.",
+        "eligibility_capture_status":  "not_applicable_or_scheme_specific",
+        "id":  8,
+        "is_demo":  false,
+        "name":  "SEBI Investor — Understanding the Riskometer",
+        "provider":  "SEBI",
+        "record_kind":  "financial_education_resource"
+    },
+    {
+        "availability_status":  "information_resource",
+        "category":  "investment_education",
+        "description":  "Explains investor rights, responsibilities, grievance redressal and safe investing practices.",
+        "eligibility_capture_status":  "not_applicable_or_scheme_specific",
+        "id":  20,
+        "is_demo":  false,
+        "name":  "SEBI Investor Charter",
+        "provider":  "SEBI",
+        "record_kind":  "financial_education_resource"
+    },
+    {
+        "availability_status":  "available_for_screening",
+        "category":  "loan",
+        "description":  "Credit guarantee support for eligible collateral-free credit facilities extended to Micro and Small Enterprises through CGTMSE Member Lending Institutions. The Ministry of MSME states a guarantee ceiling of ₹10 crore per borrower effective 01-04-2025. CGTMSE Circular 241/2024-25 (10-12-2024) sets guarantee coverage for women-led enterprises at up to 90%, subject to the scheme\u0027s applicable terms.",
+        "eligibility_capture_status":  "not_encoded_pending_rule_level_verification",
+        "id":  12,
+        "is_demo":  false,
+        "name":  "Credit Guarantee Scheme for Micro and Small Enterprises",
+        "provider":  "CGTMSE / MSME Maharashtra",
+        "record_kind":  "lender_support_programme"
+    },
+    {
+        "availability_status":  "information_resource",
+        "category":  "loan",
+        "description":  "Portal for discovering and applying to credit-linked government schemes. Eligibility depends on the selected scheme and lender.",
+        "eligibility_capture_status":  "scheme_specific_rules_not_yet_captured",
+        "id":  5,
+        "is_demo":  false,
+        "name":  "JanSamarth — Government Credit-Linked Schemes Portal",
+        "provider":  "Government of India",
+        "record_kind":  "discovery_and_application_portal"
+    },
+    {
+        "availability_status":  "available_for_screening",
+        "category":  "loan",
+        "description":  "Central NBCFDC New Swarnima: women belonging to Backward Classes with annual family income below double the poverty line may obtain a loan up to ₹1,00,000 at 5% p.a.; NBCFDC finances 95% of project cost. The Ministry page states income limits of ₹81,000 (rural) and ₹1,03,000 (urban).",
+        "eligibility_capture_status":  "not_encoded_pending_rule_level_verification",
+        "id":  3,
+        "is_demo":  false,
+        "name":  "New Swarnima Scheme for Women (NBCFDC)",
+        "provider":  "NBCFDC / Ministry of Social Justice",
+        "record_kind":  "government_scheme"
+    },
+    {
+        "availability_status":  "available_for_screening",
+        "category":  "loan",
+        "description":  "Collateral-free institutional credit to eligible micro-enterprises: Shishu up to ₹50,000; Kishor above ₹50,000 and up to ₹5 lakh; Tarun above ₹5 lakh and up to ₹10 lakh; Tarun Plus above ₹10 lakh and up to ₹20 lakh only for entrepreneurs who successfully repaid a previous Tarun loan. Includes non-farm activities and allied agriculture such as poultry, dairy and beekeeping.",
+        "eligibility_capture_status":  "not_encoded_pending_rule_level_verification",
+        "id":  10,
+        "is_demo":  false,
+        "name":  "Pradhan Mantri MUDRA Yojana",
+        "provider":  "Department of Financial Services, Ministry of Finance",
+        "record_kind":  "government_scheme"
+    },
+    {
+        "availability_status":  "available_for_screening",
+        "category":  "loan",
+        "description":  "Collateral-free, guarantor-free education loan product for eligible students admitted to designated Quality Higher Educational Institutions (QHEIs). Loans up to ₹7.5 lakh receive a 75% Government credit guarantee. Separately, eligible students with family income up to ₹8 lakh may receive 3% interest subvention during the moratorium on loans up to ₹10 lakh; eligible students with family income up to ₹4.5 lakh may receive full interest subvention during the moratorium. Management-quota admissions are excluded.",
+        "eligibility_capture_status":  "not_encoded_pending_rule_level_verification",
+        "id":  6,
+        "is_demo":  false,
+        "name":  "Pradhan Mantri Vidyalaxmi Scheme",
+        "provider":  "Department of Higher Education / Government of India",
+        "record_kind":  "government_scheme"
+    },
+    {
+        "availability_status":  "available_for_screening",
+        "category":  "loan",
+        "description":  "Maharashtra Swarnima listing: OBC women domiciled in Maharashtra, aged 18–50, with annual family income up to ₹98,000 in rural areas or ₹1,20,000 in urban areas. It describes support up to ₹5,00,000 per Self-Help Group project, with ₹25,000 per beneficiary (up to 20 members), 95% central and 5% state funding, no beneficiary contribution, 5% annual interest and repayment up to 3 years.",
+        "eligibility_capture_status":  "not_encoded_pending_rule_level_verification",
+        "id":  21,
+        "is_demo":  false,
+        "name":  "Swarnima Scheme (Maharashtra)",
+        "provider":  "Department of Social Justice \u0026 Special Assistance, Government of Maharashtra; implemented with NBCFDC and state corporation",
+        "record_kind":  "government_scheme"
+    },
+    {
+        "availability_status":  "available_for_screening",
+        "category":  "savings",
+        "description":  "Government small-savings certificate. India Post page displayed 7.7% p.a.",
+        "eligibility_capture_status":  "not_encoded_pending_rule_level_verification",
+        "id":  19,
+        "is_demo":  false,
+        "name":  "National Savings Certificate",
+        "provider":  "Department of Posts",
+        "record_kind":  "savings_product"
+    },
+    {
+        "availability_status":  "information_resource",
+        "category":  "savings",
+        "description":  "Official information reference for government small-savings schemes. Individual products have different age, guardian, deposit and withdrawal conditions.",
+        "eligibility_capture_status":  "product_specific_rules_not_yet_captured",
+        "id":  7,
+        "is_demo":  false,
+        "name":  "National Savings Institute — Government Small Savings Information",
+        "provider":  "National Savings Institute, Government of India",
+        "record_kind":  "product_information_directory"
+    },
+    {
+        "availability_status":  "available_for_screening",
+        "category":  "savings",
+        "description":  "Recurring deposit for periodic savings. India Post page displayed 6.7% p.a.",
+        "eligibility_capture_status":  "not_encoded_pending_rule_level_verification",
+        "id":  16,
+        "is_demo":  false,
+        "name":  "National Savings Recurring Deposit Account",
+        "provider":  "Department of Posts",
+        "record_kind":  "savings_product"
+    },
+    {
+        "availability_status":  "available_for_screening",
+        "category":  "savings",
+        "description":  "Fixed-tenure deposit. India Post page displayed 6.9%–7.5% by tenure.",
+        "eligibility_capture_status":  "not_encoded_pending_rule_level_verification",
+        "id":  17,
+        "is_demo":  false,
+        "name":  "National Savings Time Deposit Account",
+        "provider":  "Department of Posts",
+        "record_kind":  "savings_product"
+    },
+    {
+        "availability_status":  "available_for_screening",
+        "category":  "savings",
+        "description":  "Small-savings deposit paying interest monthly. India Post page displayed 7.4% p.a.",
+        "eligibility_capture_status":  "not_encoded_pending_rule_level_verification",
+        "id":  18,
+        "is_demo":  false,
+        "name":  "Post Office Monthly Income Scheme",
+        "provider":  "Department of Posts",
+        "record_kind":  "savings_product"
+    },
+    {
+        "availability_status":  "available_for_screening",
+        "category":  "savings",
+        "description":  "Long-term government small-savings account. India Post page displayed 7.1% p.a. at source capture.",
+        "eligibility_capture_status":  "not_encoded_pending_rule_level_verification",
+        "id":  15,
+        "is_demo":  false,
+        "name":  "Public Provident Fund",
+        "provider":  "Department of Posts / authorised banks",
+        "record_kind":  "savings_product"
+    }
+]

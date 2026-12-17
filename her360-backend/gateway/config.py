@@ -33,6 +33,11 @@ TOKEN_HOURS = float(os.environ.get("TOKEN_HOURS", 24))
 # Fertility ovulation estimator used by the cycle overview: "v2" abstains when cycles are too irregular (matches the
 # Menstrual predictor, which also refuses), "v1" always gives a low-confidence date. TEAM DECISION, see INTEGRATION_HEALTHCARE.md
 FERTILITY_OVULATION_VERSION = os.environ.get("FERTILITY_OVULATION_VERSION", "v2")
+# Finance (Flask) and Career (FastAPI) run as their own small servers; the gateway forwards to them
+FINANCE_PORT = int(os.environ.get("FINANCE_PORT", 8001))
+CAREER_PORT = int(os.environ.get("CAREER_PORT", 8002))
+FINANCE_URL = os.environ.get("FINANCE_URL", f"http://127.0.0.1:{FINANCE_PORT}")
+CAREER_URL = os.environ.get("CAREER_URL", f"http://127.0.0.1:{CAREER_PORT}")
 
 if not SECRET_KEY:
     if DATABASE_URL.startswith("sqlite"):

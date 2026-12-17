@@ -1,0 +1,10 @@
+# Career's AI packages (large, about 1-2 GB). Install AFTER requirements.txt:
+#   pip install -r requirements-career.txt
+# The first start of Career also downloads its sentence model (all-MiniLM-L6-v2) and Whisper 'tiny' (needs internet).
+# Without these, everything else still works and /career/... answers "Career service is not running".
+sentence-transformers>=3.0.0
+faster-whisper
+mediapipe
+librosa
+av
+psycopg2-binary

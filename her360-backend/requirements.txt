@@ -1,4 +1,4 @@
-# HER360 backend (gateway + healthcare modules). Finance/Career add theirs when integrated.
+# HER360 backend: gateway + Healthcare + Finance. Career's large AI packages are in requirements-career.txt.
 fastapi>=0.115
 uvicorn[standard]>=0.30
 pydantic>=2.7
@@ -19,3 +19,7 @@ requests
 joblib
 alembic
 pytest
+# Finance (Flask)
+flask>=3.1
+flask-sqlalchemy>=3.1
+python-dotenv

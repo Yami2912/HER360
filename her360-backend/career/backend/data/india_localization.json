@@ -1,0 +1,296 @@
+{
+    "exact_roles": {
+        "15-2051.00": {
+            "nco_2015_reference": "NCO-2015: 2120.0300 (Data & Statistical Analysts)",
+            "indian_job_titles": [
+                "Data Scientist",
+                "Data Analyst",
+                "ML / Analytics Consultant"
+            ],
+            "estimated_reentry_ctc_inr": "₹6.5 – ₹14.0 LPA",
+            "indian_returnship_programs": [
+                "Infosys Restart",
+                "Tata SCIP",
+                "Amazon Rekindle",
+                "HerKey Tech Returnships"
+            ],
+            "indian_tools_context": [
+                "Python",
+                "SQL",
+                "Power BI",
+                "Tableau",
+                "Excel"
+            ]
+        },
+        "15-1252.00": {
+            "nco_2015_reference": "NCO-2015: 2512.0100 (Software Developers)",
+            "indian_job_titles": [
+                "Full-Stack Developer",
+                "Backend Engineer",
+                "Software Development Engineer (SDE)"
+            ],
+            "estimated_reentry_ctc_inr": "₹6.0 – ₹15.0 LPA",
+            "indian_returnship_programs": [
+                "Microsoft Springboard",
+                "Thoughtworks Vapasi",
+                "Amazon Rekindle",
+                "Infosys Restart"
+            ],
+            "indian_tools_context": [
+                "Git",
+                "REST APIs",
+                "React",
+                "Node.js / Python",
+                "Cloud (AWS/Azure)"
+            ]
+        },
+        "15-1253.00": {
+            "nco_2015_reference": "NCO-2015: 2519.0100 (Software Quality Assurance Analysts)",
+            "indian_job_titles": [
+                "QA Automation Engineer",
+                "SDET",
+                "Software Test Analyst"
+            ],
+            "estimated_reentry_ctc_inr": "₹4.5 – ₹10.5 LPA",
+            "indian_returnship_programs": [
+                "TCS Rebegin",
+                "Wipro Begin Again",
+                "Cognizant Returnship",
+                "HerKey"
+            ],
+            "indian_tools_context": [
+                "Selenium",
+                "Postman",
+                "JIRA",
+                "Playwright",
+                "SQL"
+            ]
+        },
+        "15-1255.00": {
+            "nco_2015_reference": "NCO-2015: 2166.0200 (Web & Digital Interface Designers)",
+            "indian_job_titles": [
+                "UI/UX Designer",
+                "Product Designer",
+                "Frontend Web Designer"
+            ],
+            "estimated_reentry_ctc_inr": "₹4.5 – ₹11.0 LPA",
+            "indian_returnship_programs": [
+                "Adobe SheCodes / Returnship",
+                "Flipkart Runway",
+                "HerKey Design Roles"
+            ],
+            "indian_tools_context": [
+                "Figma",
+                "Adobe XD",
+                "HTML/CSS",
+                "Design Systems"
+            ]
+        },
+        "13-1071.00": {
+            "nco_2015_reference": "NCO-2015: 2423.0100 (Human Resources Specialists)",
+            "indian_job_titles": [
+                "HR Business Partner (HRBP)",
+                "Talent Acquisition Specialist",
+                "People Operations Lead"
+            ],
+            "estimated_reentry_ctc_inr": "₹4.0 – ₹9.5 LPA",
+            "indian_returnship_programs": [
+                "Tata SCIP",
+                "Genpact Career 2.0",
+                "HerKey HR Returnships",
+                "LinkedIn Returnships"
+            ],
+            "indian_tools_context": [
+                "SAP SuccessFactors",
+                "Workday",
+                "Zoho People",
+                "MS Excel"
+            ]
+        },
+        "13-2011.00": {
+            "nco_2015_reference": "NCO-2015: 2411.0100 (Accountants and Auditors)",
+            "indian_job_titles": [
+                "Financial Analyst",
+                "Chartered / Senior Accountant",
+                "Tax & GST Compliance Specialist"
+            ],
+            "estimated_reentry_ctc_inr": "₹4.0 – ₹10.0 LPA",
+            "indian_returnship_programs": [
+                "Deloitte Encore",
+                "EY Reconnect",
+                "KPMG Returning Mothers",
+                "Tata SCIP"
+            ],
+            "indian_tools_context": [
+                "Tally Prime",
+                "SAP FICO",
+                "Zoho Books",
+                "GST Portal",
+                "Advanced Excel"
+            ]
+        },
+        "13-1161.00": {
+            "nco_2015_reference": "NCO-2015: 2431.0100 (Market Research & Marketing Specialists)",
+            "indian_job_titles": [
+                "Digital Marketing Manager",
+                "Growth & Content Strategist",
+                "Brand Analyst"
+            ],
+            "estimated_reentry_ctc_inr": "₹4.0 – ₹9.5 LPA",
+            "indian_returnship_programs": [
+                "HUL Career by Choice",
+                "HerKey Flexible Roles",
+                "Google DigiPivot"
+            ],
+            "indian_tools_context": [
+                "Google Analytics 4",
+                "Meta Ads",
+                "SEO/SEM Tools",
+                "HubSpot / Zoho CRM"
+            ]
+        },
+        "13-1082.00": {
+            "nco_2015_reference": "NCO-2015: 2421.0300 (Project Management Specialists)",
+            "indian_job_titles": [
+                "Project Manager",
+                "Scrum Master",
+                "Program Coordinator"
+            ],
+            "estimated_reentry_ctc_inr": "₹6.5 – ₹15.0 LPA",
+            "indian_returnship_programs": [
+                "Infosys Restart",
+                "IBM Tech Re-Entry",
+                "Capgemini Career Comeback",
+                "Tata SCIP"
+            ],
+            "indian_tools_context": [
+                "JIRA",
+                "Confluence",
+                "MS Project",
+                "Agile / Scrum"
+            ]
+        }
+    },
+    "major_groups": {
+        "15": {
+            "nco_2015_reference": "NCO-2015 Division 25 (ICT & Data Professionals)",
+            "indian_job_titles": [
+                "IT Analyst",
+                "Software / Data Specialist",
+                "Systems Consultant"
+            ],
+            "estimated_reentry_ctc_inr": "₹5.5 – ₹13.0 LPA",
+            "indian_returnship_programs": [
+                "Infosys Restart",
+                "TCS Rebegin",
+                "Amazon Rekindle",
+                "HerKey"
+            ],
+            "indian_tools_context": [
+                "Python",
+                "SQL",
+                "Git",
+                "Cloud & Analytics Tools"
+            ]
+        },
+        "13": {
+            "nco_2015_reference": "NCO-2015 Division 24 (Business, Finance & Administration)",
+            "indian_job_titles": [
+                "Business Operations Analyst",
+                "Finance / HR Specialist",
+                "Corporate Consultant"
+            ],
+            "estimated_reentry_ctc_inr": "₹4.5 – ₹10.5 LPA",
+            "indian_returnship_programs": [
+                "Tata SCIP",
+                "Deloitte Encore",
+                "Genpact Career 2.0",
+                "HerKey"
+            ],
+            "indian_tools_context": [
+                "MS Excel",
+                "SAP / Zoho",
+                "Power BI",
+                "Tally Prime"
+            ]
+        },
+        "11": {
+            "nco_2015_reference": "NCO-2015 Division 12–13 (Managers & Program Leads)",
+            "indian_job_titles": [
+                "Operations Manager",
+                "Program Lead",
+                "Delivery Manager"
+            ],
+            "estimated_reentry_ctc_inr": "₹7.0 – ₹16.0 LPA",
+            "indian_returnship_programs": [
+                "Tata SCIP",
+                "HUL Career by Choice",
+                "Amazon Rekindle"
+            ],
+            "indian_tools_context": [
+                "JIRA",
+                "MS Office Suite",
+                "ERP Dashboards"
+            ]
+        },
+        "25": {
+            "nco_2015_reference": "NCO-2015 Division 23 (Teaching & EdTech Professionals)",
+            "indian_job_titles": [
+                "Curriculum Designer",
+                "Academic Mentor / Educator",
+                "Corporate Trainer"
+            ],
+            "estimated_reentry_ctc_inr": "₹3.5 – ₹8.5 LPA",
+            "indian_returnship_programs": [
+                "HerKey Remote Teaching",
+                "SWAYAM / NPTEL Mentorship",
+                "EdTech Flexible Roles"
+            ],
+            "indian_tools_context": [
+                "LMS Platforms",
+                "Google Workspace",
+                "Canva",
+                "Interactive Assessment Tools"
+            ]
+        },
+        "43": {
+            "nco_2015_reference": "NCO-2015 Division 41–42 (Office & Customer Operations)",
+            "indian_job_titles": [
+                "Customer Success Executive",
+                "Operations Coordinator",
+                "Executive Assistant"
+            ],
+            "estimated_reentry_ctc_inr": "₹3.0 – ₹6.5 LPA",
+            "indian_returnship_programs": [
+                "Genpact Career 2.0",
+                "HerKey Work-From-Home",
+                "Teleperformance Returnships"
+            ],
+            "indian_tools_context": [
+                "Zoho CRM",
+                "Freshdesk",
+                "MS Excel",
+                "Google Workspace"
+            ]
+        }
+    },
+    "default": {
+        "nco_2015_reference": "NCO-2015 Aligned Indian Workforce Role",
+        "indian_job_titles": [
+            "Domain Specialist",
+            "Associate Consultant",
+            "Flexible Project Associate"
+        ],
+        "estimated_reentry_ctc_inr": "₹4.0 – ₹9.0 LPA",
+        "indian_returnship_programs": [
+            "HerKey (JobsForHer)",
+            "Tata SCIP",
+            "NSDC Skill India Returnship Tracks"
+        ],
+        "indian_tools_context": [
+            "MS Excel",
+            "Google Workspace",
+            "Domain-Specific Indian Enterprise Tools"
+        ]
+    }
+}

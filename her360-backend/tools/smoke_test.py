@@ -80,6 +80,41 @@ check("paused state pauses Menstrual and Fertility together",
 check("paused output gives no reason", "postpartum" not in json.dumps(o).lower())
 call("PUT", "/integrated/me/reproductive-state", dict(reproductive_state="cycle_tracking"), token=tok)
 
+# ---------------- Finance (its own server, through the gateway) ----------------
+s, h = call("GET", "/health")
+if h.get("finance_service") != "running":
+    print("SKIP  Finance steps: Finance service is not running (see finance_service.log)")
+else:
+    s, fp = call("POST", "/finance/me/profile", dict(state="Maharashtra", employment_status="student",
+                 monthly_income_range="below_10000", financial_goals=["save_money", "borrow_or_fund"]), token=tok)
+    check("Finance profile (age filled in from the account)", s in (200, 201), fp)
+    s, fr = call("GET", "/finance/me/recommendations", token=tok)
+    check("Finance scheme recommendations", s == 200, fr)
+    s, fc = call("GET", "/finance/me/coordinator", token=tok)
+    check("Finance Coordinator result", s == 200 and fc.get("submodule") == "Finance", fc)
+    other = call("POST", "/auth/signup", dict(email=f"other_{uuid.uuid4().hex[:8]}@her360.test", password="smoke-test-password",
+                 date_of_birth="2001-01-01"))[1]["token"]
+    check("another user has no access to my Finance profile", call("GET", "/finance/me/recommendations", token=other)[0] == 404)
+
+# ---------------- Career (its own server, through the gateway) ----------------
+if h.get("career_service") != "running":
+    print("SKIP  Career steps: Career service is not running (see career_service.log; first start downloads models)")
+else:
+    s, cr = call("POST", "/career/recommend", dict(summary_text="I studied commerce and want to restart my career after a break",
+                 weekly_hours=10), token=tok)
+    check("Career recommendations", s == 200 and cr.get("recommendations"), cr)
+    check("Healthcare + Finance context reached Career", "cross_module_context_used" in cr, cr)
+    print("      context used:", cr.get("cross_module_context_used"), "| top role:",
+          (cr.get("recommendations") or [{}])[0].get("title"))
+    s, _ = call("POST", "/career/me/profile", dict(summary_text="Commerce graduate, 3 years break", core_skills=["Writing"],
+                software_tools=["Excel"], weekly_hours=10), token=tok)
+    check("Career profile saved under my account", s == 200 and call("GET", "/career/me/profile", token=tok)[0] == 200)
+    s, ra = call("POST", "/career/rights-assistant", dict(query="How many weeks of maternity leave am I entitled to?"), token=tok)
+    check("Workplace rights assistant", s == 200, ra)
+
+s, allm = call("GET", "/integrated/me/all-modules", token=tok)
+check("every module's result in one call", s == 200 and "healthcare" in allm, allm)
+
 print("\nALL PASSED" if ok_all else "\nSOME CHECKS FAILED: read the FAIL lines above")
 print(f"(test user left in the database: {email})")
 sys.exit(0 if ok_all else 1)

@@ -7,3 +7,6 @@ __pycache__/
 *.pt
 *.zip
 kaggle.json
+*_service.log
+finance/uploads/
+finance_uploads/
