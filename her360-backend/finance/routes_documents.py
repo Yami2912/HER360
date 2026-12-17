@@ -1,11 +1,11 @@
+from models_evidence_matching import RequirementEvidenceMatch, SchemeRequirement
+from evidence_matcher import match_profile_requirements
 import hashlib
 import os
 from pathlib import Path
 from uuid import uuid4
 from flask import Blueprint, current_app, jsonify, request
 from werkzeug.utils import secure_filename
-
-from models_documents import DocumentReviewFlag, ExtractedEvidenceField, UploadedDocument
 
 from document_intelligence import StubPlaceholderExtractor, evaluate_extraction_uncertainty
 from extensions import db
@@ -32,7 +32,7 @@ def _get_storage_dir() -> Path:
 @documents_bp.post("/profiles/<int:profile_id>/documents")
 def upload_document(profile_id: int):
     if "file" not in request.files:
-        return jsonify({"error": "Missing 'file' in multipart form-data"}), 400
+        return jsonify({"readiness_matches_refreshed": locals().get("refreshed", False),"error": "Missing 'file' in multipart form-data"}), 400
 
     upload = request.files["file"]
     if not upload.filename:
@@ -105,6 +105,8 @@ def upload_document(profile_id: int):
             )
 
         db.session.commit()
+
+        refreshed = _refresh_profile_matches(profile_id)
     except Exception as exc:
         db.session.rollback()
         doc.processing_status = "failed"
@@ -176,37 +178,36 @@ def get_document(document_id: int):
         }
     )
 
+def _refresh_profile_matches(profile_id: int) -> bool:
+    try:
+        requirements = SchemeRequirement.query.order_by(SchemeRequirement.id).all()
+        if not requirements:
+            return False
 
-# HER360 integration fix: moved below the blueprint definition (it was attached to a blueprint that was
-# replaced a few lines later, so the route never existed). Same URL: /api/documents/<id>/flags/<id>/resolve
-@documents_bp.post("/documents/<int:document_id>/flags/<int:flag_id>/resolve")
-def resolve_document_flag(document_id: int, flag_id: int):
-    doc = db.session.get(UploadedDocument, document_id)
-    if not doc:
-        return jsonify({"error": "Document not found"}), 404
+        documents = (
+            UploadedDocument.query.filter_by(profile_id=profile_id)
+            .order_by(UploadedDocument.id.desc())
+            .all()
+        )
+        matches = match_profile_requirements(profile_id, requirements, documents)
 
-    flag = db.session.get(DocumentReviewFlag, flag_id)
-    if not flag or flag.document_id != doc.id:
-        return jsonify({"error": "Review flag not found for document"}), 404
-
-    payload = request.get_json(silent=True) or {}
-    field_id = payload.get("field_id")
-    if field_id is not None:
-        field = db.session.get(ExtractedEvidenceField, field_id)
-        if field and field.document_id == doc.id:
-            field.reviewed_by_user = True
-            field.verified_status = "verified"
-
-    flag.resolved = True
-
-    remaining_unresolved = any(not f.resolved for f in (doc.flags or []))
-    if not remaining_unresolved and doc.processing_status == "needs_review":
-        doc.processing_status = "processed"
-
-    db.session.commit()
-    return jsonify({
-        "document_id": doc.id,
-        "flag_id": flag.id,
-        "resolved": flag.resolved,
-        "processing_status": doc.processing_status,
-    }), 200
+        RequirementEvidenceMatch.query.filter_by(profile_id=profile_id).delete(
+            synchronize_session=False
+        )
+        for m in matches:
+            db.session.add(
+                RequirementEvidenceMatch(
+                    profile_id=profile_id,
+                    opportunity_id=m.opportunity_id,
+                    requirement_id=m.requirement_id,
+                    document_id=m.document_id,
+                    match_status=m.match_status,
+                    reason=m.reason,
+                    details=m.details,
+                )
+            )
+        db.session.commit()
+        return True
+    except Exception:
+        db.session.rollback()
+        return False

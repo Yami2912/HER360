@@ -3,7 +3,7 @@
 ```
 her360-backend/
 ├── healthcare/   Menstrual, PCOS (Gayatri) + Fertility, Mental Health (teammate)      unchanged
-├── finance/      Finance (Palak, Flask)                                    2 one-line bug fixes, see CHANGES.md
+├── finance/      Finance (Palak, Flask): her finance_backend folder + adapter   1 bug fix, see CHANGES.md
 ├── career/       Career (Bhoomika, FastAPI)                                              unchanged
 ├── gateway/      NEW: the one app everyone talks to
 │   ├── accounts.py            signup / login (one account for every module)
@@ -73,7 +73,7 @@ needs internet, a few minutes), then the gateway. Open http://127.0.0.1:8000/doc
 ## Test (in this order)
 | # | What | Command | Expected |
 |---|---|---|---|
-| 1 | each module alone | `cd healthcare` → `python -m pytest -q`; `cd finance` → `python -m pytest -q` (needs `DATABASE_URL` = a test DB); `cd career` → `python -m pytest tests -q` | 306 / 75 / 3 passed |
+| 1 | each module alone | `cd healthcare` → `python -m pytest -q`; `cd finance` → `python -m pytest -q` (needs `DATABASE_URL` = a test DB); `cd career` → `python -m pytest tests -q` | 306 / 76 / 3 passed |
 | 2 | connections (Healthcare only, SQLite) | `python -m pytest gateway/tests -q` | 14 passed, 9 skipped |
 | 3 | connections incl. Finance + Career, PostgreSQL | set `TEST_DATABASE_URL` to `her360_test`, same command | **23 passed** |
 | 4 | running backend | terminal 1 `python run_backend.py`; terminal 2 `python tools/smoke_test.py` | **ALL PASSED** (25 checks) |

@@ -241,6 +241,31 @@ class EvalCase:
     expected_holder_name: str | None = None
 
 
+
+def _build_synthetic_png_bytes() -> bytes | None:
+    try:
+        from io import BytesIO
+        from PIL import Image, ImageDraw
+    except ImportError:
+        return None
+
+    img = Image.new("RGB", (640, 220), color=(255, 255, 255))
+    draw = ImageDraw.Draw(img)
+    lines = [
+        "Income Tax Department",
+        "Permanent Account Number (PAN)",
+        "Name: Palak Patil",
+        "PAN: ABCDE1234F",
+    ]
+    y = 24
+    for line in lines:
+        draw.text((24, y), line, fill=(15, 15, 15))
+        y += 36
+
+    buf = BytesIO()
+    img.save(buf, format="PNG")
+    return buf.getvalue()
+
 def build_sample_corpus() -> list[EvalCase]:
     today = date.today()
     valid_until = (today + timedelta(days=180)).isoformat()
@@ -318,6 +343,21 @@ def build_sample_corpus() -> list[EvalCase]:
         cases.append(
             EvalCase(
                 case_id="synthetic_png_scan",
+                filename="pan_scan.png",
+                mime_type="image/png",
+                content=png_bytes,
+                expected_doc_type="pan_card",
+                expected_status="processed",
+                expected_holder_name="Palak Patil",
+            )
+        )
+
+
+    png_bytes = _build_synthetic_png_bytes()
+    if png_bytes is not None:
+        cases.append(
+            EvalCase(
+                case_id="synthetic_png_ocr",
                 filename="pan_scan.png",
                 mime_type="image/png",
                 content=png_bytes,

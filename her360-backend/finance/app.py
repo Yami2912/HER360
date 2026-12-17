@@ -2,7 +2,7 @@
 import models_documents  # noqa: F401
 import models_evidence_matching
 import models_planner
-from document_intelligence import TextOcrRuleExtractor
+
 from routes_documents import documents_bp
 from routes_readiness import readiness_bp
 from flask import Flask, jsonify, request
@@ -285,7 +285,7 @@ def create_app():
 
     app = Flask(__name__)
     app.config.from_object(Config)
-    app.config.setdefault("DOCUMENT_EXTRACTOR", TextOcrRuleExtractor())
+
     db.init_app(app)
     app.register_blueprint(documents_bp)
     app.register_blueprint(readiness_bp)

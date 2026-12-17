@@ -1,5 +1,8 @@
 """Finance through the gateway: /finance/...
 
+Finance code: the finance_backend folder Palak pushed on 17 Dec (branch feature/finance-backend-update), copied into
+her360-backend/finance, plus her finance_coordinator_adapter.py from the finance folder.
+
 Finance's own routes take a profile number or document number from the URL and do not check who is asking. Here the
 app never sends those numbers: "me" routes fill in the logged-in user's own Finance profile, and a document can only
 be opened by the account that uploaded it. Finance itself is unchanged.
@@ -8,14 +11,11 @@ be opened by the account that uploaded it. Finance itself is unchanged.
   GET  /finance/me/recommendations               schemes ranked for me
   POST /finance/me/documents                     upload a document (multipart, field "file")
   GET  /finance/me/documents/{id}                one of MY documents
-  POST /finance/me/documents/{id}/flags/{fid}/resolve
   POST /finance/me/readiness/evaluate            my readiness for selected schemes
   GET  /finance/me/readiness-report
   GET  /finance/me/coordinator                   Finance's Coordinator result (uses Career's signals)
   GET  /finance/opportunities                    the scheme catalogue (same for everyone)
 """
-from typing import Optional
-
 from fastapi import APIRouter, Body, Depends, File, HTTPException, Request, UploadFile
 
 from gateway import links
@@ -83,12 +83,6 @@ def _my_document(uid, document_id):
 def get_document(document_id: int, uid: str = Depends(current_user)):
     _my_document(uid, document_id)
     return ok_or_raise(*call("finance", "GET", f"/api/documents/{document_id}"))
-
-
-@router.post("/me/documents/{document_id}/flags/{flag_id}/resolve")
-def resolve_flag(document_id: int, flag_id: int, body: Optional[dict] = Body(default=None), uid: str = Depends(current_user)):
-    _my_document(uid, document_id)
-    return ok_or_raise(*call("finance", "POST", f"/api/documents/{document_id}/flags/{flag_id}/resolve", json=body or {}))
 
 
 @router.post("/me/readiness/evaluate")
