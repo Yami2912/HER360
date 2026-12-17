@@ -1,0 +1,1297 @@
+{
+  "total_opportunities": 19,
+  "opportunities": [
+    {
+      "opportunity": {
+        "id": 3,
+        "name": "New Swarnima Scheme for Women (NBCFDC)",
+        "category": "loan",
+        "subcategory": "women_backward_class_self_employment",
+        "provider": "NBCFDC / Ministry of Social Justice",
+        "description": "Central NBCFDC New Swarnima: women belonging to Backward Classes with annual family income below double the poverty line may obtain a loan up to ₹1,00,000 at 5% p.a.; NBCFDC finances 95% of project cost. The Ministry page states income limits of ₹81,000 (rural) and ₹1,03,000 (urban).",
+        "details": {
+          "dataset_id": "IN-GOV-NBCFDC-NEWSWARNIMA",
+          "max_age_raw": null,
+          "min_age_raw": null,
+          "record_kind": "government_scheme",
+          "record_type": "individual_scheme",
+          "source_status": "official Ministry page; confirm current channel partner and operational application route",
+          "dataset_version": "HER360 Finance Opportunity Dataset v1",
+          "target_audience": "Backward-class women below double-poverty-line income criteria",
+          "geographic_scope": "India via state channel partners",
+          "source_checked_on": "2026-12-01",
+          "interest_rate_text": "5% p.a. as stated; reconfirm current terms",
+          "maximum_amount_inr": 100000.0,
+          "missing_or_caution": "Do not mix these central NBCFDC terms with Maharashtra's state implementation. The Ministry page does not specify the Maharashtra-specific age band or SHG benefit structure. Income comparison is strictly below the stated threshold. Profile fields for backward-class status, rural/urban residence and annual family income must be verified before eligibility rules are encoded.",
+          "application_process": "Apply through authorised State Channelising Agency",
+          "eligibility_capture_status": "not_encoded_pending_rule_level_verification",
+          "eligibility_and_benefit_summary": "Central NBCFDC New Swarnima: women belonging to Backward Classes with annual family income below double the poverty line may obtain a loan up to ₹1,00,000 at 5% p.a.; NBCFDC finances 95% of project cost. The Ministry page states income limits of ₹81,000 (rural) and ₹1,03,000 (urban)."
+        },
+        "active": true,
+        "is_demo": false
+      },
+      "sources": [
+        {
+          "id": 8,
+          "title": "New Swarnima Scheme for Women (NBCFDC)",
+          "url": "https://socialjustice.gov.in/schemes/13",
+          "type": "official",
+          "verified_on": "2026-12-01",
+          "status": "official Ministry page; confirm current channel partner and operational application route"
+        }
+      ],
+      "eligibility_rules": []
+    },
+    {
+      "opportunity": {
+        "id": 4,
+        "name": "Women Entrepreneurship Platform — Access to Finance",
+        "category": "assistance",
+        "subcategory": "women_business_funding_directory",
+        "provider": "Women Entrepreneurship Platform, NITI Aayog",
+        "description": "Directory for discovering finance, grants and schemes relevant to women entrepreneurs; this portal is not itself a grant.",
+        "details": {
+          "caution": "Verify eligibility and application status on each linked scheme/provider page.",
+          "record_kind": "discovery_directory",
+          "eligibility_capture_status": "individual_schemes_require_separate_review"
+        },
+        "active": true,
+        "is_demo": false
+      },
+      "sources": [
+        {
+          "id": 2,
+          "title": "WEP — Access to Finance",
+          "url": "https://wep.gov.in/access-finance?slug=funding",
+          "type": "official",
+          "verified_on": "2026-11-26",
+          "status": "official_directory_checked_individual_schemes_not_individually_verified"
+        }
+      ],
+      "eligibility_rules": []
+    },
+    {
+      "opportunity": {
+        "id": 5,
+        "name": "JanSamarth — Government Credit-Linked Schemes Portal",
+        "category": "loan",
+        "subcategory": "government_credit_scheme_discovery",
+        "provider": "Government of India",
+        "description": "Portal for discovering and applying to credit-linked government schemes. Eligibility depends on the selected scheme and lender.",
+        "details": {
+          "caution": "This is a portal, not a single loan product.",
+          "record_kind": "discovery_and_application_portal",
+          "eligibility_capture_status": "scheme_specific_rules_not_yet_captured"
+        },
+        "active": true,
+        "is_demo": false
+      },
+      "sources": [
+        {
+          "id": 3,
+          "title": "JanSamarth Portal",
+          "url": "https://www.jansamarth.in/",
+          "type": "official",
+          "verified_on": "2026-11-26",
+          "status": "official_portal_checked_scheme_terms_not_individually_verified"
+        }
+      ],
+      "eligibility_rules": []
+    },
+    {
+      "opportunity": {
+        "id": 6,
+        "name": "Pradhan Mantri Vidyalaxmi Scheme",
+        "category": "loan",
+        "subcategory": "higher_education_loan_interest_subvention",
+        "provider": "Department of Higher Education / Government of India",
+        "description": "Collateral-free, guarantor-free education loan product for eligible students admitted to designated Quality Higher Educational Institutions (QHEIs). Loans up to ₹7.5 lakh receive a 75% Government credit guarantee. Separately, eligible students with family income up to ₹8 lakh may receive 3% interest subvention during the moratorium on loans up to ₹10 lakh; eligible students with family income up to ₹4.5 lakh may receive full interest subvention during the moratorium. Management-quota admissions are excluded.",
+        "details": {
+          "dataset_id": "IN-GOV-MOE-PMVIDYALAXMI",
+          "max_age_raw": null,
+          "min_age_raw": null,
+          "record_kind": "government_scheme",
+          "record_type": "individual_scheme",
+          "source_status": "official scheme summary; verify current QHEI list",
+          "dataset_version": "HER360 Finance Opportunity Dataset v1",
+          "target_audience": "Students admitted to eligible Quality Higher Educational Institutions",
+          "geographic_scope": "India",
+          "source_checked_on": "2026-12-01",
+          "interest_rate_text": "Lender rate; eligible subvention subject to scheme conditions",
+          "maximum_amount_inr": 1000000.0,
+          "missing_or_caution": "Keep base education-loan eligibility separate from interest-subvention benefit eligibility. Income thresholds apply to the subvention benefits, not as universal hard gates for the base loan. Confirm current QHEI list, course/admission rules, family-income documentation and applicable scheme guidelines. Loan sanction remains with the lender.",
+          "application_process": "Apply through official PM-Vidyalaxmi portal",
+          "eligibility_capture_status": "not_encoded_pending_rule_level_verification",
+          "eligibility_and_benefit_summary": "Collateral-free, guarantor-free education loan product for eligible students admitted to designated Quality Higher Educational Institutions (QHEIs). Loans up to ₹7.5 lakh receive a 75% Government credit guarantee. Separately, eligible students with family income up to ₹8 lakh may receive 3% interest subvention during the moratorium on loans up to ₹10 lakh; eligible students with family income up to ₹4.5 lakh may receive full interest subvention during the moratorium. Management-quota admissions are excluded."
+        },
+        "active": true,
+        "is_demo": false
+      },
+      "sources": [
+        {
+          "id": 4,
+          "title": "PM-Vidyalaxmi Official Portal",
+          "url": "https://pmvidyalaxmi.co.in/",
+          "type": "official",
+          "verified_on": "2026-11-26",
+          "status": "official_portal_checked_current_scheme_rules_to_be_captured"
+        },
+        {
+          "id": 12,
+          "title": "Pradhan Mantri Vidyalaxmi Scheme",
+          "url": "https://pmvidyalaxmi.co.in/AboutScheme.aspx",
+          "type": "official",
+          "verified_on": "2026-12-01",
+          "status": "official scheme summary; verify current QHEI list"
+        },
+        {
+          "id": 24,
+          "title": "PM-Vidyalaxmi Official Frequently Asked Questions",
+          "url": "https://pmvidyalaxmi.co.in/PublicFaq.aspx",
+          "type": "official",
+          "verified_on": "2026-12-01",
+          "status": "official scheme FAQ; benefit-specific conditions"
+        }
+      ],
+      "eligibility_rules": [
+        {
+          "id": 15,
+          "attribute": "institution_is_qhei",
+          "operator": "eq",
+          "expected_value": true,
+          "mandatory": true,
+          "rule_group": "loan_eligibility",
+          "source_note": "PM-Vidyalaxmi guidelines require admission to a designated QHEI in India. Verify the current QHEI list. https://pmvidyalaxmi.co.in/AboutScheme.aspx"
+        },
+        {
+          "id": 16,
+          "attribute": "admission_mode",
+          "operator": "in",
+          "expected_value": [
+            "merit",
+            "open_competitive_exam"
+          ],
+          "mandatory": true,
+          "rule_group": "loan_eligibility",
+          "source_note": "PM-Vidyalaxmi guidelines require merit/open competitive admission; management quota is excluded. https://pmvidyalaxmi.co.in/AboutScheme.aspx"
+        }
+      ]
+    },
+    {
+      "opportunity": {
+        "id": 7,
+        "name": "National Savings Institute — Government Small Savings Information",
+        "category": "savings",
+        "subcategory": "government_savings_information",
+        "provider": "National Savings Institute, Government of India",
+        "description": "Official information reference for government small-savings schemes. Individual products have different age, guardian, deposit and withdrawal conditions.",
+        "details": {
+          "caution": "This is not one savings product. Create individual product records only after checking current rules.",
+          "record_kind": "product_information_directory",
+          "eligibility_capture_status": "product_specific_rules_not_yet_captured"
+        },
+        "active": true,
+        "is_demo": false
+      },
+      "sources": [
+        {
+          "id": 5,
+          "title": "National Savings Institute",
+          "url": "https://www.nsiindia.gov.in/",
+          "type": "official",
+          "verified_on": "2026-11-26",
+          "status": "official_reference_checked_product_terms_not_yet_captured"
+        }
+      ],
+      "eligibility_rules": []
+    },
+    {
+      "opportunity": {
+        "id": 8,
+        "name": "SEBI Investor — Understanding the Riskometer",
+        "category": "investment_education",
+        "subcategory": "mutual_fund_risk_education",
+        "provider": "SEBI",
+        "description": "Explains mutual-fund risk levels and how Riskometer communicates scheme risk.",
+        "details": {
+          "dataset_id": "IN-SEBI-RISKOMETER",
+          "max_age_raw": null,
+          "min_age_raw": null,
+          "record_kind": "financial_education_resource",
+          "record_type": "financial_education_resource",
+          "source_status": "official education resource",
+          "dataset_version": "HER360 Finance Opportunity Dataset v1",
+          "target_audience": "Open educational resource",
+          "geographic_scope": "India",
+          "source_checked_on": "2026-11-26",
+          "interest_rate_text": "Not applicable",
+          "maximum_amount_inr": null,
+          "missing_or_caution": "Not a recommendation to buy or sell a fund.",
+          "application_process": "Read educational resource",
+          "eligibility_capture_status": "not_applicable_or_scheme_specific",
+          "eligibility_and_benefit_summary": "Explains mutual-fund risk levels and how Riskometer communicates scheme risk."
+        },
+        "active": true,
+        "is_demo": false
+      },
+      "sources": [
+        {
+          "id": 6,
+          "title": "SEBI Investor — Understanding the Riskometer",
+          "url": "https://investor.sebi.gov.in/riskometer.html",
+          "type": "official",
+          "verified_on": "2026-11-26",
+          "status": "official education resource"
+        }
+      ],
+      "eligibility_rules": []
+    },
+    {
+      "opportunity": {
+        "id": 9,
+        "name": "SEBI Investor — Factors to Consider Before Investing",
+        "category": "investment_education",
+        "subcategory": "financial_literacy_goal_risk_liquidity",
+        "provider": "SEBI",
+        "description": "Explains goals, horizon, risk appetite, knowledge, safety, returns and liquidity.",
+        "details": {
+          "dataset_id": "IN-SEBI-INVESTMENT-BASICS",
+          "max_age_raw": null,
+          "min_age_raw": null,
+          "record_kind": "financial_education_resource",
+          "record_type": "financial_education_resource",
+          "source_status": "official education resource",
+          "dataset_version": "HER360 Finance Opportunity Dataset v1",
+          "target_audience": "Open educational resource",
+          "geographic_scope": "India",
+          "source_checked_on": "2026-11-26",
+          "interest_rate_text": "Not applicable",
+          "maximum_amount_inr": null,
+          "missing_or_caution": "Use for financial education, not securities buy/sell advice.",
+          "application_process": "Read educational resource",
+          "eligibility_capture_status": "not_applicable_or_scheme_specific",
+          "eligibility_and_benefit_summary": "Explains goals, horizon, risk appetite, knowledge, safety, returns and liquidity."
+        },
+        "active": true,
+        "is_demo": false
+      },
+      "sources": [
+        {
+          "id": 7,
+          "title": "SEBI Investor — Factors to Consider Before Investing",
+          "url": "https://investor.sebi.gov.in/investment-thingsbeforeinv.html",
+          "type": "official",
+          "verified_on": "2026-11-26",
+          "status": "official education resource"
+        }
+      ],
+      "eligibility_rules": []
+    },
+    {
+      "opportunity": {
+        "id": 10,
+        "name": "Pradhan Mantri MUDRA Yojana",
+        "category": "loan",
+        "subcategory": "micro_enterprise_business_credit",
+        "provider": "Department of Financial Services, Ministry of Finance",
+        "description": "Collateral-free institutional credit to eligible micro-enterprises: Shishu up to ₹50,000; Kishor above ₹50,000 and up to ₹5 lakh; Tarun above ₹5 lakh and up to ₹10 lakh; Tarun Plus above ₹10 lakh and up to ₹20 lakh only for entrepreneurs who successfully repaid a previous Tarun loan. Includes non-farm activities and allied agriculture such as poultry, dairy and beekeeping.",
+        "details": {
+          "dataset_id": "IN-GOV-DFS-PMMY",
+          "max_age_raw": null,
+          "min_age_raw": null,
+          "record_kind": "government_scheme",
+          "record_type": "individual_scheme",
+          "source_status": "official scheme page; lender appraisal applies",
+          "dataset_version": "HER360 Finance Opportunity Dataset v1",
+          "target_audience": "Micro-enterprises; women may apply subject to lender appraisal",
+          "geographic_scope": "India",
+          "source_checked_on": "2026-12-01",
+          "interest_rate_text": "Lender-determined",
+          "maximum_amount_inr": 2000000.0,
+          "missing_or_caution": "Not women-exclusive. Credit is assessed and sanctioned by the lending institution; a profile match is not loan approval. Tarun Plus requires successful repayment of a previous Tarun loan. Current profile/rules do not yet capture all enterprise and lender-specific conditions.",
+          "application_process": "Apply through participating bank, NBFC or MFI",
+          "eligibility_capture_status": "not_encoded_pending_rule_level_verification",
+          "eligibility_and_benefit_summary": "Collateral-free institutional credit to eligible micro-enterprises: Shishu up to ₹50,000; Kishor above ₹50,000 and up to ₹5 lakh; Tarun above ₹5 lakh and up to ₹10 lakh; Tarun Plus above ₹10 lakh and up to ₹20 lakh only for entrepreneurs who successfully repaid a previous Tarun loan. Includes non-farm activities and allied agriculture such as poultry, dairy and beekeeping."
+        },
+        "active": true,
+        "is_demo": false
+      },
+      "sources": [
+        {
+          "id": 9,
+          "title": "Pradhan Mantri MUDRA Yojana",
+          "url": "https://www.financialservices.gov.in/pradhan-mantri-mudra-yojana-pmmy",
+          "type": "official",
+          "verified_on": "2026-11-26",
+          "status": "official scheme page; lender appraisal applies"
+        },
+        {
+          "id": 21,
+          "title": "Pradhan Mantri MUDRA Yojana",
+          "url": "https://www.financialservices.gov.in/node/3467",
+          "type": "official",
+          "verified_on": "2026-12-01",
+          "status": "official scheme page; lender appraisal applies"
+        }
+      ],
+      "eligibility_rules": [
+        {
+          "id": 14,
+          "attribute": "business_sector",
+          "operator": "in",
+          "expected_value": [
+            "manufacturing",
+            "trading",
+            "services",
+            "allied_agriculture"
+          ],
+          "mandatory": true,
+          "rule_group": "loan_eligibility",
+          "source_note": "DFS PMMY page: non-agricultural micro-enterprises including allied agricultural activities such as poultry, dairy and beekeeping. https://financialservices.gov.in/pradhan-mantri-mudra-yojana-pmmy (checked 2026-11-26)"
+        }
+      ]
+    },
+    {
+      "opportunity": {
+        "id": 11,
+        "name": "Prime Minister's Employment Generation Programme",
+        "category": "assistance",
+        "subcategory": "credit_linked_subsidy_new_microenterprise",
+        "provider": "Ministry of MSME / KVIC",
+        "description": "Guideline dated 07-12-2023: no income ceiling; new project; special-category contribution 5%; subsidy 25% urban / 35% rural; project ceiling ₹50 lakh manufacturing / ₹20 lakh service-business.",
+        "details": {
+          "dataset_id": "IN-GOV-MSME-PMEGP",
+          "max_age_raw": null,
+          "min_age_raw": "18+",
+          "record_kind": "government_scheme",
+          "record_type": "individual_scheme",
+          "source_status": "validity requires confirmation for FY 2026-27",
+          "dataset_version": "HER360 Finance Opportunity Dataset v1",
+          "target_audience": "New micro-enterprise applicants; women are special category",
+          "geographic_scope": "India",
+          "source_checked_on": "2026-11-26",
+          "interest_rate_text": "Normal bank interest rate",
+          "maximum_amount_inr": 5000000.0,
+          "missing_or_caution": "Guideline says continuation through FY 2025-26. Do not show as currently open until extension is verified.",
+          "application_process": "Online PMEGP portal; implementing agency and bank appraisal",
+          "eligibility_caution": "The Maharashtra MSME page lists the programme period ending 31-03-2026. Verify a current extension before automatic screening.",
+          "eligibility_capture_status": "paused_pending_confirmation_of_FY_2026_27_continuation",
+          "eligibility_and_benefit_summary": "Guideline dated 07-12-2023: no income ceiling; new project; special-category contribution 5%; subsidy 25% urban / 35% rural; project ceiling ₹50 lakh manufacturing / ₹20 lakh service-business."
+        },
+        "active": true,
+        "is_demo": false
+      },
+      "sources": [
+        {
+          "id": 10,
+          "title": "Prime Minister's Employment Generation Programme",
+          "url": "https://www.kviconline.gov.in/pmegpeportal/dashboard/notification/Revised_PMEGP_Scheme_Guidelines_07122023_compressed.pdf",
+          "type": "official",
+          "verified_on": "2026-11-26",
+          "status": "validity requires confirmation for FY 2026-27"
+        }
+      ],
+      "eligibility_rules": []
+    },
+    {
+      "opportunity": {
+        "id": 12,
+        "name": "Credit Guarantee Scheme for Micro and Small Enterprises",
+        "category": "loan",
+        "subcategory": "credit_guarantee_for_mse_lending",
+        "provider": "CGTMSE / MSME Maharashtra",
+        "description": "Credit guarantee support for eligible collateral-free credit facilities extended to Micro and Small Enterprises through CGTMSE Member Lending Institutions. The Ministry of MSME states a guarantee ceiling of ₹10 crore per borrower effective 01-04-2025. CGTMSE Circular 241/2024-25 (10-12-2024) sets guarantee coverage for women-led enterprises at up to 90%, subject to the scheme's applicable terms.",
+        "details": {
+          "dataset_id": "IN-GOV-CGTMSE-CGS1",
+          "max_age_raw": null,
+          "min_age_raw": null,
+          "record_kind": "lender_support_programme",
+          "record_type": "lender_support_programme",
+          "source_status": "official Ministry of MSME report; supplemented by official CGTMSE women-entrepreneur circular",
+          "dataset_version": "HER360 Finance Opportunity Dataset v1",
+          "target_audience": "Eligible MSEs borrowing through registered member lenders",
+          "geographic_scope": "India",
+          "source_checked_on": "2026-12-01",
+          "interest_rate_text": "Lender-determined",
+          "maximum_amount_inr": 100000000.0,
+          "missing_or_caution": "CGTMSE does not lend directly and is not a borrower subsidy, loan waiver or guarantee of sanction. The guarantee protects the lending institution. Enterprise classification, lender membership, facility eligibility and scheme-specific exclusions must be checked by the lender. Women-led coverage is subject to the circular and applicable guarantee terms.",
+          "application_process": "Apply to CGTMSE-registered bank or member lender; lender seeks guarantee",
+          "eligibility_capture_status": "not_encoded_pending_rule_level_verification",
+          "eligibility_and_benefit_summary": "Credit guarantee support for eligible collateral-free credit facilities extended to Micro and Small Enterprises through CGTMSE Member Lending Institutions. The Ministry of MSME states a guarantee ceiling of ₹10 crore per borrower effective 01-04-2025. CGTMSE Circular 241/2024-25 (10-12-2024) sets guarantee coverage for women-led enterprises at up to 90%, subject to the scheme's applicable terms."
+        },
+        "active": true,
+        "is_demo": false
+      },
+      "sources": [
+        {
+          "id": 11,
+          "title": "Credit Guarantee Scheme for Micro and Small Enterprises",
+          "url": "https://msme.maharashtra.gov.in/scheme/credit-guarantee-scheme-for-micro-and-small-enterprises-cgs-i/",
+          "type": "official",
+          "verified_on": "2026-11-26",
+          "status": "official information page; verify current operational guidelines"
+        },
+        {
+          "id": 22,
+          "title": "Credit Guarantee Scheme for Micro and Small Enterprises",
+          "url": "https://www.msme.gov.in/static/uploads/2026/05/1bfda06b460e72543530b40817573495.pdf",
+          "type": "official",
+          "verified_on": "2026-12-01",
+          "status": "official Ministry of MSME report; supplemented by official CGTMSE women-entrepreneur circular"
+        },
+        {
+          "id": 23,
+          "title": "CGTMSE Circular No. 241/2024-25 — Enhancement in extent of coverage for women entrepreneurs",
+          "url": "https://cgtmse.in/Default/ViewFile/?id=1733998438524_Circular+241-+enhancement+in+extent+of+coverage+for+women+entrepreneurs.pdf&path=Circular",
+          "type": "official",
+          "verified_on": "2026-12-01",
+          "status": "official CGTMSE circular dated 10-12-2024"
+        }
+      ],
+      "eligibility_rules": []
+    },
+    {
+      "opportunity": {
+        "id": 13,
+        "name": "National Scholarship Portal",
+        "category": "assistance",
+        "subcategory": "scholarship_discovery_application",
+        "provider": "Government of India",
+        "description": "Portal for scheme discovery, eligibility checking and applications; One Time Registration required.",
+        "details": {
+          "dataset_id": "IN-GOV-NSP-PORTAL",
+          "max_age_raw": null,
+          "min_age_raw": null,
+          "record_kind": "discovery_and_application_portal",
+          "record_type": "discovery_and_application_portal",
+          "source_status": "AY 2026-27 portal active; deadlines vary",
+          "dataset_version": "HER360 Finance Opportunity Dataset v1",
+          "target_audience": "Students; eligibility differs by scholarship",
+          "geographic_scope": "India",
+          "source_checked_on": "2026-11-26",
+          "interest_rate_text": "Not applicable",
+          "maximum_amount_inr": null,
+          "missing_or_caution": "Create individual scheme records when guidelines are collected.",
+          "application_process": "Register OTR, check individual scheme criteria and deadlines",
+          "eligibility_capture_status": "not_applicable_or_scheme_specific",
+          "eligibility_and_benefit_summary": "Portal for scheme discovery, eligibility checking and applications; One Time Registration required."
+        },
+        "active": true,
+        "is_demo": false
+      },
+      "sources": [
+        {
+          "id": 13,
+          "title": "National Scholarship Portal",
+          "url": "https://scholarships.gov.in/Students",
+          "type": "official",
+          "verified_on": "2026-11-26",
+          "status": "AY 2026-27 portal active; deadlines vary"
+        }
+      ],
+      "eligibility_rules": []
+    },
+    {
+      "opportunity": {
+        "id": 14,
+        "name": "MahaDBT Scholarship and Benefit Portal",
+        "category": "assistance",
+        "subcategory": "maharashtra_scholarship_discovery",
+        "provider": "Government of Maharashtra",
+        "description": "Portal for state scholarships, fee reimbursement and maintenance allowances; not itself a benefit.",
+        "details": {
+          "dataset_id": "IN-MH-MAHADBT-PORTAL",
+          "max_age_raw": null,
+          "min_age_raw": null,
+          "record_kind": "discovery_and_application_portal",
+          "record_type": "discovery_and_application_portal",
+          "source_status": "official portal notice; AY 2026-27 fresh/renewal route updated",
+          "dataset_version": "HER360 Finance Opportunity Dataset v1",
+          "target_audience": "Students; criteria vary by department, category, income, course and disability",
+          "geographic_scope": "Maharashtra",
+          "source_checked_on": "2026-12-01",
+          "interest_rate_text": "Not applicable",
+          "maximum_amount_inr": null,
+          "missing_or_caution": "This is a discovery/application portal, not a benefit itself. Eligibility, documents and deadlines vary by individual scheme and academic year. Do not use one universal deadline or eligibility rule.",
+          "application_process": "Use MahaDBT 2.0 at https://mahadbt2.maharashtra.gov.in/ for fresh and renewal applications for AY 2026-27. MahaDBT 1.0 remains relevant to AY 2025-26 fresh applications and specified sent-back/re-apply cases; follow the current official portal notice.",
+          "eligibility_capture_status": "not_applicable_or_scheme_specific",
+          "eligibility_and_benefit_summary": "Portal for state scholarships, fee reimbursement and maintenance allowances; not itself a benefit."
+        },
+        "active": true,
+        "is_demo": false
+      },
+      "sources": [
+        {
+          "id": 14,
+          "title": "MahaDBT Scholarship and Benefit Portal",
+          "url": "https://mahadbt.maharashtra.gov.in/",
+          "type": "official",
+          "verified_on": "2026-11-26",
+          "status": "academic-year and portal version specific"
+        },
+        {
+          "id": 25,
+          "title": "MahaDBT Scholarship and Benefit Portal",
+          "url": "https://mahadbt.maharashtra.gov.in/home/flow",
+          "type": "official",
+          "verified_on": "2026-12-01",
+          "status": "official portal notice; AY 2026-27 fresh/renewal route updated"
+        }
+      ],
+      "eligibility_rules": []
+    },
+    {
+      "opportunity": {
+        "id": 15,
+        "name": "Public Provident Fund",
+        "category": "savings",
+        "subcategory": "long_term_government_savings",
+        "provider": "Department of Posts / authorised banks",
+        "description": "Long-term government small-savings account. India Post page displayed 7.1% p.a. at source capture.",
+        "details": {
+          "dataset_id": "IN-POST-PPF",
+          "max_age_raw": null,
+          "min_age_raw": null,
+          "record_kind": "savings_product",
+          "record_type": "savings_product",
+          "source_status": "official small-savings product listing; rate applicable for Q3 FY 2026-27 only; recheck quarterly",
+          "dataset_version": "HER360 Finance Opportunity Dataset v1",
+          "target_audience": "Eligible resident individuals; minor accounts subject to rules",
+          "geographic_scope": "India",
+          "source_checked_on": "2026-11-30",
+          "interest_rate_text": "7.1% p.a. (Q3 FY 2026-27: 01-10-2026 to 31-12-2026)",
+          "maximum_amount_inr": 150000.0,
+          "missing_or_caution": "Verify current PPF rules, annual limits, lock-in, minor/guardian and tax conditions.",
+          "application_process": "Open at post office or authorised bank",
+          "eligibility_capture_status": "not_encoded_pending_rule_level_verification",
+          "eligibility_and_benefit_summary": "Long-term government small-savings account. India Post page displayed 7.1% p.a. at source capture."
+        },
+        "active": true,
+        "is_demo": false
+      },
+      "sources": [
+        {
+          "id": 15,
+          "title": "Public Provident Fund",
+          "url": "https://www.indiapost.gov.in/banking-services/savings",
+          "type": "official",
+          "verified_on": "2026-11-30",
+          "status": "official small-savings product listing; rate applicable for Q3 FY 2026-27 only; recheck quarterly"
+        }
+      ],
+      "eligibility_rules": [
+        {
+          "id": 17,
+          "attribute": "account_opening_route",
+          "operator": "any_route",
+          "expected_value": {
+            "routes": [
+              {
+                "name": "adult_self",
+                "conditions": [
+                  {
+                    "value": 18,
+                    "operator": "gte",
+                    "attribute": "age"
+                  },
+                  {
+                    "value": "single_adult",
+                    "operator": "eq",
+                    "attribute": "account_holder_type"
+                  }
+                ]
+              },
+              {
+                "name": "minor_guardian",
+                "conditions": [
+                  {
+                    "value": 18,
+                    "operator": "lt",
+                    "attribute": "age"
+                  },
+                  {
+                    "value": "minor_guardian",
+                    "operator": "eq",
+                    "attribute": "account_holder_type"
+                  },
+                  {
+                    "value": true,
+                    "operator": "eq",
+                    "attribute": "guardian_assistance_available"
+                  }
+                ]
+              }
+            ]
+          },
+          "mandatory": true,
+          "rule_group": "savings_account_opening",
+          "source_note": "PPF Scheme, 2019, paragraph 3: an individual may open their own account or one account on behalf of each minor they are guardian of. Only one account may be opened in a minor's name by any guardian. Joint accounts are not permitted. Department of Economic Affairs, Ministry of Finance, Government of India, Gazette of India, 12-12-2019. https://dea.gov.in/files/budget_division_documents/all_rules.pdf (checked 2026-11-28)"
+        },
+        {
+          "id": 18,
+          "attribute": "existing_ppf_account",
+          "operator": "eq",
+          "expected_value": false,
+          "mandatory": true,
+          "rule_group": "savings_account_opening",
+          "source_note": "PPF Scheme, 2019, paragraph 3: only one PPF account is permitted for the intended account holder. This field must refer to an account in the profile person's own name, not the guardian's separate account. Department of Economic Affairs, Ministry of Finance, Government of India, Gazette of India, 12-12-2019. https://dea.gov.in/files/budget_division_documents/all_rules.pdf (checked 2026-11-28)"
+        }
+      ]
+    },
+    {
+      "opportunity": {
+        "id": 16,
+        "name": "National Savings Recurring Deposit Account",
+        "category": "savings",
+        "subcategory": "recurring_deposit",
+        "provider": "Department of Posts",
+        "description": "Recurring deposit for periodic savings. India Post page displayed 6.7% p.a.",
+        "details": {
+          "dataset_id": "IN-POST-RD",
+          "max_age_raw": null,
+          "min_age_raw": null,
+          "record_kind": "savings_product",
+          "record_type": "savings_product",
+          "source_status": "official small-savings product listing; rate applicable for Q3 FY 2026-27 only; recheck quarterly",
+          "dataset_version": "HER360 Finance Opportunity Dataset v1",
+          "target_audience": "Eligible individual depositors; minor/guardian rules apply",
+          "geographic_scope": "India",
+          "source_checked_on": "2026-11-30",
+          "interest_rate_text": "6.7% p.a. (Q3 FY 2026-27: 01-10-2026 to 31-12-2026)",
+          "maximum_amount_inr": null,
+          "missing_or_caution": "Capture deposit minimum, tenure, default fees and premature closure rules.",
+          "application_process": "Open at post office subject to KYC and scheme rules",
+          "eligibility_capture_status": "not_encoded_pending_rule_level_verification",
+          "eligibility_and_benefit_summary": "Recurring deposit for periodic savings. India Post page displayed 6.7% p.a."
+        },
+        "active": true,
+        "is_demo": false
+      },
+      "sources": [
+        {
+          "id": 16,
+          "title": "National Savings Recurring Deposit Account",
+          "url": "https://www.indiapost.gov.in/banking-services/savings",
+          "type": "official",
+          "verified_on": "2026-11-30",
+          "status": "official small-savings product listing; rate applicable for Q3 FY 2026-27 only; recheck quarterly"
+        }
+      ],
+      "eligibility_rules": [
+        {
+          "id": 20,
+          "attribute": "account_opening_route",
+          "operator": "any_route",
+          "expected_value": {
+            "routes": [
+              {
+                "name": "adult_joint",
+                "conditions": [
+                  {
+                    "value": 18,
+                    "operator": "gte",
+                    "attribute": "age"
+                  },
+                  {
+                    "value": "joint_adults",
+                    "operator": "eq",
+                    "attribute": "account_holder_type"
+                  },
+                  {
+                    "value": 2,
+                    "operator": "gte",
+                    "attribute": "joint_holder_count"
+                  },
+                  {
+                    "value": 3,
+                    "operator": "lte",
+                    "attribute": "joint_holder_count"
+                  }
+                ]
+              },
+              {
+                "name": "adult_self",
+                "conditions": [
+                  {
+                    "value": 18,
+                    "operator": "gte",
+                    "attribute": "age"
+                  },
+                  {
+                    "value": "single_adult",
+                    "operator": "eq",
+                    "attribute": "account_holder_type"
+                  }
+                ]
+              },
+              {
+                "name": "minor_self",
+                "conditions": [
+                  {
+                    "value": 10,
+                    "operator": "gte",
+                    "attribute": "age"
+                  },
+                  {
+                    "value": 18,
+                    "operator": "lt",
+                    "attribute": "age"
+                  },
+                  {
+                    "value": "minor_self",
+                    "operator": "eq",
+                    "attribute": "account_holder_type"
+                  }
+                ]
+              },
+              {
+                "name": "minor_guardian",
+                "conditions": [
+                  {
+                    "value": 18,
+                    "operator": "lt",
+                    "attribute": "age"
+                  },
+                  {
+                    "value": "minor_guardian",
+                    "operator": "eq",
+                    "attribute": "account_holder_type"
+                  },
+                  {
+                    "value": true,
+                    "operator": "eq",
+                    "attribute": "guardian_assistance_available"
+                  }
+                ]
+              }
+            ]
+          },
+          "mandatory": true,
+          "rule_group": "savings_account_opening",
+          "source_note": "National Savings Recurring Deposit Scheme, 2019, paragraph 3: account may be opened by a single adult, up to three adults jointly, a guardian on behalf of a minor, or a minor aged 10 or above in their own name. Department of Economic Affairs, Ministry of Finance, Government of India, Gazette of India, 12-12-2019. https://dea.gov.in/files/budget_division_documents/all_rules.pdf (checked 2026-11-28)"
+        }
+      ]
+    },
+    {
+      "opportunity": {
+        "id": 17,
+        "name": "National Savings Time Deposit Account",
+        "category": "savings",
+        "subcategory": "fixed_term_deposit",
+        "provider": "Department of Posts",
+        "description": "Fixed-tenure deposit. India Post page displayed 6.9%–7.5% by tenure.",
+        "details": {
+          "dataset_id": "IN-POST-TD",
+          "max_age_raw": null,
+          "min_age_raw": null,
+          "record_kind": "savings_product",
+          "record_type": "savings_product",
+          "source_status": "official small-savings product listing; rate applicable for Q3 FY 2026-27 only; recheck quarterly",
+          "dataset_version": "HER360 Finance Opportunity Dataset v1",
+          "target_audience": "Eligible individual depositors; minor/guardian rules apply",
+          "geographic_scope": "India",
+          "source_checked_on": "2026-11-30",
+          "interest_rate_text": "1-year 6.9%; 2-year 7.0%; 3-year 7.1%; 5-year 7.5% p.a. (Q3 FY 2026-27: 01-10-2026 to 31-12-2026)",
+          "maximum_amount_inr": null,
+          "missing_or_caution": "Capture tenure-specific rates, tax and premature closure rules.",
+          "application_process": "Open at post office subject to KYC and scheme rules",
+          "eligibility_capture_status": "not_encoded_pending_rule_level_verification",
+          "eligibility_and_benefit_summary": "Fixed-tenure deposit. India Post page displayed 6.9%–7.5% by tenure."
+        },
+        "active": true,
+        "is_demo": false
+      },
+      "sources": [
+        {
+          "id": 17,
+          "title": "National Savings Time Deposit Account",
+          "url": "https://www.indiapost.gov.in/banking-services/savings",
+          "type": "official",
+          "verified_on": "2026-11-30",
+          "status": "official small-savings product listing; rate applicable for Q3 FY 2026-27 only; recheck quarterly"
+        }
+      ],
+      "eligibility_rules": [
+        {
+          "id": 21,
+          "attribute": "account_opening_route",
+          "operator": "any_route",
+          "expected_value": {
+            "routes": [
+              {
+                "name": "adult_joint",
+                "conditions": [
+                  {
+                    "value": 18,
+                    "operator": "gte",
+                    "attribute": "age"
+                  },
+                  {
+                    "value": "joint_adults",
+                    "operator": "eq",
+                    "attribute": "account_holder_type"
+                  },
+                  {
+                    "value": 2,
+                    "operator": "gte",
+                    "attribute": "joint_holder_count"
+                  },
+                  {
+                    "value": 3,
+                    "operator": "lte",
+                    "attribute": "joint_holder_count"
+                  }
+                ]
+              },
+              {
+                "name": "adult_self",
+                "conditions": [
+                  {
+                    "value": 18,
+                    "operator": "gte",
+                    "attribute": "age"
+                  },
+                  {
+                    "value": "single_adult",
+                    "operator": "eq",
+                    "attribute": "account_holder_type"
+                  }
+                ]
+              },
+              {
+                "name": "minor_self",
+                "conditions": [
+                  {
+                    "value": 10,
+                    "operator": "gte",
+                    "attribute": "age"
+                  },
+                  {
+                    "value": 18,
+                    "operator": "lt",
+                    "attribute": "age"
+                  },
+                  {
+                    "value": "minor_self",
+                    "operator": "eq",
+                    "attribute": "account_holder_type"
+                  }
+                ]
+              },
+              {
+                "name": "minor_guardian",
+                "conditions": [
+                  {
+                    "value": 18,
+                    "operator": "lt",
+                    "attribute": "age"
+                  },
+                  {
+                    "value": "minor_guardian",
+                    "operator": "eq",
+                    "attribute": "account_holder_type"
+                  },
+                  {
+                    "value": true,
+                    "operator": "eq",
+                    "attribute": "guardian_assistance_available"
+                  }
+                ]
+              }
+            ]
+          },
+          "mandatory": true,
+          "rule_group": "savings_account_opening",
+          "source_note": "National Savings Time Deposit Scheme, 2019, paragraph 4: account may be opened by a single adult, up to three adults jointly, a minor aged 10 or above, or a guardian on behalf of a minor. The available tenures are 1, 2, 3 and 5 years. Department of Economic Affairs, Ministry of Finance, Government of India, Gazette of India, 12-12-2019. https://dea.gov.in/files/budget_division_documents/all_rules.pdf (checked 2026-11-28)"
+        }
+      ]
+    },
+    {
+      "opportunity": {
+        "id": 18,
+        "name": "Post Office Monthly Income Scheme",
+        "category": "savings",
+        "subcategory": "monthly_income_deposit",
+        "provider": "Department of Posts",
+        "description": "Small-savings deposit paying interest monthly. India Post page displayed 7.4% p.a.",
+        "details": {
+          "dataset_id": "IN-POST-MIS",
+          "max_age_raw": null,
+          "min_age_raw": null,
+          "record_kind": "savings_product",
+          "record_type": "savings_product",
+          "source_status": "official small-savings product listing; rate applicable for Q3 FY 2026-27 only; recheck quarterly",
+          "dataset_version": "HER360 Finance Opportunity Dataset v1",
+          "target_audience": "Eligible individual depositors; account-specific limits apply",
+          "geographic_scope": "India",
+          "source_checked_on": "2026-11-30",
+          "interest_rate_text": "7.4% p.a., payable monthly (Q3 FY 2026-27: 01-10-2026 to 31-12-2026)",
+          "maximum_amount_inr": null,
+          "missing_or_caution": "Capture maximum deposit, lock-in and early-closure deductions.",
+          "application_process": "Open at post office subject to KYC and scheme rules",
+          "eligibility_capture_status": "not_encoded_pending_rule_level_verification",
+          "eligibility_and_benefit_summary": "Small-savings deposit paying interest monthly. India Post page displayed 7.4% p.a."
+        },
+        "active": true,
+        "is_demo": false
+      },
+      "sources": [
+        {
+          "id": 18,
+          "title": "Post Office Monthly Income Scheme",
+          "url": "https://www.indiapost.gov.in/banking-services/savings",
+          "type": "official",
+          "verified_on": "2026-11-30",
+          "status": "official small-savings product listing; rate applicable for Q3 FY 2026-27 only; recheck quarterly"
+        }
+      ],
+      "eligibility_rules": [
+        {
+          "id": 22,
+          "attribute": "account_opening_route",
+          "operator": "any_route",
+          "expected_value": {
+            "routes": [
+              {
+                "name": "adult_joint",
+                "conditions": [
+                  {
+                    "value": 18,
+                    "operator": "gte",
+                    "attribute": "age"
+                  },
+                  {
+                    "value": "joint_adults",
+                    "operator": "eq",
+                    "attribute": "account_holder_type"
+                  },
+                  {
+                    "value": 2,
+                    "operator": "gte",
+                    "attribute": "joint_holder_count"
+                  },
+                  {
+                    "value": 3,
+                    "operator": "lte",
+                    "attribute": "joint_holder_count"
+                  }
+                ]
+              },
+              {
+                "name": "adult_self",
+                "conditions": [
+                  {
+                    "value": 18,
+                    "operator": "gte",
+                    "attribute": "age"
+                  },
+                  {
+                    "value": "single_adult",
+                    "operator": "eq",
+                    "attribute": "account_holder_type"
+                  }
+                ]
+              },
+              {
+                "name": "minor_self",
+                "conditions": [
+                  {
+                    "value": 10,
+                    "operator": "gte",
+                    "attribute": "age"
+                  },
+                  {
+                    "value": 18,
+                    "operator": "lt",
+                    "attribute": "age"
+                  },
+                  {
+                    "value": "minor_self",
+                    "operator": "eq",
+                    "attribute": "account_holder_type"
+                  }
+                ]
+              },
+              {
+                "name": "minor_guardian",
+                "conditions": [
+                  {
+                    "value": 18,
+                    "operator": "lt",
+                    "attribute": "age"
+                  },
+                  {
+                    "value": "minor_guardian",
+                    "operator": "eq",
+                    "attribute": "account_holder_type"
+                  },
+                  {
+                    "value": true,
+                    "operator": "eq",
+                    "attribute": "guardian_assistance_available"
+                  }
+                ]
+              }
+            ]
+          },
+          "mandatory": true,
+          "rule_group": "savings_account_opening",
+          "source_note": "National Savings (Monthly Income Account) Scheme, 2019, paragraph 3: account may be opened by a single adult, up to three adults jointly, a minor aged 10 or above, or a guardian on behalf of a minor. Department of Economic Affairs, Ministry of Finance, Government of India, Gazette of India, 12-12-2019. https://dea.gov.in/files/budget_division_documents/all_rules.pdf (checked 2026-11-28)"
+        }
+      ]
+    },
+    {
+      "opportunity": {
+        "id": 19,
+        "name": "National Savings Certificate",
+        "category": "savings",
+        "subcategory": "fixed_term_savings_certificate",
+        "provider": "Department of Posts",
+        "description": "Government small-savings certificate. India Post page displayed 7.7% p.a.",
+        "details": {
+          "dataset_id": "IN-POST-NSC",
+          "max_age_raw": null,
+          "min_age_raw": null,
+          "record_kind": "savings_product",
+          "record_type": "savings_product",
+          "source_status": "official small-savings product listing; rate applicable for Q3 FY 2026-27 only; recheck quarterly",
+          "dataset_version": "HER360 Finance Opportunity Dataset v1",
+          "target_audience": "Eligible individual depositors; minor/guardian rules apply",
+          "geographic_scope": "India",
+          "source_checked_on": "2026-11-30",
+          "interest_rate_text": "7.7% p.a. (Q3 FY 2026-27: 01-10-2026 to 31-12-2026)",
+          "maximum_amount_inr": null,
+          "missing_or_caution": "Capture maturity, premature encashment exceptions and tax rules.",
+          "application_process": "Purchase through post office subject to KYC and scheme rules",
+          "eligibility_capture_status": "not_encoded_pending_rule_level_verification",
+          "eligibility_and_benefit_summary": "Government small-savings certificate. India Post page displayed 7.7% p.a."
+        },
+        "active": true,
+        "is_demo": false
+      },
+      "sources": [
+        {
+          "id": 19,
+          "title": "National Savings Certificate",
+          "url": "https://www.indiapost.gov.in/banking-services/savings",
+          "type": "official",
+          "verified_on": "2026-11-30",
+          "status": "official small-savings product listing; rate applicable for Q3 FY 2026-27 only; recheck quarterly"
+        }
+      ],
+      "eligibility_rules": [
+        {
+          "id": 19,
+          "attribute": "account_opening_route",
+          "operator": "any_route",
+          "expected_value": {
+            "routes": [
+              {
+                "name": "adult_joint",
+                "conditions": [
+                  {
+                    "value": 18,
+                    "operator": "gte",
+                    "attribute": "age"
+                  },
+                  {
+                    "value": "joint_adults",
+                    "operator": "eq",
+                    "attribute": "account_holder_type"
+                  },
+                  {
+                    "value": 2,
+                    "operator": "gte",
+                    "attribute": "joint_holder_count"
+                  },
+                  {
+                    "value": 3,
+                    "operator": "lte",
+                    "attribute": "joint_holder_count"
+                  }
+                ]
+              },
+              {
+                "name": "adult_self",
+                "conditions": [
+                  {
+                    "value": 18,
+                    "operator": "gte",
+                    "attribute": "age"
+                  },
+                  {
+                    "value": "single_adult",
+                    "operator": "eq",
+                    "attribute": "account_holder_type"
+                  }
+                ]
+              },
+              {
+                "name": "minor_self",
+                "conditions": [
+                  {
+                    "value": 10,
+                    "operator": "gte",
+                    "attribute": "age"
+                  },
+                  {
+                    "value": 18,
+                    "operator": "lt",
+                    "attribute": "age"
+                  },
+                  {
+                    "value": "minor_self",
+                    "operator": "eq",
+                    "attribute": "account_holder_type"
+                  }
+                ]
+              },
+              {
+                "name": "minor_guardian",
+                "conditions": [
+                  {
+                    "value": 18,
+                    "operator": "lt",
+                    "attribute": "age"
+                  },
+                  {
+                    "value": "minor_guardian",
+                    "operator": "eq",
+                    "attribute": "account_holder_type"
+                  },
+                  {
+                    "value": true,
+                    "operator": "eq",
+                    "attribute": "guardian_assistance_available"
+                  }
+                ]
+              }
+            ]
+          },
+          "mandatory": true,
+          "rule_group": "savings_account_opening",
+          "source_note": "National Savings Certificates (VIII Issue) Scheme, 2019, paragraph 3: single-holder account may be opened by an adult, a guardian on behalf of a minor, or a minor aged 10 or above. Joint A and Joint B accounts are permitted for up to three adults. Department of Economic Affairs, Ministry of Finance, Government of India, Gazette of India, 12-12-2019. https://dea.gov.in/files/budget_division_documents/all_rules.pdf (checked 2026-11-28)"
+        }
+      ]
+    },
+    {
+      "opportunity": {
+        "id": 20,
+        "name": "SEBI Investor Charter",
+        "category": "investment_education",
+        "subcategory": "investor_rights_and_grievances",
+        "provider": "SEBI",
+        "description": "Explains investor rights, responsibilities, grievance redressal and safe investing practices.",
+        "details": {
+          "dataset_id": "IN-SEBI-CHARTER",
+          "max_age_raw": null,
+          "min_age_raw": null,
+          "record_kind": "financial_education_resource",
+          "record_type": "financial_education_resource",
+          "source_status": "official education resource",
+          "dataset_version": "HER360 Finance Opportunity Dataset v1",
+          "target_audience": "Investors using securities-market intermediaries",
+          "geographic_scope": "India",
+          "source_checked_on": "2026-11-26",
+          "interest_rate_text": "Not applicable",
+          "maximum_amount_inr": null,
+          "missing_or_caution": "Not an investment product.",
+          "application_process": "Read charter and use relevant grievance channel if needed",
+          "eligibility_capture_status": "not_applicable_or_scheme_specific",
+          "eligibility_and_benefit_summary": "Explains investor rights, responsibilities, grievance redressal and safe investing practices."
+        },
+        "active": true,
+        "is_demo": false
+      },
+      "sources": [
+        {
+          "id": 20,
+          "title": "SEBI Investor Charter",
+          "url": "https://investor.sebi.gov.in/Investor-charter.html",
+          "type": "official",
+          "verified_on": "2026-11-26",
+          "status": "official education resource"
+        }
+      ],
+      "eligibility_rules": []
+    },
+    {
+      "opportunity": {
+        "id": 21,
+        "name": "Swarnima Scheme (Maharashtra)",
+        "category": "loan",
+        "subcategory": "women_self_employment_loan",
+        "provider": "Department of Social Justice & Special Assistance, Government of Maharashtra; implemented with NBCFDC and state corporation",
+        "description": "Maharashtra Swarnima listing: OBC women domiciled in Maharashtra, aged 18–50, with annual family income up to ₹98,000 in rural areas or ₹1,20,000 in urban areas. It describes support up to ₹5,00,000 per Self-Help Group project, with ₹25,000 per beneficiary (up to 20 members), 95% central and 5% state funding, no beneficiary contribution, 5% annual interest and repayment up to 3 years.",
+        "details": {
+          "dataset_id": "IN-MH-SWARNIMA-STATE",
+          "max_age_raw": 50.0,
+          "min_age_raw": "18",
+          "record_kind": "government_scheme",
+          "record_type": "individual_scheme",
+          "source_status": "official myScheme Maharashtra listing; confirm current district-level implementation",
+          "dataset_version": "HER360 Finance Opportunity Dataset v1",
+          "target_audience": "Women belonging to Other Backward Classes (OBC) and domiciled in Maharashtra",
+          "geographic_scope": "Maharashtra",
+          "source_checked_on": "2026-12-01",
+          "interest_rate_text": "5% p.a.; listing states repayment up to 3 years",
+          "maximum_amount_inr": 500000.0,
+          "missing_or_caution": "This is the Maharashtra state implementation and must remain separate from central NBCFDC New Swarnima. The listing gives inclusive income ceilings (≤); the current eligibility engine's strict lt_by comparator must not be used for this rule. Income rule is therefore not encoded yet. No application approval can be inferred.",
+          "application_process": "Offline: contact the relevant Maharashtra district office / LIDCOM as directed by the myScheme listing. Confirm the currently designated implementing agency and application window before applying.",
+          "eligibility_capture_status": "not_encoded_pending_rule_level_verification",
+          "eligibility_and_benefit_summary": "Maharashtra Swarnima listing: OBC women domiciled in Maharashtra, aged 18–50, with annual family income up to ₹98,000 in rural areas or ₹1,20,000 in urban areas. It describes support up to ₹5,00,000 per Self-Help Group project, with ₹25,000 per beneficiary (up to 20 members), 95% central and 5% state funding, no beneficiary contribution, 5% annual interest and repayment up to 3 years."
+        },
+        "active": true,
+        "is_demo": false
+      },
+      "sources": [
+        {
+          "id": 26,
+          "title": "Swarnima Scheme (Maharashtra)",
+          "url": "https://www.myscheme.gov.in/schemes/sma",
+          "type": "official",
+          "verified_on": "2026-12-01",
+          "status": "official myScheme Maharashtra listing; confirm current district-level implementation"
+        }
+      ],
+      "eligibility_rules": [
+        {
+          "id": 23,
+          "attribute": "age",
+          "operator": "gte",
+          "expected_value": 18,
+          "mandatory": true,
+          "rule_group": "loan_eligibility",
+          "source_note": "Maharashtra myScheme Swarnima listing: applicant age 18-50. https://www.myscheme.gov.in/schemes/sma (checked 2026-12-01)"
+        },
+        {
+          "id": 24,
+          "attribute": "age",
+          "operator": "lte",
+          "expected_value": 50,
+          "mandatory": true,
+          "rule_group": "loan_eligibility",
+          "source_note": "Maharashtra myScheme Swarnima listing: applicant age 18-50. https://www.myscheme.gov.in/schemes/sma (checked 2026-12-01)"
+        },
+        {
+          "id": 25,
+          "attribute": "social_category",
+          "operator": "eq",
+          "expected_value": "OBC",
+          "mandatory": true,
+          "rule_group": "loan_eligibility",
+          "source_note": "Maharashtra myScheme Swarnima listing identifies OBC women. https://www.myscheme.gov.in/schemes/sma (checked 2026-12-01)"
+        },
+        {
+          "id": 26,
+          "attribute": "domicile_state",
+          "operator": "eq",
+          "expected_value": "Maharashtra",
+          "mandatory": true,
+          "rule_group": "loan_eligibility",
+          "source_note": "Maharashtra myScheme Swarnima listing requires Maharashtra domicile. https://www.myscheme.gov.in/schemes/sma (checked 2026-12-01)"
+        }
+      ]
+    }
+  ]
+}
