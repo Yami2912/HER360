@@ -5,6 +5,43 @@ from uuid import uuid4
 from flask import Blueprint, current_app, jsonify, request
 from werkzeug.utils import secure_filename
 
+from models_documents import DocumentReviewFlag, ExtractedEvidenceField, UploadedDocument
+
+documents_bp = Blueprint("documents", __name__)
+
+
+@documents_bp.route("/api/documents/<int:document_id>/flags/<int:flag_id>/resolve", methods=["POST"])
+def resolve_document_flag(document_id: int, flag_id: int):
+    doc = db.session.get(UploadedDocument, document_id)
+    if not doc:
+        return jsonify({"error": "Document not found"}), 404
+
+    flag = db.session.get(DocumentReviewFlag, flag_id)
+    if not flag or flag.document_id != doc.id:
+        return jsonify({"error": "Review flag not found for document"}), 404
+
+    payload = request.get_json(silent=True) or {}
+    field_id = payload.get("field_id")
+    if field_id is not None:
+        field = db.session.get(ExtractedEvidenceField, field_id)
+        if field and field.document_id == doc.id:
+            field.reviewed_by_user = True
+            field.verified_status = "verified"
+
+    flag.resolved = True
+
+    remaining_unresolved = any(not f.resolved for f in (doc.flags or []))
+    if not remaining_unresolved and doc.processing_status == "needs_review":
+        doc.processing_status = "processed"
+
+    db.session.commit()
+    return jsonify({
+        "document_id": doc.id,
+        "flag_id": flag.id,
+        "resolved": flag.resolved,
+        "processing_status": doc.processing_status,
+    }), 200
+
 from document_intelligence import StubPlaceholderExtractor, evaluate_extraction_uncertainty
 from extensions import db
 from models_documents import DocumentReviewFlag, ExtractedEvidenceField, UploadedDocument
