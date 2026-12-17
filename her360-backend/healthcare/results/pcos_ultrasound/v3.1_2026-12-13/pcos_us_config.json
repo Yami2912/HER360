@@ -1,0 +1,50 @@
+{
+ "model_version": "pcos_us_multisource_vit_small_patch16_224_v3.1",
+ "arch": "vit_small_patch16_224",
+ "trained_on": "pcosgen+borna",
+ "img_size": 224,
+ "threshold_higher": 0.9272,
+ "threshold_rule": "balanced (Youden) on validation images",
+ "training": "robust augmentation + equal PCOS/normal counts by augmented copies (training only)",
+ "training_counts": {
+  "run": "app model",
+  "pcos_before": 157,
+  "normal_before": 127,
+  "augmented_copies_added": 30,
+  "pcos_after": 157,
+  "normal_after": 157
+ },
+ "normalise": {
+  "mean": 0.449,
+  "std": 0.226
+ },
+ "preprocessing": {
+  "border_threshold": 12,
+  "border_min_fraction": 0.02,
+  "centre_square_crop": true,
+  "median_blur": 3,
+  "percentile_clip": [
+   2,
+   98
+  ]
+ },
+ "metrics": {
+  "external: borna (5-part cross-fitted estimate)": {
+   "auroc": 0.942,
+   "ci": [
+    0.892,
+    0.982
+   ],
+   "sensitivity": 0.956,
+   "specificity": 0.842,
+   "bal_acc": 0.899,
+   "n": 151
+  },
+  "internal test": {
+   "auroc": 0.932,
+   "n": 37
+  }
+ },
+ "note": "Performance is the cross-fitted estimate; this final model was trained on all of Borna, so no untouched Borna scans remain.",
+ "created": "2026-12-13"
+}

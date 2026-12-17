@@ -1,0 +1,161 @@
+feedback_id,synthetic_user_id,session_id,intervention_id,recommendation_date,intervention_selected,intervention_completed,completion_status,helpfulness_rating_0_10,user_feedback,preferred_intervention_type,intervention_rejected_reason,subsequent_mood_rating,subsequent_stress_rating,perceived_change,continued_support_required,professional_support_sought,followup_date
+FDB_0001,USR_055,SES_001,INT_032,2026-11-01,True,True,completed,8.0,Felt more manageable after completing the steps.,Sleep-support routines,,6,3,improved,False,False,2026-11-03
+FDB_0002,USR_060,SES_002,INT_020,2026-11-01,True,True,completed,9.0,Felt more manageable after completing the steps.,Practical problem-solving,,4,6,improved,True,False,2026-11-03
+FDB_0003,USR_010,SES_003,INT_032,2026-11-01,True,True,completed,4.0,"Did the exercise, slightly calmer for 10 minutes, but overall distress remains.",Sleep-support routines,,2,8,unchanged,True,True,2026-11-03
+FDB_0004,USR_051,SES_004,INT_021,2026-11-01,True,False,partially_completed,5.0,Could only manage the first step today because I was too tired.,Practical problem-solving,,4,8,slightly_improved,True,False,2026-11-03
+FDB_0005,USR_030,SES_005,INT_001,2026-11-02,False,False,rejected,,Skipped this suggestion; wanted something shorter or more practical.,Practical problem-solving,too_tired,3,7,unchanged,True,True,2026-11-04
+FDB_0006,USR_057,SES_006,INT_004,2026-11-02,True,True,completed,9.0,Felt more manageable after completing the steps.,Grounding exercises,,9,1,improved,False,False,2026-11-04
+FDB_0007,USR_014,SES_007,INT_028,2026-11-02,True,True,completed,7.0,Felt more manageable after completing the steps.,Grounding exercises,,8,5,improved,False,False,2026-11-04
+FDB_0008,USR_041,SES_008,INT_002,2026-11-02,True,True,completed,4.0,"Did the exercise, slightly calmer for 10 minutes, but overall distress remains.",Journaling,,3,6,unchanged,True,True,2026-11-04
+FDB_0009,USR_007,SES_009,INT_004,2026-11-02,True,False,partially_completed,5.0,Could only manage the first step today because I was too tired.,Sleep-support routines,,7,5,slightly_improved,True,False,2026-11-04
+FDB_0010,USR_030,SES_010,INT_032,2026-11-02,False,False,rejected,,Skipped this suggestion; wanted something shorter or more practical.,Grounding exercises,not_relevant_today,6,4,unchanged,True,False,2026-11-04
+FDB_0011,USR_001,SES_011,INT_012,2026-11-02,True,True,completed,7.0,Felt more manageable after completing the steps.,Practical problem-solving,,7,5,improved,False,False,2026-11-04
+FDB_0012,USR_031,SES_012,INT_044,2026-11-02,True,True,completed,9.0,Felt more manageable after completing the steps.,Sleep-support routines,,3,5,improved,True,False,2026-11-04
+FDB_0013,USR_037,SES_013,INT_044,2026-11-03,True,True,completed,4.0,"Did the exercise, slightly calmer for 10 minutes, but overall distress remains.",Practical problem-solving,,2,7,unchanged,True,True,2026-11-05
+FDB_0014,USR_005,SES_014,INT_017,2026-11-03,True,False,partially_completed,5.0,Could only manage the first step today because I was too tired.,Sleep-support routines,,3,6,slightly_improved,True,False,2026-11-05
+FDB_0015,USR_057,SES_015,INT_042,2026-11-03,False,False,rejected,,Skipped this suggestion; wanted something shorter or more practical.,Practical problem-solving,too_tired,3,6,unchanged,True,False,2026-11-05
+FDB_0016,USR_041,SES_016,INT_032,2026-11-03,True,True,completed,9.0,Felt more manageable after completing the steps.,Journaling,,3,5,improved,True,False,2026-11-05
+FDB_0017,USR_024,SES_017,INT_007,2026-11-03,True,True,completed,9.0,Felt more manageable after completing the steps.,Journaling,,7,5,improved,False,False,2026-11-05
+FDB_0018,USR_051,SES_018,INT_006,2026-11-03,True,True,completed,4.0,"Did the exercise, slightly calmer for 10 minutes, but overall distress remains.",Grounding exercises,,3,4,unchanged,True,True,2026-11-05
+FDB_0019,USR_002,SES_019,INT_021,2026-11-03,True,False,partially_completed,5.0,Could only manage the first step today because I was too tired.,Sleep-support routines,,3,8,slightly_improved,True,False,2026-11-05
+FDB_0020,USR_007,SES_020,INT_045,2026-11-03,False,False,rejected,,Skipped this suggestion; wanted something shorter or more practical.,Grounding exercises,too_tired,2,9,unchanged,True,True,2026-11-05
+FDB_0021,USR_044,SES_021,INT_024,2026-11-04,True,True,completed,7.0,Felt more manageable after completing the steps.,Sleep-support routines,,6,2,improved,False,False,2026-11-06
+FDB_0022,USR_027,SES_022,INT_021,2026-11-04,True,True,completed,9.0,Felt more manageable after completing the steps.,Grounding exercises,,5,7,improved,True,False,2026-11-06
+FDB_0023,USR_033,SES_023,INT_015,2026-11-04,True,True,completed,4.0,"Did the exercise, slightly calmer for 10 minutes, but overall distress remains.",Sleep-support routines,,4,5,unchanged,True,True,2026-11-06
+FDB_0024,USR_027,SES_024,INT_032,2026-11-04,True,False,partially_completed,5.0,Could only manage the first step today because I was too tired.,Grounding exercises,,7,3,slightly_improved,True,False,2026-11-06
+FDB_0025,USR_009,SES_025,INT_025,2026-11-04,False,False,rejected,,Skipped this suggestion; wanted something shorter or more practical.,Sleep-support routines,too_tired,2,3,unchanged,True,True,2026-11-06
+FDB_0026,USR_054,SES_026,INT_028,2026-11-04,True,True,completed,7.0,Felt more manageable after completing the steps.,Grounding exercises,,6,3,improved,False,False,2026-11-06
+FDB_0027,USR_018,SES_027,INT_033,2026-11-04,True,True,completed,9.0,Felt more manageable after completing the steps.,Sleep-support routines,,7,3,improved,False,False,2026-11-06
+FDB_0028,USR_025,SES_028,INT_032,2026-11-04,True,True,completed,4.0,"Did the exercise, slightly calmer for 10 minutes, but overall distress remains.",Sleep-support routines,,4,6,unchanged,True,True,2026-11-06
+FDB_0029,USR_002,SES_029,INT_012,2026-11-05,True,False,partially_completed,5.0,Could only manage the first step today because I was too tired.,Grounding exercises,,4,3,slightly_improved,True,False,2026-11-07
+FDB_0030,USR_025,SES_030,INT_033,2026-11-05,False,False,rejected,,Skipped this suggestion; wanted something shorter or more practical.,Sleep-support routines,not_relevant_today,3,4,unchanged,True,False,2026-11-07
+FDB_0031,USR_016,SES_031,INT_005,2026-11-05,True,True,completed,8.0,Felt more manageable after completing the steps.,Sleep-support routines,,3,6,improved,True,False,2026-11-07
+FDB_0032,USR_060,SES_032,INT_010,2026-11-05,True,True,completed,9.0,Felt more manageable after completing the steps.,Grounding exercises,,8,3,improved,False,False,2026-11-07
+FDB_0033,USR_043,SES_033,INT_029,2026-11-05,True,True,completed,4.0,"Did the exercise, slightly calmer for 10 minutes, but overall distress remains.",Practical problem-solving,,3,6,unchanged,True,True,2026-11-07
+FDB_0034,USR_018,SES_034,INT_010,2026-11-05,True,False,partially_completed,5.0,Could only manage the first step today because I was too tired.,Sleep-support routines,,5,6,slightly_improved,True,False,2026-11-07
+FDB_0035,USR_018,SES_035,INT_007,2026-11-05,False,False,rejected,,Skipped this suggestion; wanted something shorter or more practical.,Journaling,too_tired,3,5,unchanged,True,False,2026-11-07
+FDB_0036,USR_026,SES_036,INT_039,2026-11-05,True,True,completed,9.0,Felt more manageable after completing the steps.,Sleep-support routines,,6,5,improved,False,False,2026-11-07
+FDB_0037,USR_021,SES_037,INT_027,2026-11-06,True,True,completed,7.0,Felt more manageable after completing the steps.,Grounding exercises,,8,4,improved,False,False,2026-11-08
+FDB_0038,USR_018,SES_038,INT_001,2026-11-06,True,True,completed,4.0,"Did the exercise, slightly calmer for 10 minutes, but overall distress remains.",Grounding exercises,,3,6,unchanged,True,True,2026-11-08
+FDB_0039,USR_032,SES_039,INT_043,2026-11-06,True,False,partially_completed,5.0,Could only manage the first step today because I was too tired.,Grounding exercises,,7,4,slightly_improved,True,False,2026-11-08
+FDB_0040,USR_028,SES_040,INT_010,2026-11-06,False,False,rejected,,Skipped this suggestion; wanted something shorter or more practical.,Practical problem-solving,not_relevant_today,2,10,unchanged,True,True,2026-11-08
+FDB_0041,USR_027,SES_041,INT_035,2026-11-06,True,True,completed,8.0,Felt more manageable after completing the steps.,Journaling,,6,3,improved,False,False,2026-11-08
+FDB_0042,USR_011,SES_042,INT_025,2026-11-06,True,True,completed,7.0,Felt more manageable after completing the steps.,Sleep-support routines,,8,1,improved,False,False,2026-11-08
+FDB_0043,USR_057,SES_043,INT_034,2026-11-06,True,True,completed,4.0,"Did the exercise, slightly calmer for 10 minutes, but overall distress remains.",Journaling,,2,9,unchanged,True,True,2026-11-08
+FDB_0044,USR_028,SES_044,INT_037,2026-11-06,True,False,partially_completed,5.0,Could only manage the first step today because I was too tired.,Journaling,,3,6,slightly_improved,True,False,2026-11-08
+FDB_0045,USR_021,SES_045,INT_042,2026-11-07,False,False,rejected,,Skipped this suggestion; wanted something shorter or more practical.,Sleep-support routines,prefer_talking_to_someone,4,5,unchanged,True,False,2026-11-09
+FDB_0046,USR_060,SES_046,INT_009,2026-11-07,True,True,completed,8.0,Felt more manageable after completing the steps.,Sleep-support routines,,6,3,improved,False,False,2026-11-09
+FDB_0047,USR_054,SES_047,INT_004,2026-11-07,True,True,completed,8.0,Felt more manageable after completing the steps.,Sleep-support routines,,5,3,improved,False,False,2026-11-09
+FDB_0048,USR_018,SES_048,INT_027,2026-11-07,True,True,completed,4.0,"Did the exercise, slightly calmer for 10 minutes, but overall distress remains.",Journaling,,6,2,unchanged,True,True,2026-11-09
+FDB_0049,USR_056,SES_049,INT_028,2026-11-07,True,False,partially_completed,5.0,Could only manage the first step today because I was too tired.,Journaling,,3,7,slightly_improved,True,False,2026-11-09
+FDB_0050,USR_022,SES_050,INT_026,2026-11-07,False,False,rejected,,Skipped this suggestion; wanted something shorter or more practical.,Practical problem-solving,not_relevant_today,6,2,unchanged,True,False,2026-11-09
+FDB_0051,USR_042,SES_051,INT_001,2026-11-07,True,True,completed,9.0,Felt more manageable after completing the steps.,Practical problem-solving,,8,2,improved,False,False,2026-11-09
+FDB_0052,USR_029,SES_052,INT_006,2026-11-07,True,True,completed,9.0,Felt more manageable after completing the steps.,Practical problem-solving,,5,6,improved,True,False,2026-11-09
+FDB_0053,USR_040,SES_053,INT_021,2026-11-08,True,True,completed,4.0,"Did the exercise, slightly calmer for 10 minutes, but overall distress remains.",Practical problem-solving,,2,8,unchanged,True,True,2026-11-10
+FDB_0054,USR_041,SES_054,INT_034,2026-11-08,True,False,partially_completed,5.0,Could only manage the first step today because I was too tired.,Journaling,,3,7,slightly_improved,True,False,2026-11-10
+FDB_0055,USR_037,SES_055,INT_043,2026-11-08,False,False,rejected,,Skipped this suggestion; wanted something shorter or more practical.,Grounding exercises,not_relevant_today,8,3,unchanged,True,False,2026-11-10
+FDB_0056,USR_020,SES_056,INT_025,2026-11-08,True,True,completed,8.0,Felt more manageable after completing the steps.,Grounding exercises,,9,2,improved,False,False,2026-11-10
+FDB_0057,USR_059,SES_057,INT_004,2026-11-08,True,True,completed,7.0,Felt more manageable after completing the steps.,Sleep-support routines,,9,1,improved,False,False,2026-11-10
+FDB_0058,USR_035,SES_058,INT_042,2026-11-08,True,True,completed,4.0,"Did the exercise, slightly calmer for 10 minutes, but overall distress remains.",Sleep-support routines,,6,6,unchanged,True,True,2026-11-10
+FDB_0059,USR_020,SES_059,INT_020,2026-11-08,True,False,partially_completed,5.0,Could only manage the first step today because I was too tired.,Grounding exercises,,3,6,slightly_improved,True,False,2026-11-10
+FDB_0060,USR_040,SES_060,INT_034,2026-11-08,False,False,rejected,,Skipped this suggestion; wanted something shorter or more practical.,Journaling,too_tired,3,8,unchanged,True,True,2026-11-10
+FDB_0061,USR_055,SES_061,INT_004,2026-11-09,True,True,completed,9.0,Felt more manageable after completing the steps.,Grounding exercises,,9,1,improved,False,False,2026-11-11
+FDB_0062,USR_014,SES_062,INT_042,2026-11-09,True,True,completed,8.0,Felt more manageable after completing the steps.,Sleep-support routines,,9,1,improved,False,False,2026-11-11
+FDB_0063,USR_001,SES_063,INT_029,2026-11-09,True,True,completed,4.0,"Did the exercise, slightly calmer for 10 minutes, but overall distress remains.",Grounding exercises,,6,7,unchanged,True,True,2026-11-11
+FDB_0064,USR_040,SES_064,INT_002,2026-11-09,True,False,partially_completed,5.0,Could only manage the first step today because I was too tired.,Sleep-support routines,,4,3,slightly_improved,True,False,2026-11-11
+FDB_0065,USR_018,SES_065,INT_045,2026-11-09,False,False,rejected,,Skipped this suggestion; wanted something shorter or more practical.,Practical problem-solving,too_tired,2,10,unchanged,True,True,2026-11-11
+FDB_0066,USR_047,SES_066,INT_043,2026-11-09,True,True,completed,8.0,Felt more manageable after completing the steps.,Practical problem-solving,,9,2,improved,False,False,2026-11-11
+FDB_0067,USR_005,SES_067,INT_001,2026-11-09,True,True,completed,9.0,Felt more manageable after completing the steps.,Practical problem-solving,,8,4,improved,False,False,2026-11-11
+FDB_0068,USR_007,SES_068,INT_019,2026-11-09,True,True,completed,4.0,"Did the exercise, slightly calmer for 10 minutes, but overall distress remains.",Grounding exercises,,2,9,unchanged,True,True,2026-11-11
+FDB_0069,USR_045,SES_069,INT_041,2026-11-10,True,False,partially_completed,5.0,Could only manage the first step today because I was too tired.,Practical problem-solving,,10,3,slightly_improved,True,False,2026-11-12
+FDB_0070,USR_025,SES_070,INT_013,2026-11-10,False,False,rejected,,Skipped this suggestion; wanted something shorter or more practical.,Grounding exercises,too_tired,3,7,unchanged,True,True,2026-11-12
+FDB_0071,USR_027,SES_071,INT_008,2026-11-10,True,True,completed,8.0,Felt more manageable after completing the steps.,Journaling,,3,7,improved,True,False,2026-11-12
+FDB_0072,USR_050,SES_072,INT_042,2026-11-10,True,True,completed,8.0,Felt more manageable after completing the steps.,Sleep-support routines,,7,5,improved,False,False,2026-11-12
+FDB_0073,USR_059,SES_073,INT_043,2026-11-10,True,True,completed,4.0,"Did the exercise, slightly calmer for 10 minutes, but overall distress remains.",Practical problem-solving,,4,4,unchanged,True,True,2026-11-12
+FDB_0074,USR_038,SES_074,INT_012,2026-11-10,True,False,partially_completed,5.0,Could only manage the first step today because I was too tired.,Grounding exercises,,7,4,slightly_improved,True,False,2026-11-12
+FDB_0075,USR_016,SES_075,INT_004,2026-11-10,False,False,rejected,,Skipped this suggestion; wanted something shorter or more practical.,Journaling,not_relevant_today,2,3,unchanged,True,True,2026-11-12
+FDB_0076,USR_049,SES_076,INT_031,2026-11-10,True,True,completed,8.0,Felt more manageable after completing the steps.,Journaling,,5,6,improved,True,False,2026-11-12
+FDB_0077,USR_030,SES_077,INT_014,2026-11-11,True,True,completed,9.0,Felt more manageable after completing the steps.,Practical problem-solving,,5,5,improved,False,False,2026-11-13
+FDB_0078,USR_029,SES_078,INT_027,2026-11-11,True,True,completed,4.0,"Did the exercise, slightly calmer for 10 minutes, but overall distress remains.",Sleep-support routines,,3,7,unchanged,True,True,2026-11-13
+FDB_0079,USR_004,SES_079,INT_025,2026-11-11,True,False,partially_completed,5.0,Could only manage the first step today because I was too tired.,Journaling,,8,2,slightly_improved,True,False,2026-11-13
+FDB_0080,USR_043,SES_080,INT_012,2026-11-11,False,False,rejected,,Skipped this suggestion; wanted something shorter or more practical.,Grounding exercises,prefer_talking_to_someone,5,6,unchanged,True,False,2026-11-13
+FDB_0081,USR_012,SES_081,INT_028,2026-11-11,True,True,completed,7.0,Felt more manageable after completing the steps.,Journaling,,3,5,improved,True,False,2026-11-13
+FDB_0082,USR_054,SES_082,INT_023,2026-11-11,True,True,completed,7.0,Felt more manageable after completing the steps.,Journaling,,5,3,improved,False,False,2026-11-13
+FDB_0083,USR_024,SES_083,INT_038,2026-11-11,True,True,completed,4.0,"Did the exercise, slightly calmer for 10 minutes, but overall distress remains.",Sleep-support routines,,3,7,unchanged,True,True,2026-11-13
+FDB_0084,USR_055,SES_084,INT_044,2026-11-11,True,False,partially_completed,5.0,Could only manage the first step today because I was too tired.,Sleep-support routines,,4,7,slightly_improved,True,False,2026-11-13
+FDB_0085,USR_016,SES_085,INT_012,2026-11-12,False,False,rejected,,Skipped this suggestion; wanted something shorter or more practical.,Sleep-support routines,prefer_talking_to_someone,4,4,unchanged,True,False,2026-11-14
+FDB_0086,USR_014,SES_086,INT_042,2026-11-12,True,True,completed,8.0,Felt more manageable after completing the steps.,Grounding exercises,,9,1,improved,False,False,2026-11-14
+FDB_0087,USR_005,SES_087,INT_027,2026-11-12,True,True,completed,7.0,Felt more manageable after completing the steps.,Journaling,,6,3,improved,False,False,2026-11-14
+FDB_0088,USR_034,SES_088,INT_011,2026-11-12,True,True,completed,4.0,"Did the exercise, slightly calmer for 10 minutes, but overall distress remains.",Sleep-support routines,,6,7,unchanged,True,True,2026-11-14
+FDB_0089,USR_016,SES_089,INT_024,2026-11-12,True,False,partially_completed,5.0,Could only manage the first step today because I was too tired.,Practical problem-solving,,6,5,slightly_improved,True,False,2026-11-14
+FDB_0090,USR_003,SES_090,INT_010,2026-11-12,False,False,rejected,,Skipped this suggestion; wanted something shorter or more practical.,Journaling,prefer_talking_to_someone,4,7,unchanged,True,False,2026-11-14
+FDB_0091,USR_028,SES_091,INT_032,2026-11-12,True,True,completed,9.0,Felt more manageable after completing the steps.,Grounding exercises,,6,5,improved,False,False,2026-11-14
+FDB_0092,USR_019,SES_092,INT_033,2026-11-12,True,True,completed,8.0,Felt more manageable after completing the steps.,Practical problem-solving,,7,5,improved,False,False,2026-11-14
+FDB_0093,USR_005,SES_093,INT_038,2026-11-13,True,True,completed,4.0,"Did the exercise, slightly calmer for 10 minutes, but overall distress remains.",Grounding exercises,,2,9,unchanged,True,True,2026-11-15
+FDB_0094,USR_003,SES_094,INT_045,2026-11-13,True,False,partially_completed,5.0,Could only manage the first step today because I was too tired.,Journaling,,3,7,slightly_improved,True,False,2026-11-15
+FDB_0095,USR_048,SES_095,INT_005,2026-11-13,False,False,rejected,,Skipped this suggestion; wanted something shorter or more practical.,Practical problem-solving,not_relevant_today,2,9,unchanged,True,True,2026-11-15
+FDB_0096,USR_029,SES_096,INT_006,2026-11-13,True,True,completed,8.0,Felt more manageable after completing the steps.,Journaling,,4,7,improved,True,False,2026-11-15
+FDB_0097,USR_051,SES_097,INT_004,2026-11-13,True,True,completed,9.0,Felt more manageable after completing the steps.,Journaling,,8,3,improved,False,False,2026-11-15
+FDB_0098,USR_021,SES_098,INT_020,2026-11-13,True,True,completed,4.0,"Did the exercise, slightly calmer for 10 minutes, but overall distress remains.",Practical problem-solving,,3,9,unchanged,True,True,2026-11-15
+FDB_0099,USR_021,SES_099,INT_006,2026-11-13,True,False,partially_completed,5.0,Could only manage the first step today because I was too tired.,Practical problem-solving,,6,5,slightly_improved,True,False,2026-11-15
+FDB_0100,USR_040,SES_100,INT_024,2026-11-13,False,False,rejected,,Skipped this suggestion; wanted something shorter or more practical.,Practical problem-solving,not_relevant_today,5,6,unchanged,True,False,2026-11-15
+FDB_0101,USR_016,SES_101,INT_041,2026-11-14,True,True,completed,7.0,Felt more manageable after completing the steps.,Practical problem-solving,,8,2,improved,False,False,2026-11-16
+FDB_0102,USR_056,SES_102,INT_011,2026-11-14,True,True,completed,7.0,Felt more manageable after completing the steps.,Journaling,,8,5,improved,False,False,2026-11-16
+FDB_0103,USR_016,SES_103,INT_002,2026-11-14,True,True,completed,4.0,"Did the exercise, slightly calmer for 10 minutes, but overall distress remains.",Grounding exercises,,6,4,unchanged,True,True,2026-11-16
+FDB_0104,USR_014,SES_104,INT_018,2026-11-14,True,False,partially_completed,5.0,Could only manage the first step today because I was too tired.,Grounding exercises,,4,6,slightly_improved,True,False,2026-11-16
+FDB_0105,USR_004,SES_105,INT_045,2026-11-14,False,False,rejected,,Skipped this suggestion; wanted something shorter or more practical.,Grounding exercises,not_relevant_today,2,9,unchanged,True,True,2026-11-16
+FDB_0106,USR_049,SES_106,INT_042,2026-11-14,True,True,completed,7.0,Felt more manageable after completing the steps.,Sleep-support routines,,5,4,improved,False,False,2026-11-16
+FDB_0107,USR_048,SES_107,INT_027,2026-11-14,True,True,completed,9.0,Felt more manageable after completing the steps.,Journaling,,8,1,improved,False,False,2026-11-16
+FDB_0108,USR_056,SES_108,INT_023,2026-11-14,True,True,completed,4.0,"Did the exercise, slightly calmer for 10 minutes, but overall distress remains.",Journaling,,3,4,unchanged,True,True,2026-11-16
+FDB_0109,USR_029,SES_109,INT_010,2026-11-15,True,False,partially_completed,5.0,Could only manage the first step today because I was too tired.,Practical problem-solving,,6,3,slightly_improved,True,False,2026-11-17
+FDB_0110,USR_022,SES_110,INT_030,2026-11-15,False,False,rejected,,Skipped this suggestion; wanted something shorter or more practical.,Practical problem-solving,prefer_talking_to_someone,2,7,unchanged,True,True,2026-11-17
+FDB_0111,USR_021,SES_111,INT_015,2026-11-15,True,True,completed,7.0,Felt more manageable after completing the steps.,Sleep-support routines,,5,5,improved,False,False,2026-11-17
+FDB_0112,USR_048,SES_112,INT_036,2026-11-15,True,True,completed,9.0,Felt more manageable after completing the steps.,Grounding exercises,,7,3,improved,False,False,2026-11-17
+FDB_0113,USR_031,SES_113,INT_042,2026-11-15,True,True,completed,4.0,"Did the exercise, slightly calmer for 10 minutes, but overall distress remains.",Journaling,,4,5,unchanged,True,True,2026-11-17
+FDB_0114,USR_060,SES_114,INT_006,2026-11-15,True,False,partially_completed,5.0,Could only manage the first step today because I was too tired.,Practical problem-solving,,7,5,slightly_improved,True,False,2026-11-17
+FDB_0115,USR_022,SES_115,INT_006,2026-11-15,False,False,rejected,,Skipped this suggestion; wanted something shorter or more practical.,Sleep-support routines,too_tired,3,9,unchanged,True,True,2026-11-17
+FDB_0116,USR_009,SES_116,INT_036,2026-11-15,True,True,completed,9.0,Felt more manageable after completing the steps.,Grounding exercises,,6,4,improved,False,False,2026-11-17
+FDB_0117,USR_020,SES_117,INT_005,2026-11-16,True,True,completed,9.0,Felt more manageable after completing the steps.,Practical problem-solving,,5,7,improved,True,False,2026-11-18
+FDB_0118,USR_059,SES_118,INT_036,2026-11-16,True,True,completed,4.0,"Did the exercise, slightly calmer for 10 minutes, but overall distress remains.",Grounding exercises,,4,7,unchanged,True,True,2026-11-18
+FDB_0119,USR_008,SES_119,INT_038,2026-11-16,True,False,partially_completed,5.0,Could only manage the first step today because I was too tired.,Journaling,,3,6,slightly_improved,True,False,2026-11-18
+FDB_0120,USR_048,SES_120,INT_028,2026-11-16,False,False,rejected,,Skipped this suggestion; wanted something shorter or more practical.,Practical problem-solving,prefer_talking_to_someone,3,8,unchanged,True,True,2026-11-18
+FDB_0121,USR_056,SES_121,INT_028,2026-11-16,True,True,completed,8.0,Felt more manageable after completing the steps.,Practical problem-solving,,5,3,improved,False,False,2026-11-18
+FDB_0122,USR_047,SES_122,INT_030,2026-11-16,True,True,completed,8.0,Felt more manageable after completing the steps.,Journaling,,5,6,improved,True,False,2026-11-18
+FDB_0123,USR_039,SES_123,INT_003,2026-11-16,True,True,completed,4.0,"Did the exercise, slightly calmer for 10 minutes, but overall distress remains.",Practical problem-solving,,5,7,unchanged,True,True,2026-11-18
+FDB_0124,USR_021,SES_124,INT_045,2026-11-16,True,False,partially_completed,5.0,Could only manage the first step today because I was too tired.,Sleep-support routines,,4,8,slightly_improved,True,False,2026-11-18
+FDB_0125,USR_043,SES_125,INT_012,2026-11-17,False,False,rejected,,Skipped this suggestion; wanted something shorter or more practical.,Journaling,prefer_talking_to_someone,2,3,unchanged,True,True,2026-11-19
+FDB_0126,USR_055,SES_126,INT_008,2026-11-17,True,True,completed,8.0,Felt more manageable after completing the steps.,Journaling,,7,5,improved,False,False,2026-11-19
+FDB_0127,USR_035,SES_127,INT_040,2026-11-17,True,True,completed,7.0,Felt more manageable after completing the steps.,Practical problem-solving,,7,2,improved,False,False,2026-11-19
+FDB_0128,USR_008,SES_128,INT_024,2026-11-17,True,True,completed,4.0,"Did the exercise, slightly calmer for 10 minutes, but overall distress remains.",Grounding exercises,,4,6,unchanged,True,True,2026-11-19
+FDB_0129,USR_057,SES_129,INT_036,2026-11-17,True,False,partially_completed,5.0,Could only manage the first step today because I was too tired.,Practical problem-solving,,4,5,slightly_improved,True,False,2026-11-19
+FDB_0130,USR_022,SES_130,INT_032,2026-11-17,False,False,rejected,,Skipped this suggestion; wanted something shorter or more practical.,Sleep-support routines,prefer_talking_to_someone,3,7,unchanged,True,False,2026-11-19
+FDB_0131,USR_012,SES_131,INT_005,2026-11-17,True,True,completed,7.0,Felt more manageable after completing the steps.,Practical problem-solving,,5,2,improved,False,False,2026-11-19
+FDB_0132,USR_004,SES_132,INT_045,2026-11-17,True,True,completed,7.0,Felt more manageable after completing the steps.,Practical problem-solving,,4,7,improved,True,True,2026-11-19
+FDB_0133,USR_053,SES_133,INT_023,2026-11-18,True,True,completed,4.0,"Did the exercise, slightly calmer for 10 minutes, but overall distress remains.",Sleep-support routines,,5,5,unchanged,True,True,2026-11-20
+FDB_0134,USR_037,SES_134,INT_007,2026-11-18,True,False,partially_completed,5.0,Could only manage the first step today because I was too tired.,Journaling,,4,6,slightly_improved,True,False,2026-11-20
+FDB_0135,USR_051,SES_135,INT_010,2026-11-18,False,False,rejected,,Skipped this suggestion; wanted something shorter or more practical.,Journaling,prefer_talking_to_someone,4,7,unchanged,True,False,2026-11-20
+FDB_0136,USR_014,SES_136,INT_018,2026-11-18,True,True,completed,8.0,Felt more manageable after completing the steps.,Grounding exercises,,5,7,improved,True,False,2026-11-20
+FDB_0137,USR_006,SES_137,INT_017,2026-11-18,True,True,completed,7.0,Felt more manageable after completing the steps.,Practical problem-solving,,3,7,improved,True,False,2026-11-20
+FDB_0138,USR_025,SES_138,INT_034,2026-11-18,True,True,completed,4.0,"Did the exercise, slightly calmer for 10 minutes, but overall distress remains.",Sleep-support routines,,2,7,unchanged,True,True,2026-11-20
+FDB_0139,USR_006,SES_139,INT_001,2026-11-18,True,False,partially_completed,5.0,Could only manage the first step today because I was too tired.,Sleep-support routines,,3,7,slightly_improved,True,False,2026-11-20
+FDB_0140,USR_056,SES_140,INT_012,2026-11-18,False,False,rejected,,Skipped this suggestion; wanted something shorter or more practical.,Journaling,prefer_talking_to_someone,2,10,unchanged,True,True,2026-11-20
+FDB_0141,USR_010,SES_141,INT_003,2026-11-19,True,True,completed,9.0,Felt more manageable after completing the steps.,Journaling,,5,3,improved,False,False,2026-11-21
+FDB_0142,USR_025,SES_142,INT_041,2026-11-19,True,True,completed,7.0,Felt more manageable after completing the steps.,Sleep-support routines,,8,1,improved,False,False,2026-11-21
+FDB_0143,USR_041,SES_143,INT_015,2026-11-19,True,True,completed,4.0,"Did the exercise, slightly calmer for 10 minutes, but overall distress remains.",Journaling,,5,5,unchanged,True,True,2026-11-21
+FDB_0144,USR_053,SES_144,INT_043,2026-11-19,True,False,partially_completed,5.0,Could only manage the first step today because I was too tired.,Practical problem-solving,,7,2,slightly_improved,True,False,2026-11-21
+FDB_0145,USR_033,SES_145,INT_028,2026-11-19,False,False,rejected,,Skipped this suggestion; wanted something shorter or more practical.,Practical problem-solving,not_relevant_today,4,5,unchanged,True,False,2026-11-21
+FDB_0146,USR_017,SES_146,INT_008,2026-11-19,True,True,completed,8.0,Felt more manageable after completing the steps.,Journaling,,5,5,improved,False,False,2026-11-21
+FDB_0147,USR_008,SES_147,INT_042,2026-11-19,True,True,completed,9.0,Felt more manageable after completing the steps.,Sleep-support routines,,9,2,improved,False,False,2026-11-21
+FDB_0148,USR_052,SES_148,INT_039,2026-11-19,True,True,completed,4.0,"Did the exercise, slightly calmer for 10 minutes, but overall distress remains.",Sleep-support routines,,5,5,unchanged,True,True,2026-11-21
+FDB_0149,USR_028,SES_149,INT_012,2026-11-20,True,False,partially_completed,5.0,Could only manage the first step today because I was too tired.,Sleep-support routines,,6,3,slightly_improved,True,False,2026-11-22
+FDB_0150,USR_030,SES_150,INT_042,2026-11-20,False,False,rejected,,Skipped this suggestion; wanted something shorter or more practical.,Sleep-support routines,prefer_talking_to_someone,6,7,unchanged,True,False,2026-11-22
+FDB_0151,USR_008,SES_151,INT_032,2026-11-20,True,True,completed,7.0,Felt more manageable after completing the steps.,Practical problem-solving,,5,3,improved,False,False,2026-11-22
+FDB_0152,USR_021,SES_152,INT_042,2026-11-20,True,True,completed,8.0,Felt more manageable after completing the steps.,Sleep-support routines,,8,2,improved,False,False,2026-11-22
+FDB_0153,USR_006,SES_153,INT_045,2026-11-20,True,True,completed,4.0,"Did the exercise, slightly calmer for 10 minutes, but overall distress remains.",Grounding exercises,,3,8,unchanged,True,True,2026-11-22
+FDB_0154,USR_053,SES_154,INT_011,2026-11-20,True,False,partially_completed,5.0,Could only manage the first step today because I was too tired.,Practical problem-solving,,6,3,slightly_improved,True,False,2026-11-22
+FDB_0155,USR_052,SES_155,INT_040,2026-11-20,False,False,rejected,,Skipped this suggestion; wanted something shorter or more practical.,Journaling,too_tired,5,5,unchanged,True,False,2026-11-22
+FDB_0156,USR_037,SES_156,INT_008,2026-11-20,True,True,completed,9.0,Felt more manageable after completing the steps.,Journaling,,5,7,improved,True,False,2026-11-22
+FDB_0157,USR_041,SES_157,INT_032,2026-11-21,True,True,completed,8.0,Felt more manageable after completing the steps.,Sleep-support routines,,3,6,improved,True,False,2026-11-23
+FDB_0158,USR_043,SES_158,INT_023,2026-11-21,True,True,completed,4.0,"Did the exercise, slightly calmer for 10 minutes, but overall distress remains.",Sleep-support routines,,3,5,unchanged,True,True,2026-11-23
+FDB_0159,USR_003,SES_159,INT_027,2026-11-21,True,False,partially_completed,5.0,Could only manage the first step today because I was too tired.,Sleep-support routines,,6,6,slightly_improved,True,False,2026-11-23
+FDB_0160,USR_017,SES_160,INT_026,2026-11-21,False,False,rejected,,Skipped this suggestion; wanted something shorter or more practical.,Practical problem-solving,too_tired,3,5,unchanged,True,False,2026-11-23

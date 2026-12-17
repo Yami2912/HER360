@@ -1,0 +1,83 @@
+Logs
+
+Download Logs
+Successfully ran in 1053.7s
+Accelerator
+GPU T4 x2
+
+Environment
+[Latest Container Image](https://gcr.io/kaggle-gpu-images/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf)
+
+Output
+1.16 GB
+
+Time
+#
+Log Message
+8.5s	1	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+8.5s	2	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+8.5s	3	0.00s - to python to disable frozen modules.
+8.5s	4	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+9.1s	5	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+9.1s	6	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+9.1s	7	0.00s - to python to disable frozen modules.
+9.1s	8	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+40.7s	9	ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+40.7s	10	ydata-profiling 4.18.4 requires imagehash==4.3.2, but you have imagehash 5.0.3 which is incompatible.
+40.9s	11	ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+40.9s	12	ydata-profiling 4.18.4 requires imagehash==4.3.2, but you have imagehash 5.0.3 which is incompatible.
+40.9s	13	
+40.9s	14	ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+40.9s	15	ydata-profiling 4.18.4 requires imagehash==4.3.2, but you have imagehash 5.0.3 which is incompatible.
+51.9s	16	Device: cuda Tesla T4
+51.9s	17	Working folder: /kaggle/working/HER360/ultrasound
+202.4s	18	pcosgen: copied from attached input /kaggle/input/notebooks/gayatriparelkar789/v3-3-1b-gan-hospital-scans-pcos-her360/HER360/ultrasound/data/raw/pcosgen | 4668 images
+213.2s	19	borna: copied from attached input /kaggle/input/notebooks/gayatriparelkar789/v3-3-1b-gan-hospital-scans-pcos-her360/HER360/ultrasound/data/raw/borna | 301 images
+213.3s	20	v2 scan groups loaded: 16753 images; usable PCOSGen + Borna images: 396; missing on disk: 0
+213.9s	21	figshare 27682557 | PCOS Dataset | licence: None
+213.9s	22	  downloading PCOS.zip 390.8 MB
+221.5s	23	kagglehub download did not work: POST failed with: {"errors":["New Datasets cannot be attached in non-interactive sessions. Found no versions attached for Dataset [ucimachinelearning/ovarian-ul
+221.5s	24	No attached folder named ovarian-ultrasound-image-dataset found under /kaggle/input
+221.5s	25	NOTE: Kaggle ovarian dataset not available. Add it with Add Input (search 'ovarian ultrasound image dataset') and run again. Continuing with figshare only.
+222.3s	26	New images readable: 11784 (unreadable skipped: 0)
+222.3s	27	label                 PCOS  normal
+222.3s	28	source   cls                      
+222.3s	29	figshare infected     6784       0
+222.3s	30	         noninfected     0    5000
+223.5s	31	Images to fingerprint: 16753 (reference 4969, new 11784)
+573.0s	32	Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+573.0s	33	
+573.0s	34	Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+734.3s	35	Fingerprints for 16753 images (6592 distinct pixel contents) in 511 s
+734.3s	36	Matching functions ready: {'ham_candidate': 8, 'top_k': 10, 'min_central_inliers': 25, 'central_margin': 0.15, 'orb_features': 1000, 'orb_size': 320}
+741.0s	37	25475 candidate pairs (25475 to check; roughly 25 min per 70,000 on 4 CPU cores)...
+975.1s	38	  checked 20000/25475 (4 min)
+1040.2s	39	  checked 25475/25475 (5 min)
+1040.2s	40	24410 confirmed copy pairs; grouping done in 5 min
+1040.7s	41	==== SUMMARY: files -> real scans -> NEW scans (not in PCOSGen or Borna) ====
+1040.7s	42	 dataset      folder  files  distinct_images  real_scans  scans_in_pcosgen  scans_in_kaggle_pcos_archive  scans_in_borna  NEW_scans
+1040.7s	43	figshare    infected   6784             3184         323               323                           323               0          0
+1040.7s	44	figshare noninfected   5000              812           4                 4                             4               0          0
+1040.7s	45	figshare         ALL  11784             3996         323               323                           323               0          0
+1040.7s	46	
+1040.7s	47	Scans found in BOTH new datasets: 0
+1040.7s	48	
+1040.7s	49	==== Same scan, two labels: new dataset's folder (rows) vs PCOSGen expert label (columns), counted in scans ====
+1040.7s	50	pcosgen_label         PCO visible  abnormal, other
+1040.7s	51	source   cls                                      
+1040.7s	52	figshare infected             117              206
+1040.7s	53	         noninfected            1                3
+1040.7s	54	
+1040.7s	55	New scans by dataset and folder:
+1040.7s	56	Series([], )
+1043.2s	57	Saved: /kaggle/working/HER360/ultrasound/results/results_bundle_v4.zip
+1048.8s	58	/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+1048.8s	59	  cells[i][c] = re.sub('\\\\\|', '|', cell)
+1048.9s	60	/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+1048.9s	61	  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+1049.7s	62	[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+1049.8s	63	[NbConvertApp] Writing 1294503 bytes to __notebook__.ipynb
+1052.5s	64	[NbConvertApp] Converting notebook __notebook__.ipynb to html
+1053.2s	65	[NbConvertApp] Support files will be in __results___files/
+1053.2s	66	[NbConvertApp] Making directory __results___files
+1053.2s	67	[NbConvertApp] Writing 524538 bytes to __results__.html

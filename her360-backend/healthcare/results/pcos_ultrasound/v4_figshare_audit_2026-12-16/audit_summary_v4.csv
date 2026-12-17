@@ -1,0 +1,4 @@
+dataset,folder,files,distinct_images,real_scans,scans_in_pcosgen,scans_in_kaggle_pcos_archive,scans_in_borna,NEW_scans
+figshare,infected,6784,3184,323,323,323,0,0
+figshare,noninfected,5000,812,4,4,4,0,0
+figshare,ALL,11784,3996,323,323,323,0,0

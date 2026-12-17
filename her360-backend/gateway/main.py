@@ -1,0 +1,85 @@
+"""HER360 backend: ONE app for every module, ONE database, ONE login.
+
+Run:   python run_backend.py         then open http://127.0.0.1:8000/docs
+
+Routes
+  /auth/...                 signup, login, profile (gateway/accounts.py)
+  /healthcare/...           Menstrual + PCOS (healthcare/integration/api), unchanged
+  /mental-health/...        Mental Health (healthcare/fertility/backend/app/routes/mental_health.py), unchanged
+  /partner/...              Fertility partner sharing (healthcare/fertility/backend/app/routes/partner.py), unchanged
+  /integrated/...           connections between the modules (gateway/healthcare_bridge.py)
+  Finance and Career: add their routers here when they are integrated.
+
+Security (the modules trusted whoever called them; this layer makes that safe):
+  - The logged-in user comes ONLY from the token (Authorization: Bearer ...).
+  - Fertility/Mental Health read the user from the X-User-Id header and fall back to "USR_001" if it is missing.
+    This layer REMOVES any X-User-Id the app sends and writes the token's user id instead, and refuses the call
+    without a login, so nobody can read or write another user's (or USR_001's) records.
+  - /healthcare/users/{id}/... only works for the logged-in user's own id; profiles are created by /auth/signup.
+"""
+import re
+
+from gateway import config                                         # sets DATABASE_URL for every module FIRST
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+
+from gateway import accounts, healthcare_bridge
+from healthcare_api import load_model, router as healthcare_router                  # Menstrual + PCOS
+from healthcare_user_api import router as healthcare_user_router
+from app.database import Base as fertility_base, engine as fertility_engine        # Fertility + Mental Health
+from app.models import mental_health, partner, permission, shared_activity          # noqa: F401  (registers tables)
+from app.routes.mental_health import router as mental_health_router
+from app.routes.partner import router as partner_router
+
+LOGIN_REQUIRED = ("/healthcare/users", "/mental-health", "/partner", "/integrated", "/auth/me")
+OWN_ID = re.compile(r"^/healthcare/users/([^/]+)")
+
+
+def create_app() -> FastAPI:
+    app = FastAPI(title="HER360 backend", version="0.1-healthcare")
+    app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
+
+    @app.middleware("http")
+    async def one_identity(request, call_next):
+        path = request.url.path
+        if path.startswith(LOGIN_REQUIRED):
+            uid = accounts.user_from_header(request.headers.get("authorization"))
+            if not uid:
+                return JSONResponse({"detail": "login required"}, status_code=401)
+            if path.rstrip("/") == "/healthcare/users":
+                return JSONResponse({"detail": "accounts are created with /auth/signup"}, status_code=403)
+            m = OWN_ID.match(path)
+            if m and m.group(1) != uid:
+                return JSONResponse({"detail": "not your account"}, status_code=403)
+            # the only user id any module ever sees is the token's
+            headers = [(k, v) for k, v in request.scope["headers"] if k.lower() != b"x-user-id"]
+            headers.append((b"x-user-id", uid.encode()))
+            request.scope["headers"] = headers
+        return await call_next(request)
+
+    app.include_router(accounts.router)
+    app.include_router(healthcare_router)
+    app.include_router(healthcare_user_router)
+    app.include_router(mental_health_router)
+    app.include_router(partner_router)
+    app.include_router(healthcare_bridge.router)
+
+    @app.on_event("startup")
+    def startup():
+        accounts.create_tables()                                      # her360_users
+        fertility_base.metadata.create_all(bind=fertility_engine)     # mh_*, partner_*, ... (Fertility/Mental Health)
+        # Menstrual + PCOS tables (hc_*) are created when her360_db is imported
+        print("Ultrasound model loaded" if load_model() is not None else
+              "Ultrasound model not found: scan check will answer MODEL_NOT_AVAILABLE")
+
+    @app.get("/health", tags=["health"])
+    def health():
+        return {"status": "ok", "database": config.DATABASE_URL.split("@")[-1].split("/")[-1] if "@" in config.DATABASE_URL else "sqlite",
+                "ultrasound_model_loaded": load_model() is not None,
+                "fertility_ovulation_version": config.FERTILITY_OVULATION_VERSION}
+
+    return app
+
+
+app = create_app()

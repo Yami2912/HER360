@@ -1,0 +1,153 @@
+Successfully ran in 2232.1s
+Accelerator
+GPU T4 x2
+
+Environment
+[Latest Container Image](https://gcr.io/kaggle-gpu-images/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf)
+
+Output
+217.53 MB
+
+Time
+#
+Log Message
+9.5s	1	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+9.5s	2	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+9.5s	3	0.00s - to python to disable frozen modules.
+9.5s	4	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+10.1s	5	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+10.1s	6	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+10.1s	7	0.00s - to python to disable frozen modules.
+10.1s	8	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+43.9s	9	ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+43.9s	10	ydata-profiling 4.18.4 requires imagehash==4.3.2, but you have imagehash 5.0.3 which is incompatible.
+44.1s	11	ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+44.1s	12	ydata-profiling 4.18.4 requires imagehash==4.3.2, but you have imagehash 5.0.3 which is incompatible.
+44.1s	13	
+44.1s	14	ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+44.1s	15	ydata-profiling 4.18.4 requires imagehash==4.3.2, but you have imagehash 5.0.3 which is incompatible.
+56.2s	16	Device: cuda Tesla T4
+56.2s	17	Working folder: /kaggle/working/HER360/ultrasound
+362.8s	18	pcosgen: copied from attached input /kaggle/input/notebooks/gayatriparelkar789/v3-3-1b-gan-hospital-scans-pcos-her360/HER360/ultrasound/data/raw/pcosgen | 4668 images
+385.0s	19	borna: copied from attached input /kaggle/input/notebooks/gayatriparelkar789/v3-3-1b-gan-hospital-scans-pcos-her360/HER360/ultrasound/data/raw/borna | 301 images
+385.0s	20	v2 scan groups loaded: 16753 images; usable PCOSGen + Borna images: 396; missing on disk: 0
+385.1s	21	Borna: 151 scans (PCOS 113, normal 38), 5 parts of about 30
+385.1s	22	PCOSGen (one image per scan, v2 split): {'train': 171, 'val': 37, 'test': 37}
+385.1s	23	  part 1: test 31 scans (PCOS 23) | other parts 120
+385.1s	24	  part 2: test 30 scans (PCOS 22) | other parts 121
+385.1s	25	  part 3: test 30 scans (PCOS 22) | other parts 121
+385.1s	26	  part 4: test 30 scans (PCOS 23) | other parts 121
+385.1s	27	  part 5: test 30 scans (PCOS 23) | other parts 121
+385.9s	28	Helpers ready
+388.1s	29	Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+388.1s	30	
+388.1s	31	Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+393.1s	32	
+393.1s	33	=== VGG16: 14.7 M parameters with our head ===
+395.0s	34	  original VGG16 with its dense layers: 138.4 M; removed 123.6 M
+395.0s	35	  block5                   7.08 M
+395.0s	36	  block4                   5.90 M
+395.0s	37	  block3                   1.48 M
+395.0s	38	  blocks1-2                0.26 M
+395.0s	39	  new head                0.001 M
+397.0s	40	
+397.0s	41	=== ResNet-50: 23.5 M parameters with our head ===
+397.0s	42	  layer4                  14.96 M
+397.0s	43	  layer3                   7.10 M
+397.0s	44	  layer2                   1.22 M
+397.0s	45	  layer1+stem              0.23 M
+397.0s	46	  new head                0.002 M
+397.8s	47	
+397.8s	48	=== EfficientNet-B0: 4.0 M parameters with our head ===
+397.8s	49	  conv_head+stage7         1.13 M
+397.8s	50	  stage6                   2.03 M
+397.8s	51	  stage5                   0.54 M
+397.8s	52	  stage4                   0.24 M
+397.8s	53	  stages1-3+stem           0.07 M
+397.8s	54	  new head                0.001 M
+399.4s	55	
+399.4s	56	=== ViT-small: 21.7 M parameters with our head ===
+399.4s	57	  norm+blocks10-12         5.32 M
+399.4s	58	  blocks7-9                5.32 M
+399.4s	59	  blocks4-6                5.32 M
+399.4s	60	  blocks1-3+embed          5.62 M
+399.4s	61	  new head                0.000 M
+399.4s	62	
+399.4s	63	Trainable parameters per strategy (S3 grows from S0 to all; S4 = all with smaller rates lower down):
+399.4s	64	strategy            S0      S1      S2      S5
+399.4s	65	model                                         
+399.4s	66	EfficientNet-B0  0.001   1.131   3.157   4.009
+399.4s	67	ResNet-50        0.002  14.967  22.065  23.510
+399.4s	68	VGG16            0.001   7.080  12.980  14.715
+399.4s	69	ViT-small        0.000   5.325  10.648  21.666
+399.5s	70	D2 pool: 248 images of 171 training scans (PCOS 141, normal 107); no scan shared with validation/test
+399.5s	71	  images per scan: {'min': 1.0, '50%': 1.0, 'max': 10.0}
+399.5s	72	Fine-tuning helpers ready
+432.4s	73	R1 VGG16 S1 D1                 seed 11: val 0.929 (best epoch 7) | internal 0.929 | Borna 0.866 | Borna bal.acc 0.779 (33 s)
+465.7s	74	R1 VGG16 S1 D1                 seed 22: val 0.964 (best epoch 13) | internal 0.940 | Borna 0.863 | Borna bal.acc 0.735 (33 s)
+510.3s	75	R1 VGG16 S1 D1                 seed 33: val 0.955 (best epoch 24) | internal 0.943 | Borna 0.859 | Borna bal.acc 0.780 (45 s)
+552.8s	76	R1 VGG16 S1 D1                 seed 44: val 0.952 (best epoch 20) | internal 0.961 | Borna 0.873 | Borna bal.acc 0.673 (43 s)
+590.5s	77	R1 VGG16 S1 D1                 seed 55: val 0.932 (best epoch 16) | internal 0.935 | Borna 0.857 | Borna bal.acc 0.758 (38 s)
+640.7s	78	R2 VGG16 S5 D1                 seed 11: val 0.929 (best epoch 11) | internal 0.908 | Borna 0.803 | Borna bal.acc 0.709 (50 s)
+683.2s	79	R2 VGG16 S5 D1                 seed 22: val 0.979 (best epoch 8) | internal 0.961 | Borna 0.522 | Borna bal.acc 0.481 (43 s)
+721.0s	80	R2 VGG16 S5 D1                 seed 33: val 0.932 (best epoch 6) | internal 0.935 | Borna 0.725 | Borna bal.acc 0.625 (38 s)
+767.4s	81	R2 VGG16 S5 D1                 seed 44: val 0.958 (best epoch 9) | internal 0.958 | Borna 0.762 | Borna bal.acc 0.668 (46 s)
+816.5s	82	R2 VGG16 S5 D1                 seed 55: val 0.914 (best epoch 11) | internal 0.958 | Borna 0.606 | Borna bal.acc 0.599 (49 s)
+860.4s	83	R3 VGG16 S4 D2                 seed 11: val 0.967 (best epoch 6) | internal 0.932 | Borna 0.750 | Borna bal.acc 0.679 (44 s)
+908.8s	84	R3 VGG16 S4 D2                 seed 22: val 0.964 (best epoch 8) | internal 0.938 | Borna 0.329 | Borna bal.acc 0.390 (48 s)
+967.4s	85	R3 VGG16 S4 D2                 seed 33: val 0.929 (best epoch 12) | internal 0.964 | Borna 0.716 | Borna bal.acc 0.657 (59 s)
+1023.6s	86	R3 VGG16 S4 D2                 seed 44: val 0.961 (best epoch 11) | internal 0.958 | Borna 0.783 | Borna bal.acc 0.679 (56 s)
+1066.4s	87	R3 VGG16 S4 D2                 seed 55: val 0.943 (best epoch 6) | internal 0.938 | Borna 0.830 | Borna bal.acc 0.732 (43 s)
+1095.0s	88	R4 EfficientNet-B0 S3 D1       seed 11: val 0.979 (best epoch 11) | internal 0.946 | Borna 0.768 | Borna bal.acc 0.678 (29 s)
+1116.7s	89	R4 EfficientNet-B0 S3 D1       seed 22: val 0.967 (best epoch 10) | internal 0.911 | Borna 0.682 | Borna bal.acc 0.561 (22 s)
+1143.2s	90	R4 EfficientNet-B0 S3 D1       seed 33: val 0.964 (best epoch 14) | internal 0.920 | Borna 0.786 | Borna bal.acc 0.692 (27 s)
+1171.0s	91	R4 EfficientNet-B0 S3 D1       seed 44: val 0.991 (best epoch 15) | internal 0.955 | Borna 0.754 | Borna bal.acc 0.653 (28 s)
+1207.7s	92	R4 EfficientNet-B0 S3 D1       seed 55: val 0.988 (best epoch 24) | internal 0.958 | Borna 0.841 | Borna bal.acc 0.767 (37 s)
+1238.6s	93	R5 ViT-small S5 D1             seed 11: val 0.940 (best epoch 13) | internal 0.915 | Borna 0.846 | Borna bal.acc 0.785 (31 s)
+1258.8s	94	R5 ViT-small S5 D1             seed 22: val 0.964 (best epoch 5) | internal 0.914 | Borna 0.725 | Borna bal.acc 0.578 (20 s)
+1288.4s	95	R5 ViT-small S5 D1             seed 33: val 0.988 (best epoch 12) | internal 0.955 | Borna 0.853 | Borna bal.acc 0.732 (30 s)
+1312.4s	96	R5 ViT-small S5 D1             seed 44: val 0.976 (best epoch 8) | internal 0.923 | Borna 0.778 | Borna bal.acc 0.705 (24 s)
+1340.6s	97	R5 ViT-small S5 D1             seed 55: val 0.949 (best epoch 11) | internal 0.946 | Borna 0.728 | Borna bal.acc 0.675 (28 s)
+1369.2s	98	R6 ResNet-50 S3 D1             seed 11: val 0.997 (best epoch 11) | internal 0.905 | Borna 0.865 | Borna bal.acc 0.767 (29 s)
+1397.2s	99	R6 ResNet-50 S3 D1             seed 22: val 0.985 (best epoch 11) | internal 0.908 | Borna 0.818 | Borna bal.acc 0.762 (28 s)
+1425.3s	100	R6 ResNet-50 S3 D1             seed 33: val 0.982 (best epoch 11) | internal 0.917 | Borna 0.850 | Borna bal.acc 0.732 (28 s)
+1450.1s	101	R6 ResNet-50 S3 D1             seed 44: val 0.991 (best epoch 9) | internal 0.899 | Borna 0.782 | Borna bal.acc 0.674 (25 s)
+1479.8s	102	R6 ResNet-50 S3 D1             seed 55: val 0.988 (best epoch 12) | internal 0.929 | Borna 0.778 | Borna bal.acc 0.679 (30 s)
+1479.8s	103	
+1479.8s	104	==== PART 1: mean ± SD over 5 seeds (val = PCOSGen validation n=37; internal = PCOSGen test n=37; Borna = unseen hospital n=151) ====
+1479.8s	105	                  recipe           val      internal         borna borna_min_max    borna_sens    borna_spec borna_bal_acc best_epoch v5_single_run
+1479.8s	106	          R1 VGG16 S1 D1 0.946 ± 0.016 0.942 ± 0.012 0.864 ± 0.006   0.857–0.873 0.669 ± 0.163 0.821 ± 0.097 0.745 ± 0.044       16.0         0.789
+1479.8s	107	          R2 VGG16 S5 D1 0.942 ± 0.026 0.944 ± 0.023 0.683 ± 0.116   0.522–0.803 0.543 ± 0.101 0.689 ± 0.230 0.616 ± 0.087        9.0         0.807
+1479.8s	108	          R3 VGG16 S4 D2 0.953 ± 0.016 0.946 ± 0.014 0.682 ± 0.202   0.329–0.830 0.655 ± 0.362 0.600 ± 0.111 0.627 ± 0.135        8.6         0.901
+1479.8s	109	R4 EfficientNet-B0 S3 D1 0.978 ± 0.012 0.938 ± 0.022 0.766 ± 0.058   0.682–0.841 0.788 ± 0.148 0.553 ± 0.261 0.670 ± 0.074       14.8         0.837
+1479.8s	110	      R5 ViT-small S5 D1 0.964 ± 0.019 0.931 ± 0.019 0.786 ± 0.062   0.725–0.853 0.880 ± 0.082 0.511 ± 0.157 0.695 ± 0.077        9.8 0.831 / 0.823
+1479.8s	111	      R6 ResNet-50 S3 D1 0.989 ± 0.006 0.911 ± 0.012 0.819 ± 0.039   0.778–0.865 0.809 ± 0.082 0.637 ± 0.128 0.723 ± 0.044       10.8         0.782
+1479.8s	112	Earlier, same setting: ViT 0.746 ± 0.073 (v3.2 U2), 0.776 ± 0.025 (v3.3.1A G0); EfficientNet 0.716 ± 0.247; ResNet 0.421 ± 0.061
+1479.8s	113	
+1479.8s	114	Winner by mean VALIDATION AUROC (ties broken by PCOSGen internal test; rule fixed before the run): R6 ResNet-50 S3 D1
+1479.8s	115	(For information only, not used to choose: best mean Borna = R1 VGG16 S1 D1)
+1479.8s	116	Part 1 done in 18 min
+1482.5s	117	App setting recipes: ['R6 ResNet-50 S3 D1', 'R5 ViT-small S5 D1']
+1680.7s	118	app R6 ResNet-50 S3 D1             seed 11: Borna cross-fitted AUROC 0.910 (0.844–0.970) | sens 0.973 spec 0.763 bal.acc 0.868 (3.3 min)
+1881.5s	119	app R6 ResNet-50 S3 D1             seed 22: Borna cross-fitted AUROC 0.932 (0.869–0.980) | sens 0.956 spec 0.789 bal.acc 0.873 (3.3 min)
+2059.6s	120	app R5 ViT-small S5 D1             seed 11: Borna cross-fitted AUROC 0.912 (0.845–0.967) | sens 0.982 spec 0.763 bal.acc 0.873 (3.0 min)
+2220.8s	121	app R5 ViT-small S5 D1             seed 22: Borna cross-fitted AUROC 0.952 (0.912–0.984) | sens 0.982 spec 0.789 bal.acc 0.886 (2.7 min)
+2220.8s	122	
+2220.8s	123	==== PART 2: app setting, Borna 5-part cross-fitted (n = 151), mean over seeds ====
+2220.8s	124	            recipe  auroc_mean  auroc_sd  sens  spec  bal_acc  seeds
+2220.8s	125	R5 ViT-small S5 D1       0.932     0.028 0.982 0.776    0.879      2
+2220.8s	126	R6 ResNet-50 S3 D1       0.921     0.015 0.965 0.776    0.870      2
+2220.8s	127	App model to beat (v3.1 C2, ViT-small): AUROC 0.942 (0.892–0.982), sens 0.96, spec 0.84, bal.acc 0.90
+2220.8s	128	Part 2 done in 12 min
+2220.8s	129	Saved: /kaggle/working/HER360/ultrasound/results/results_bundle_v6.zip
+2227.0s	130	/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+2227.0s	131	  cells[i][c] = re.sub('\\\\\|', '|', cell)
+2227.1s	132	/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+2227.1s	133	  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+2227.9s	134	[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+2228.0s	135	[NbConvertApp] Writing 511235 bytes to __notebook__.ipynb
+2230.6s	136	[NbConvertApp] Converting notebook __notebook__.ipynb to html
+2231.5s	137	[NbConvertApp] Support files will be in __results___files/
+2231.5s	138	[NbConvertApp] Making directory __results___files
+2231.5s	139	[NbConvertApp] Making directory __results___files
+2231.5s	140	[NbConvertApp] Writing 678936 bytes to __results__.html

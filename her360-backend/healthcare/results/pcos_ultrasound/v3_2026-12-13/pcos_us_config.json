@@ -1,0 +1,42 @@
+{
+ "model_version": "pcos_us_multisource_resnet50_v3",
+ "arch": "resnet50",
+ "trained_on": "pcosgen+borna",
+ "img_size": 224,
+ "threshold_higher": 0.6671,
+ "threshold_rule": "balanced (Youden) on validation images",
+ "training": "robust augmentation + balanced sampling",
+ "normalise": {
+  "mean": 0.449,
+  "std": 0.226
+ },
+ "preprocessing": {
+  "border_threshold": 12,
+  "border_min_fraction": 0.02,
+  "centre_square_crop": true,
+  "median_blur": 3,
+  "percentile_clip": [
+   2,
+   98
+  ]
+ },
+ "metrics": {
+  "external: borna (5-part cross-fitted estimate)": {
+   "auroc": 0.865,
+   "ci": [
+    0.777,
+    0.942
+   ],
+   "sensitivity": 0.965,
+   "specificity": 0.789,
+   "bal_acc": 0.877,
+   "n": 151
+  },
+  "internal test": {
+   "auroc": 0.792,
+   "n": 37
+  }
+ },
+ "note": "Performance is the cross-fitted estimate; this final model was trained on all of Borna, so no untouched Borna scans remain.",
+ "created": "2026-12-12"
+}

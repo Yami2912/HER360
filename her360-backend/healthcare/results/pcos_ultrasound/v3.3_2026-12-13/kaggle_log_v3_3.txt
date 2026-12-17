@@ -1,0 +1,146 @@
+Successfully ran in 3775.5s
+Accelerator
+GPU T4 x2
+
+Environment
+[Latest Container Image](https://gcr.io/kaggle-gpu-images/python)
+
+Output
+289.16 MB
+
+Time
+#
+Log Message
+8.4s	1	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+8.4s	2	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+8.4s	3	0.00s - to python to disable frozen modules.
+8.4s	4	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+9.0s	5	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+9.0s	6	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+9.0s	7	0.00s - to python to disable frozen modules.
+9.0s	8	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+40.9s	9	ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+40.9s	10	ydata-profiling 4.18.4 requires imagehash==4.3.2, but you have imagehash 5.0.3 which is incompatible.
+41.1s	11	ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+41.1s	12	ydata-profiling 4.18.4 requires imagehash==4.3.2, but you have imagehash 5.0.3 which is incompatible.
+41.1s	13	
+41.1s	14	ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+41.1s	15	ydata-profiling 4.18.4 requires imagehash==4.3.2, but you have imagehash 5.0.3 which is incompatible.
+51.9s	16	Device: cuda Tesla T4
+51.9s	17	Working folder: /kaggle/working/HER360/ultrasound
+62.3s	18	Zenodo 14592001 | PCOSGen-train dataset | licence: cc-by-4.0
+62.3s	19	  downloading updated train dataset.zip 72.3 MB
+80.2s	20	Zenodo 14591782 | PCOSGen-test dataset | licence: cc-by-4.0
+80.2s	21	  downloading updated test dataset.zip 20.6 MB
+85.5s	22	Cloning into '/kaggle/working/HER360/ultrasound/data/raw/borna'...
+85.7s	23	Cloning into '/kaggle/working/HER360/ultrasound/data/raw/borna'...
+85.7s	24	
+85.7s	25	Cloning into '/kaggle/working/HER360/ultrasound/data/raw/borna'...
+87.6s	26	v2 scan groups loaded: 16753 images; usable PCOSGen + Borna images: 396; missing on disk: 0
+87.7s	27	Borna: 151 scans (PCOS 113, normal 38), 5 parts of about 30
+87.7s	28	PCOSGen (one image per scan, v2 split): {'train': 171, 'val': 37, 'test': 37}
+87.7s	29	  part 1: test 31 scans (PCOS 23) | other parts 120
+87.7s	30	  part 2: test 30 scans (PCOS 22) | other parts 121
+87.7s	31	  part 3: test 30 scans (PCOS 22) | other parts 121
+87.7s	32	  part 4: test 30 scans (PCOS 23) | other parts 121
+87.7s	33	  part 5: test 30 scans (PCOS 23) | other parts 121
+88.4s	34	Helpers ready
+89.3s	35	GAN training scans: 171 (PCOS 72, normal 99); PCOSGen validation, test and Borna not used
+95.3s	36	GAN step      0: loss D 1.543  G 3.097  (0.1 min)
+341.3s	37	GAN step   2000: loss D 1.768  G 0.449  (4.2 min)
+589.7s	38	GAN step   4000: loss D 1.658  G 0.895  (8.3 min)
+836.6s	39	GAN step   6000: loss D 1.333  G 0.933  (12.4 min)
+1082.7s	40	GAN step   8000: loss D 1.392  G 0.575  (16.5 min)
+1328.2s	41	GAN step  10000: loss D 0.938  G 0.388  (20.6 min)
+1573.4s	42	GAN step  12000: loss D 1.103  G 1.098  (24.7 min)
+1818.1s	43	GAN step  14000: loss D 0.768  G 1.505  (28.8 min)
+2062.6s	44	GAN step  16000: loss D 1.100  G 1.873  (32.9 min)
+2306.9s	45	GAN step  18000: loss D 0.886  G 1.373  (37.0 min)
+2551.1s	46	GAN trained: 20000 steps in 41.0 min
+2552.6s	47	Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2552.6s	48	
+2552.6s	49	Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2627.7s	50	==== GAN checks ====
+2627.7s	51	  gan_steps                                     20000
+2627.7s	52	  gan_minutes                                   41.000
+2627.7s	53	  fid_real_heldout_vs_real_train                76.297
+2627.7s	54	  fid_synthetic_vs_real_train                   363.588
+2627.7s	55	  fid_synthetic_vs_real_heldout                 371.451
+2627.7s	56	  fid_synthetic_pcos_vs_real_train_pcos         426.326
+2627.7s	57	  fid_synthetic_normal_vs_real_train_normal     361.162
+2627.7s	58	  nn_similarity_heldout_median                  0.879
+2627.7s	59	  nn_similarity_synthetic_median                0.766
+2627.7s	60	  near_copy_limit                               0.946
+2627.7s	61	  rejected_normal                               0
+2627.7s	62	  rejected_pcos                                 0
+2627.7s	63	  kept_normal                                   650
+2627.7s	64	  kept_pcos                                     650
+2627.7s	65	Reading: synthetic-vs-real FID near the real-vs-real FID = realistic as a set; synthetic NN similarity far above the held-out median = memorising. Rejected scans are never used.
+2652.4s	66	Label fidelity (G0 ViT, trained on real scans only, scoring the synthetic scans): {'label_fidelity_auroc': np.float64(1.0), 'synthetic_pcos_called_pcos': 1.0, 'synthetic_normal_called_normal': 1.0}
+2652.4s	67	G0 vit_small_patch16_224    seed   42 done (22 s)
+2669.0s	68	G0 vit_small_patch16_224    seed    7 done (16 s)
+2685.1s	69	G0 vit_small_patch16_224    seed 2024 done (16 s)
+2715.0s	70	G1 vit_small_patch16_224    seed   42 done (30 s)
+2745.2s	71	G1 vit_small_patch16_224    seed    7 done (30 s)
+2775.7s	72	G1 vit_small_patch16_224    seed 2024 done (30 s)
+2850.3s	73	G2 vit_small_patch16_224    seed   42 done (75 s)
+2924.7s	74	G2 vit_small_patch16_224    seed    7 done (74 s)
+2999.4s	75	G2 vit_small_patch16_224    seed 2024 done (75 s)
+3021.3s	76	G0 efficientnet_b0          seed   42 done (22 s)
+3036.6s	77	G0 efficientnet_b0          seed    7 done (15 s)
+3051.9s	78	G0 efficientnet_b0          seed 2024 done (15 s)
+3081.0s	79	G1 efficientnet_b0          seed   42 done (29 s)
+3110.1s	80	G1 efficientnet_b0          seed    7 done (29 s)
+3139.1s	81	G1 efficientnet_b0          seed 2024 done (29 s)
+3211.9s	82	G2 efficientnet_b0          seed   42 done (73 s)
+3284.3s	83	G2 efficientnet_b0          seed    7 done (72 s)
+3356.8s	84	G2 efficientnet_b0          seed 2024 done (73 s)
+3379.9s	85	==== SUMMARY Part 1: unseen hospital (Borna, n = 151), mean and SD over 3 seeds; G0 real only, G1 +100/class synthetic, G2 +400/class ====
+3379.9s	86	                             auroc        sensitivity        specificity        bal_acc        auroc_pcosgen_test       
+3379.9s	87	                              mean    std        mean    std        mean    std    mean    std               mean    std
+3379.9s	88	arch                  setup                                                                                             
+3379.9s	89	efficientnet_b0       G0     0.716  0.247       0.664  0.360       0.658  0.046   0.661  0.192              0.836  0.153
+3379.9s	90	                      G1     0.684  0.317       0.693  0.214       0.596  0.312   0.645  0.262              0.917  0.008
+3379.9s	91	                      G2     0.774  0.130       0.472  0.335       0.868  0.079   0.670  0.164              0.932  0.008
+3379.9s	92	vit_small_patch16_224 G0     0.745  0.053       0.723  0.102       0.632  0.095   0.677  0.060              0.953  0.016
+3379.9s	93	                      G1     0.805  0.047       0.808  0.054       0.640  0.030   0.724  0.014              0.943  0.021
+3379.9s	94	                      G2     0.747  0.165       0.493  0.225       0.886  0.030   0.689  0.127              0.954  0.020
+3379.9s	95	Part 1 done in 12 min
+3408.1s	96	C2 part 1/5 done (28 s)
+3436.0s	97	C2 part 2/5 done (28 s)
+3463.7s	98	C2 part 3/5 done (28 s)
+3491.4s	99	C2 part 4/5 done (28 s)
+3519.0s	100	C2 part 5/5 done (28 s)
+3568.4s	101	C2+GAN part 1/5 done (49 s)
+3617.8s	102	C2+GAN part 2/5 done (49 s)
+3667.3s	103	C2+GAN part 3/5 done (49 s)
+3713.9s	104	C2+GAN part 4/5 done (47 s)
+3760.1s	105	C2+GAN part 5/5 done (46 s)
+3762.6s	106	==== SUMMARY Part 2: ViT-small, Borna 5-part cross-fitted; C2 vs C2 + 100 synthetic per class ====
+3762.6s	107	                 arch  setup     n  auroc  ci_low  ci_high  sensitivity  specificity  bal_acc  accuracy    tp  fn  fp   tn
+3762.6s	108	vit_small_patch16_224     C2 151.0  0.937   0.881    0.980        0.991        0.789    0.890     0.940 112.0 1.0 8.0 30.0
+3762.6s	109	vit_small_patch16_224 C2+GAN 151.0  0.917   0.846    0.969        0.973        0.763    0.868     0.921 110.0 3.0 9.0 29.0
+3762.6s	110	Part 2 done in 6 min
+3762.6s	111	==== Training images per run (real after equal copies + synthetic; test scans untouched) ====
+3762.6s	112	                             run  real_after_copies  synthetic
+3762.6s	113	G0 vit_small_patch16_224 seed 42                198          0
+3762.6s	114	G1 vit_small_patch16_224 seed 42                198        200
+3762.6s	115	G2 vit_small_patch16_224 seed 42                198        800
+3762.6s	116	                       C2 part 1                280          0
+3762.6s	117	                       C2 part 4                278          0
+3762.6s	118	                   C2+GAN part 1                280        200
+3762.6s	119	                   C2+GAN part 4                278        200
+3764.1s	120	Saved: /kaggle/working/HER360/ultrasound/results/results_bundle_v3_3.zip
+3770.4s	121	/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+3770.4s	122	  cells[i][c] = re.sub('\\\\\|', '|', cell)
+3770.5s	123	/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+3770.5s	124	  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+3771.4s	125	[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+3771.5s	126	[NbConvertApp] Writing 1178689 bytes to __notebook__.ipynb
+3774.1s	127	[NbConvertApp] Converting notebook __notebook__.ipynb to html
+3774.9s	128	[NbConvertApp] Support files will be in __results___files/
+3774.9s	129	[NbConvertApp] Making directory __results___files
+3774.9s	130	[NbConvertApp] Making directory __results___files
+3774.9s	131	[NbConvertApp] Making directory __results___files
+3774.9s	132	[NbConvertApp] Making directory __results___files
+3774.9s	133	[NbConvertApp] Writing 619705 bytes to __results__.html

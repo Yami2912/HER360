@@ -1,0 +1,301 @@
+checkin_id,synthetic_user_id,checkin_date,mood_rating_0_10,stress_rating_0_10,anxiety_level_0_10,energy_level_0_10,sleep_duration_hours,sleep_quality_0_10,emotional_state,daily_trigger,workload_level,social_interaction_level,physical_activity,coping_activity_used,perceived_wellbeing,notes
+CHK_0001,USR_001,2026-11-10,4,8,7,5,5.0,6,Gradually steadier,Family schedule,high,moderate,yoga,Sleep routine,strained,Day 1 check-in (improving trajectory).
+CHK_0002,USR_001,2026-11-11,5,7,6,5,5.6,6,Gradually steadier,Quiet rest day,high,high,stretching,None,strained,Day 2 check-in (improving trajectory).
+CHK_0003,USR_001,2026-11-12,6,6,5,6,6.2,7,Gradually steadier,Family schedule,moderate,low,none,Sleep routine,good,Day 3 check-in (improving trajectory).
+CHK_0004,USR_001,2026-11-13,7,5,4,6,6.8,7,Gradually steadier,Quiet rest day,moderate,low,none,Sleep routine,good,Day 4 check-in (improving trajectory).
+CHK_0005,USR_001,2026-11-14,8,4,3,7,7.4,8,Gradually steadier,Exam prep,moderate,moderate,stretching,Task breakdown,good,Day 5 check-in (improving trajectory).
+CHK_0006,USR_002,2026-11-11,7,4,3,7,7.5,8,Increasing strain,Work sprint,moderate,low,20m_walk,Task breakdown,good,Day 1 check-in (worsening trajectory).
+CHK_0007,USR_002,2026-11-12,6,5,4,6,6.8,7,Increasing strain,Family schedule,moderate,high,none,Task breakdown,good,Day 2 check-in (worsening trajectory).
+CHK_0008,USR_002,2026-11-13,5,6,5,6,6.1,7,Increasing strain,Quiet rest day,moderate,moderate,stretching,Task breakdown,strained,Day 3 check-in (worsening trajectory).
+CHK_0009,USR_002,2026-11-14,4,7,6,5,5.4,6,Increasing strain,Work sprint,high,low,stretching,Sleep routine,strained,Day 4 check-in (worsening trajectory).
+CHK_0010,USR_002,2026-11-15,3,8,7,4,4.7,5,Increasing strain,Quiet rest day,high,low,stretching,Task breakdown,strained,Day 5 check-in (worsening trajectory).
+CHK_0011,USR_003,2026-11-12,7,4,3,7,7.0,8,Up and down,Quiet rest day,moderate,low,yoga,Sleep routine,good,Day 1 check-in (fluctuating trajectory).
+CHK_0012,USR_003,2026-11-13,4,7,6,5,5.2,6,Up and down,Work sprint,high,moderate,none,Grounding,strained,Day 2 check-in (fluctuating trajectory).
+CHK_0013,USR_003,2026-11-14,7,4,3,7,7.0,8,Up and down,Exam prep,moderate,low,20m_walk,Grounding,good,Day 3 check-in (fluctuating trajectory).
+CHK_0014,USR_003,2026-11-15,4,7,6,5,5.2,6,Up and down,Quiet rest day,high,moderate,none,Sleep routine,strained,Day 4 check-in (fluctuating trajectory).
+CHK_0015,USR_003,2026-11-16,7,4,3,7,7.0,8,Up and down,Quiet rest day,moderate,low,20m_walk,Sleep routine,good,Day 5 check-in (fluctuating trajectory).
+CHK_0016,USR_004,2026-11-13,7,8,7,6,6.5,7,Busy but supported,Work sprint,high,moderate,none,Grounding,good,Day 1 check-in (high_stress_steady_mood trajectory).
+CHK_0017,USR_004,2026-11-14,7,8,7,6,6.5,7,Busy but supported,Work sprint,high,high,20m_walk,Grounding,good,Day 2 check-in (high_stress_steady_mood trajectory).
+CHK_0018,USR_004,2026-11-15,7,8,7,6,6.5,7,Busy but supported,Quiet rest day,high,moderate,none,Sleep routine,good,Day 3 check-in (high_stress_steady_mood trajectory).
+CHK_0019,USR_004,2026-11-16,7,8,7,6,6.5,7,Busy but supported,Poor sleep,high,high,none,Sleep routine,good,Day 4 check-in (high_stress_steady_mood trajectory).
+CHK_0020,USR_004,2026-11-17,7,8,7,6,6.5,7,Busy but supported,Family schedule,high,moderate,20m_walk,Task breakdown,good,Day 5 check-in (high_stress_steady_mood trajectory).
+CHK_0021,USR_005,2026-11-14,4,8,7,5,5.0,6,Gradually steadier,Poor sleep,high,high,yoga,Sleep routine,strained,Day 1 check-in (improving trajectory).
+CHK_0022,USR_005,2026-11-15,5,7,6,5,5.6,6,Gradually steadier,Work sprint,high,high,stretching,Task breakdown,strained,Day 2 check-in (improving trajectory).
+CHK_0023,USR_005,2026-11-16,6,6,5,6,6.2,7,Gradually steadier,Quiet rest day,moderate,low,yoga,Sleep routine,good,Day 3 check-in (improving trajectory).
+CHK_0024,USR_005,2026-11-17,7,5,4,6,6.8,7,Gradually steadier,Family schedule,moderate,low,20m_walk,Grounding,good,Day 4 check-in (improving trajectory).
+CHK_0025,USR_005,2026-11-18,8,4,3,7,7.4,8,Gradually steadier,Quiet rest day,moderate,moderate,none,Task breakdown,good,Day 5 check-in (improving trajectory).
+CHK_0026,USR_006,2026-11-10,7,4,3,7,7.5,8,Increasing strain,Quiet rest day,moderate,moderate,20m_walk,Grounding,good,Day 1 check-in (worsening trajectory).
+CHK_0027,USR_006,2026-11-11,6,5,4,6,6.8,7,Increasing strain,Poor sleep,moderate,low,stretching,Grounding,good,Day 2 check-in (worsening trajectory).
+CHK_0028,USR_006,2026-11-12,5,6,5,6,6.1,7,Increasing strain,Work sprint,moderate,moderate,stretching,Task breakdown,strained,Day 3 check-in (worsening trajectory).
+CHK_0029,USR_006,2026-11-13,4,7,6,5,5.4,6,Increasing strain,Exam prep,high,high,stretching,None,strained,Day 4 check-in (worsening trajectory).
+CHK_0030,USR_006,2026-11-14,3,8,7,4,4.7,5,Increasing strain,Exam prep,high,moderate,20m_walk,Task breakdown,strained,Day 5 check-in (worsening trajectory).
+CHK_0031,USR_007,2026-11-11,7,4,3,7,7.0,8,Up and down,Exam prep,moderate,moderate,stretching,Grounding,good,Day 1 check-in (fluctuating trajectory).
+CHK_0032,USR_007,2026-11-12,4,7,6,5,5.2,6,Up and down,Exam prep,high,low,yoga,None,strained,Day 2 check-in (fluctuating trajectory).
+CHK_0033,USR_007,2026-11-13,7,4,3,7,7.0,8,Up and down,Poor sleep,moderate,low,yoga,None,good,Day 3 check-in (fluctuating trajectory).
+CHK_0034,USR_007,2026-11-14,4,7,6,5,5.2,6,Up and down,Poor sleep,high,moderate,yoga,Grounding,strained,Day 4 check-in (fluctuating trajectory).
+CHK_0035,USR_007,2026-11-15,7,4,3,7,7.0,8,Up and down,Poor sleep,moderate,high,20m_walk,Task breakdown,good,Day 5 check-in (fluctuating trajectory).
+CHK_0036,USR_008,2026-11-12,7,8,7,6,6.5,7,Busy but supported,Poor sleep,high,low,none,Sleep routine,good,Day 1 check-in (high_stress_steady_mood trajectory).
+CHK_0037,USR_008,2026-11-13,7,8,7,6,6.5,7,Busy but supported,Exam prep,high,moderate,stretching,Grounding,good,Day 2 check-in (high_stress_steady_mood trajectory).
+CHK_0038,USR_008,2026-11-14,7,8,7,6,6.5,7,Busy but supported,Exam prep,high,moderate,20m_walk,None,good,Day 3 check-in (high_stress_steady_mood trajectory).
+CHK_0039,USR_008,2026-11-15,7,8,7,6,6.5,7,Busy but supported,Work sprint,high,high,none,Grounding,good,Day 4 check-in (high_stress_steady_mood trajectory).
+CHK_0040,USR_008,2026-11-16,7,8,7,6,6.5,7,Busy but supported,Family schedule,high,high,yoga,Grounding,good,Day 5 check-in (high_stress_steady_mood trajectory).
+CHK_0041,USR_009,2026-11-13,4,8,7,5,5.0,6,Gradually steadier,Poor sleep,high,high,20m_walk,None,strained,Day 1 check-in (improving trajectory).
+CHK_0042,USR_009,2026-11-14,5,7,6,5,5.6,6,Gradually steadier,Work sprint,high,low,none,Sleep routine,strained,Day 2 check-in (improving trajectory).
+CHK_0043,USR_009,2026-11-15,6,6,5,6,6.2,7,Gradually steadier,Work sprint,moderate,low,yoga,Sleep routine,good,Day 3 check-in (improving trajectory).
+CHK_0044,USR_009,2026-11-16,7,5,4,6,6.8,7,Gradually steadier,Family schedule,moderate,moderate,20m_walk,Grounding,good,Day 4 check-in (improving trajectory).
+CHK_0045,USR_009,2026-11-17,8,4,3,7,7.4,8,Gradually steadier,Exam prep,moderate,moderate,yoga,Task breakdown,good,Day 5 check-in (improving trajectory).
+CHK_0046,USR_010,2026-11-14,7,4,3,7,7.5,8,Increasing strain,Exam prep,moderate,moderate,none,None,good,Day 1 check-in (worsening trajectory).
+CHK_0047,USR_010,2026-11-15,6,5,4,6,6.8,7,Increasing strain,Exam prep,moderate,moderate,yoga,Task breakdown,good,Day 2 check-in (worsening trajectory).
+CHK_0048,USR_010,2026-11-16,5,6,5,6,6.1,7,Increasing strain,Exam prep,moderate,low,20m_walk,Task breakdown,strained,Day 3 check-in (worsening trajectory).
+CHK_0049,USR_010,2026-11-17,4,7,6,5,5.4,6,Increasing strain,Family schedule,high,low,yoga,Grounding,strained,Day 4 check-in (worsening trajectory).
+CHK_0050,USR_010,2026-11-18,3,8,7,4,4.7,5,Increasing strain,Family schedule,high,moderate,yoga,None,strained,Day 5 check-in (worsening trajectory).
+CHK_0051,USR_011,2026-11-10,7,4,3,7,7.0,8,Up and down,Family schedule,moderate,low,yoga,Task breakdown,good,Day 1 check-in (fluctuating trajectory).
+CHK_0052,USR_011,2026-11-11,4,7,6,5,5.2,6,Up and down,Family schedule,high,moderate,stretching,Task breakdown,strained,Day 2 check-in (fluctuating trajectory).
+CHK_0053,USR_011,2026-11-12,7,4,3,7,7.0,8,Up and down,Poor sleep,moderate,low,stretching,None,good,Day 3 check-in (fluctuating trajectory).
+CHK_0054,USR_011,2026-11-13,4,7,6,5,5.2,6,Up and down,Poor sleep,high,moderate,20m_walk,Sleep routine,strained,Day 4 check-in (fluctuating trajectory).
+CHK_0055,USR_011,2026-11-14,7,4,3,7,7.0,8,Up and down,Quiet rest day,moderate,low,20m_walk,Grounding,good,Day 5 check-in (fluctuating trajectory).
+CHK_0056,USR_012,2026-11-11,7,8,7,6,6.5,7,Busy but supported,Exam prep,high,high,stretching,None,good,Day 1 check-in (high_stress_steady_mood trajectory).
+CHK_0057,USR_012,2026-11-12,7,8,7,6,6.5,7,Busy but supported,Quiet rest day,high,low,none,None,good,Day 2 check-in (high_stress_steady_mood trajectory).
+CHK_0058,USR_012,2026-11-13,7,8,7,6,6.5,7,Busy but supported,Quiet rest day,high,moderate,yoga,Task breakdown,good,Day 3 check-in (high_stress_steady_mood trajectory).
+CHK_0059,USR_012,2026-11-14,7,8,7,6,6.5,7,Busy but supported,Poor sleep,high,moderate,none,None,good,Day 4 check-in (high_stress_steady_mood trajectory).
+CHK_0060,USR_012,2026-11-15,7,8,7,6,6.5,7,Busy but supported,Exam prep,high,high,20m_walk,Grounding,good,Day 5 check-in (high_stress_steady_mood trajectory).
+CHK_0061,USR_013,2026-11-12,4,8,7,5,5.0,6,Gradually steadier,Poor sleep,high,low,20m_walk,Task breakdown,strained,Day 1 check-in (improving trajectory).
+CHK_0062,USR_013,2026-11-13,5,7,6,5,5.6,6,Gradually steadier,Work sprint,high,low,none,None,strained,Day 2 check-in (improving trajectory).
+CHK_0063,USR_013,2026-11-14,6,6,5,6,6.2,7,Gradually steadier,Exam prep,moderate,high,yoga,Task breakdown,good,Day 3 check-in (improving trajectory).
+CHK_0064,USR_013,2026-11-15,7,5,4,6,6.8,7,Gradually steadier,Work sprint,moderate,high,stretching,Sleep routine,good,Day 4 check-in (improving trajectory).
+CHK_0065,USR_013,2026-11-16,8,4,3,7,7.4,8,Gradually steadier,Exam prep,moderate,low,yoga,None,good,Day 5 check-in (improving trajectory).
+CHK_0066,USR_014,2026-11-13,7,4,3,7,7.5,8,Increasing strain,Quiet rest day,moderate,moderate,stretching,None,good,Day 1 check-in (worsening trajectory).
+CHK_0067,USR_014,2026-11-14,6,5,4,6,6.8,7,Increasing strain,Exam prep,moderate,high,yoga,Grounding,good,Day 2 check-in (worsening trajectory).
+CHK_0068,USR_014,2026-11-15,5,6,5,6,6.1,7,Increasing strain,Poor sleep,moderate,low,20m_walk,Grounding,strained,Day 3 check-in (worsening trajectory).
+CHK_0069,USR_014,2026-11-16,4,7,6,5,5.4,6,Increasing strain,Exam prep,high,high,none,Sleep routine,strained,Day 4 check-in (worsening trajectory).
+CHK_0070,USR_014,2026-11-17,3,8,7,4,4.7,5,Increasing strain,Quiet rest day,high,moderate,yoga,Sleep routine,strained,Day 5 check-in (worsening trajectory).
+CHK_0071,USR_015,2026-11-14,7,4,3,7,7.0,8,Up and down,Poor sleep,moderate,high,yoga,None,good,Day 1 check-in (fluctuating trajectory).
+CHK_0072,USR_015,2026-11-15,4,7,6,5,5.2,6,Up and down,Exam prep,high,low,stretching,None,strained,Day 2 check-in (fluctuating trajectory).
+CHK_0073,USR_015,2026-11-16,7,4,3,7,7.0,8,Up and down,Work sprint,moderate,high,yoga,Grounding,good,Day 3 check-in (fluctuating trajectory).
+CHK_0074,USR_015,2026-11-17,4,7,6,5,5.2,6,Up and down,Poor sleep,high,moderate,20m_walk,Grounding,strained,Day 4 check-in (fluctuating trajectory).
+CHK_0075,USR_015,2026-11-18,7,4,3,7,7.0,8,Up and down,Poor sleep,moderate,moderate,stretching,Grounding,good,Day 5 check-in (fluctuating trajectory).
+CHK_0076,USR_016,2026-11-10,7,8,7,6,6.5,7,Busy but supported,Family schedule,high,moderate,stretching,Sleep routine,good,Day 1 check-in (high_stress_steady_mood trajectory).
+CHK_0077,USR_016,2026-11-11,7,8,7,6,6.5,7,Busy but supported,Poor sleep,high,high,none,Task breakdown,good,Day 2 check-in (high_stress_steady_mood trajectory).
+CHK_0078,USR_016,2026-11-12,7,8,7,6,6.5,7,Busy but supported,Work sprint,high,moderate,yoga,Sleep routine,good,Day 3 check-in (high_stress_steady_mood trajectory).
+CHK_0079,USR_016,2026-11-13,7,8,7,6,6.5,7,Busy but supported,Family schedule,high,high,yoga,Grounding,good,Day 4 check-in (high_stress_steady_mood trajectory).
+CHK_0080,USR_016,2026-11-14,7,8,7,6,6.5,7,Busy but supported,Work sprint,high,moderate,20m_walk,None,good,Day 5 check-in (high_stress_steady_mood trajectory).
+CHK_0081,USR_017,2026-11-11,4,8,7,5,5.0,6,Gradually steadier,Poor sleep,high,high,stretching,Grounding,strained,Day 1 check-in (improving trajectory).
+CHK_0082,USR_017,2026-11-12,5,7,6,5,5.6,6,Gradually steadier,Quiet rest day,high,low,none,Sleep routine,strained,Day 2 check-in (improving trajectory).
+CHK_0083,USR_017,2026-11-13,6,6,5,6,6.2,7,Gradually steadier,Quiet rest day,moderate,moderate,20m_walk,Grounding,good,Day 3 check-in (improving trajectory).
+CHK_0084,USR_017,2026-11-14,7,5,4,6,6.8,7,Gradually steadier,Work sprint,moderate,low,20m_walk,Grounding,good,Day 4 check-in (improving trajectory).
+CHK_0085,USR_017,2026-11-15,8,4,3,7,7.4,8,Gradually steadier,Work sprint,moderate,low,yoga,Grounding,good,Day 5 check-in (improving trajectory).
+CHK_0086,USR_018,2026-11-12,7,4,3,7,7.5,8,Increasing strain,Family schedule,moderate,high,20m_walk,Sleep routine,good,Day 1 check-in (worsening trajectory).
+CHK_0087,USR_018,2026-11-13,6,5,4,6,6.8,7,Increasing strain,Family schedule,moderate,moderate,yoga,Grounding,good,Day 2 check-in (worsening trajectory).
+CHK_0088,USR_018,2026-11-14,5,6,5,6,6.1,7,Increasing strain,Exam prep,moderate,low,stretching,None,strained,Day 3 check-in (worsening trajectory).
+CHK_0089,USR_018,2026-11-15,4,7,6,5,5.4,6,Increasing strain,Quiet rest day,high,moderate,20m_walk,None,strained,Day 4 check-in (worsening trajectory).
+CHK_0090,USR_018,2026-11-16,3,8,7,4,4.7,5,Increasing strain,Quiet rest day,high,high,stretching,Sleep routine,strained,Day 5 check-in (worsening trajectory).
+CHK_0091,USR_019,2026-11-13,7,4,3,7,7.0,8,Up and down,Work sprint,moderate,moderate,none,Sleep routine,good,Day 1 check-in (fluctuating trajectory).
+CHK_0092,USR_019,2026-11-14,4,7,6,5,5.2,6,Up and down,Exam prep,high,moderate,none,Task breakdown,strained,Day 2 check-in (fluctuating trajectory).
+CHK_0093,USR_019,2026-11-15,7,4,3,7,7.0,8,Up and down,Quiet rest day,moderate,low,20m_walk,Task breakdown,good,Day 3 check-in (fluctuating trajectory).
+CHK_0094,USR_019,2026-11-16,4,7,6,5,5.2,6,Up and down,Work sprint,high,moderate,yoga,Grounding,strained,Day 4 check-in (fluctuating trajectory).
+CHK_0095,USR_019,2026-11-17,7,4,3,7,7.0,8,Up and down,Exam prep,moderate,moderate,20m_walk,Task breakdown,good,Day 5 check-in (fluctuating trajectory).
+CHK_0096,USR_020,2026-11-14,7,8,7,6,6.5,7,Busy but supported,Quiet rest day,high,low,20m_walk,Sleep routine,good,Day 1 check-in (high_stress_steady_mood trajectory).
+CHK_0097,USR_020,2026-11-15,7,8,7,6,6.5,7,Busy but supported,Quiet rest day,high,moderate,stretching,None,good,Day 2 check-in (high_stress_steady_mood trajectory).
+CHK_0098,USR_020,2026-11-16,7,8,7,6,6.5,7,Busy but supported,Poor sleep,high,moderate,yoga,Sleep routine,good,Day 3 check-in (high_stress_steady_mood trajectory).
+CHK_0099,USR_020,2026-11-17,7,8,7,6,6.5,7,Busy but supported,Work sprint,high,moderate,stretching,None,good,Day 4 check-in (high_stress_steady_mood trajectory).
+CHK_0100,USR_020,2026-11-18,7,8,7,6,6.5,7,Busy but supported,Quiet rest day,high,low,none,Sleep routine,good,Day 5 check-in (high_stress_steady_mood trajectory).
+CHK_0101,USR_021,2026-11-10,4,8,7,5,5.0,6,Gradually steadier,Quiet rest day,high,high,stretching,Sleep routine,strained,Day 1 check-in (improving trajectory).
+CHK_0102,USR_021,2026-11-11,5,7,6,5,5.6,6,Gradually steadier,Exam prep,high,moderate,none,Sleep routine,strained,Day 2 check-in (improving trajectory).
+CHK_0103,USR_021,2026-11-12,6,6,5,6,6.2,7,Gradually steadier,Family schedule,moderate,high,stretching,Sleep routine,good,Day 3 check-in (improving trajectory).
+CHK_0104,USR_021,2026-11-13,7,5,4,6,6.8,7,Gradually steadier,Family schedule,moderate,high,stretching,Task breakdown,good,Day 4 check-in (improving trajectory).
+CHK_0105,USR_021,2026-11-14,8,4,3,7,7.4,8,Gradually steadier,Work sprint,moderate,high,20m_walk,Grounding,good,Day 5 check-in (improving trajectory).
+CHK_0106,USR_022,2026-11-11,7,4,3,7,7.5,8,Increasing strain,Quiet rest day,moderate,moderate,stretching,Task breakdown,good,Day 1 check-in (worsening trajectory).
+CHK_0107,USR_022,2026-11-12,6,5,4,6,6.8,7,Increasing strain,Exam prep,moderate,high,yoga,Sleep routine,good,Day 2 check-in (worsening trajectory).
+CHK_0108,USR_022,2026-11-13,5,6,5,6,6.1,7,Increasing strain,Family schedule,moderate,moderate,yoga,None,strained,Day 3 check-in (worsening trajectory).
+CHK_0109,USR_022,2026-11-14,4,7,6,5,5.4,6,Increasing strain,Exam prep,high,high,20m_walk,Sleep routine,strained,Day 4 check-in (worsening trajectory).
+CHK_0110,USR_022,2026-11-15,3,8,7,4,4.7,5,Increasing strain,Work sprint,high,high,yoga,Sleep routine,strained,Day 5 check-in (worsening trajectory).
+CHK_0111,USR_023,2026-11-12,7,4,3,7,7.0,8,Up and down,Quiet rest day,moderate,moderate,20m_walk,Task breakdown,good,Day 1 check-in (fluctuating trajectory).
+CHK_0112,USR_023,2026-11-13,4,7,6,5,5.2,6,Up and down,Family schedule,high,low,yoga,Task breakdown,strained,Day 2 check-in (fluctuating trajectory).
+CHK_0113,USR_023,2026-11-14,7,4,3,7,7.0,8,Up and down,Family schedule,moderate,high,20m_walk,Sleep routine,good,Day 3 check-in (fluctuating trajectory).
+CHK_0114,USR_023,2026-11-15,4,7,6,5,5.2,6,Up and down,Exam prep,high,low,stretching,Task breakdown,strained,Day 4 check-in (fluctuating trajectory).
+CHK_0115,USR_023,2026-11-16,7,4,3,7,7.0,8,Up and down,Family schedule,moderate,moderate,stretching,Sleep routine,good,Day 5 check-in (fluctuating trajectory).
+CHK_0116,USR_024,2026-11-13,7,8,7,6,6.5,7,Busy but supported,Family schedule,high,high,stretching,None,good,Day 1 check-in (high_stress_steady_mood trajectory).
+CHK_0117,USR_024,2026-11-14,7,8,7,6,6.5,7,Busy but supported,Exam prep,high,moderate,none,Grounding,good,Day 2 check-in (high_stress_steady_mood trajectory).
+CHK_0118,USR_024,2026-11-15,7,8,7,6,6.5,7,Busy but supported,Poor sleep,high,low,none,None,good,Day 3 check-in (high_stress_steady_mood trajectory).
+CHK_0119,USR_024,2026-11-16,7,8,7,6,6.5,7,Busy but supported,Quiet rest day,high,moderate,yoga,Grounding,good,Day 4 check-in (high_stress_steady_mood trajectory).
+CHK_0120,USR_024,2026-11-17,7,8,7,6,6.5,7,Busy but supported,Work sprint,high,low,20m_walk,Sleep routine,good,Day 5 check-in (high_stress_steady_mood trajectory).
+CHK_0121,USR_025,2026-11-14,4,8,7,5,5.0,6,Gradually steadier,Poor sleep,high,high,yoga,Task breakdown,strained,Day 1 check-in (improving trajectory).
+CHK_0122,USR_025,2026-11-15,5,7,6,5,5.6,6,Gradually steadier,Family schedule,high,high,20m_walk,Grounding,strained,Day 2 check-in (improving trajectory).
+CHK_0123,USR_025,2026-11-16,6,6,5,6,6.2,7,Gradually steadier,Poor sleep,moderate,moderate,20m_walk,Sleep routine,good,Day 3 check-in (improving trajectory).
+CHK_0124,USR_025,2026-11-17,7,5,4,6,6.8,7,Gradually steadier,Exam prep,moderate,low,yoga,Sleep routine,good,Day 4 check-in (improving trajectory).
+CHK_0125,USR_025,2026-11-18,8,4,3,7,7.4,8,Gradually steadier,Work sprint,moderate,low,20m_walk,None,good,Day 5 check-in (improving trajectory).
+CHK_0126,USR_026,2026-11-10,7,4,3,7,7.5,8,Increasing strain,Exam prep,moderate,low,yoga,None,good,Day 1 check-in (worsening trajectory).
+CHK_0127,USR_026,2026-11-11,6,5,4,6,6.8,7,Increasing strain,Poor sleep,moderate,moderate,yoga,None,good,Day 2 check-in (worsening trajectory).
+CHK_0128,USR_026,2026-11-12,5,6,5,6,6.1,7,Increasing strain,Exam prep,moderate,low,20m_walk,Sleep routine,strained,Day 3 check-in (worsening trajectory).
+CHK_0129,USR_026,2026-11-13,4,7,6,5,5.4,6,Increasing strain,Exam prep,high,moderate,20m_walk,Grounding,strained,Day 4 check-in (worsening trajectory).
+CHK_0130,USR_026,2026-11-14,3,8,7,4,4.7,5,Increasing strain,Exam prep,high,high,20m_walk,Task breakdown,strained,Day 5 check-in (worsening trajectory).
+CHK_0131,USR_027,2026-11-11,7,4,3,7,7.0,8,Up and down,Family schedule,moderate,moderate,20m_walk,Grounding,good,Day 1 check-in (fluctuating trajectory).
+CHK_0132,USR_027,2026-11-12,4,7,6,5,5.2,6,Up and down,Poor sleep,high,high,stretching,Task breakdown,strained,Day 2 check-in (fluctuating trajectory).
+CHK_0133,USR_027,2026-11-13,7,4,3,7,7.0,8,Up and down,Exam prep,moderate,low,stretching,Sleep routine,good,Day 3 check-in (fluctuating trajectory).
+CHK_0134,USR_027,2026-11-14,4,7,6,5,5.2,6,Up and down,Poor sleep,high,high,stretching,None,strained,Day 4 check-in (fluctuating trajectory).
+CHK_0135,USR_027,2026-11-15,7,4,3,7,7.0,8,Up and down,Work sprint,moderate,moderate,yoga,Sleep routine,good,Day 5 check-in (fluctuating trajectory).
+CHK_0136,USR_028,2026-11-12,7,8,7,6,6.5,7,Busy but supported,Work sprint,high,low,yoga,Grounding,good,Day 1 check-in (high_stress_steady_mood trajectory).
+CHK_0137,USR_028,2026-11-13,7,8,7,6,6.5,7,Busy but supported,Work sprint,high,low,20m_walk,Task breakdown,good,Day 2 check-in (high_stress_steady_mood trajectory).
+CHK_0138,USR_028,2026-11-14,7,8,7,6,6.5,7,Busy but supported,Exam prep,high,high,20m_walk,Grounding,good,Day 3 check-in (high_stress_steady_mood trajectory).
+CHK_0139,USR_028,2026-11-15,7,8,7,6,6.5,7,Busy but supported,Family schedule,high,high,none,None,good,Day 4 check-in (high_stress_steady_mood trajectory).
+CHK_0140,USR_028,2026-11-16,7,8,7,6,6.5,7,Busy but supported,Family schedule,high,high,none,Grounding,good,Day 5 check-in (high_stress_steady_mood trajectory).
+CHK_0141,USR_029,2026-11-13,4,8,7,5,5.0,6,Gradually steadier,Exam prep,high,high,none,Grounding,strained,Day 1 check-in (improving trajectory).
+CHK_0142,USR_029,2026-11-14,5,7,6,5,5.6,6,Gradually steadier,Exam prep,high,moderate,yoga,None,strained,Day 2 check-in (improving trajectory).
+CHK_0143,USR_029,2026-11-15,6,6,5,6,6.2,7,Gradually steadier,Exam prep,moderate,high,stretching,None,good,Day 3 check-in (improving trajectory).
+CHK_0144,USR_029,2026-11-16,7,5,4,6,6.8,7,Gradually steadier,Work sprint,moderate,low,none,Sleep routine,good,Day 4 check-in (improving trajectory).
+CHK_0145,USR_029,2026-11-17,8,4,3,7,7.4,8,Gradually steadier,Poor sleep,moderate,high,none,Sleep routine,good,Day 5 check-in (improving trajectory).
+CHK_0146,USR_030,2026-11-14,7,4,3,7,7.5,8,Increasing strain,Quiet rest day,moderate,high,20m_walk,None,good,Day 1 check-in (worsening trajectory).
+CHK_0147,USR_030,2026-11-15,6,5,4,6,6.8,7,Increasing strain,Exam prep,moderate,high,none,Sleep routine,good,Day 2 check-in (worsening trajectory).
+CHK_0148,USR_030,2026-11-16,5,6,5,6,6.1,7,Increasing strain,Exam prep,moderate,low,yoga,Task breakdown,strained,Day 3 check-in (worsening trajectory).
+CHK_0149,USR_030,2026-11-17,4,7,6,5,5.4,6,Increasing strain,Quiet rest day,high,low,stretching,Task breakdown,strained,Day 4 check-in (worsening trajectory).
+CHK_0150,USR_030,2026-11-18,3,8,7,4,4.7,5,Increasing strain,Family schedule,high,high,yoga,Sleep routine,strained,Day 5 check-in (worsening trajectory).
+CHK_0151,USR_031,2026-11-10,7,4,3,7,7.0,8,Up and down,Work sprint,moderate,low,yoga,Task breakdown,good,Day 1 check-in (fluctuating trajectory).
+CHK_0152,USR_031,2026-11-11,4,7,6,5,5.2,6,Up and down,Poor sleep,high,moderate,20m_walk,Grounding,strained,Day 2 check-in (fluctuating trajectory).
+CHK_0153,USR_031,2026-11-12,7,4,3,7,7.0,8,Up and down,Exam prep,moderate,high,none,Grounding,good,Day 3 check-in (fluctuating trajectory).
+CHK_0154,USR_031,2026-11-13,4,7,6,5,5.2,6,Up and down,Quiet rest day,high,high,yoga,Task breakdown,strained,Day 4 check-in (fluctuating trajectory).
+CHK_0155,USR_031,2026-11-14,7,4,3,7,7.0,8,Up and down,Exam prep,moderate,high,none,Grounding,good,Day 5 check-in (fluctuating trajectory).
+CHK_0156,USR_032,2026-11-11,7,8,7,6,6.5,7,Busy but supported,Family schedule,high,high,20m_walk,None,good,Day 1 check-in (high_stress_steady_mood trajectory).
+CHK_0157,USR_032,2026-11-12,7,8,7,6,6.5,7,Busy but supported,Family schedule,high,moderate,yoga,Grounding,good,Day 2 check-in (high_stress_steady_mood trajectory).
+CHK_0158,USR_032,2026-11-13,7,8,7,6,6.5,7,Busy but supported,Exam prep,high,low,none,Sleep routine,good,Day 3 check-in (high_stress_steady_mood trajectory).
+CHK_0159,USR_032,2026-11-14,7,8,7,6,6.5,7,Busy but supported,Family schedule,high,high,stretching,None,good,Day 4 check-in (high_stress_steady_mood trajectory).
+CHK_0160,USR_032,2026-11-15,7,8,7,6,6.5,7,Busy but supported,Exam prep,high,low,none,Grounding,good,Day 5 check-in (high_stress_steady_mood trajectory).
+CHK_0161,USR_033,2026-11-12,4,8,7,5,5.0,6,Gradually steadier,Work sprint,high,high,20m_walk,Sleep routine,strained,Day 1 check-in (improving trajectory).
+CHK_0162,USR_033,2026-11-13,5,7,6,5,5.6,6,Gradually steadier,Family schedule,high,moderate,stretching,Grounding,strained,Day 2 check-in (improving trajectory).
+CHK_0163,USR_033,2026-11-14,6,6,5,6,6.2,7,Gradually steadier,Family schedule,moderate,moderate,20m_walk,Grounding,good,Day 3 check-in (improving trajectory).
+CHK_0164,USR_033,2026-11-15,7,5,4,6,6.8,7,Gradually steadier,Poor sleep,moderate,moderate,yoga,Sleep routine,good,Day 4 check-in (improving trajectory).
+CHK_0165,USR_033,2026-11-16,8,4,3,7,7.4,8,Gradually steadier,Poor sleep,moderate,high,yoga,None,good,Day 5 check-in (improving trajectory).
+CHK_0166,USR_034,2026-11-13,7,4,3,7,7.5,8,Increasing strain,Work sprint,moderate,low,20m_walk,Grounding,good,Day 1 check-in (worsening trajectory).
+CHK_0167,USR_034,2026-11-14,6,5,4,6,6.8,7,Increasing strain,Work sprint,moderate,low,yoga,None,good,Day 2 check-in (worsening trajectory).
+CHK_0168,USR_034,2026-11-15,5,6,5,6,6.1,7,Increasing strain,Quiet rest day,moderate,high,yoga,Task breakdown,strained,Day 3 check-in (worsening trajectory).
+CHK_0169,USR_034,2026-11-16,4,7,6,5,5.4,6,Increasing strain,Quiet rest day,high,moderate,stretching,Grounding,strained,Day 4 check-in (worsening trajectory).
+CHK_0170,USR_034,2026-11-17,3,8,7,4,4.7,5,Increasing strain,Work sprint,high,moderate,yoga,Grounding,strained,Day 5 check-in (worsening trajectory).
+CHK_0171,USR_035,2026-11-14,7,4,3,7,7.0,8,Up and down,Poor sleep,moderate,moderate,none,Grounding,good,Day 1 check-in (fluctuating trajectory).
+CHK_0172,USR_035,2026-11-15,4,7,6,5,5.2,6,Up and down,Family schedule,high,high,stretching,Grounding,strained,Day 2 check-in (fluctuating trajectory).
+CHK_0173,USR_035,2026-11-16,7,4,3,7,7.0,8,Up and down,Quiet rest day,moderate,high,20m_walk,Sleep routine,good,Day 3 check-in (fluctuating trajectory).
+CHK_0174,USR_035,2026-11-17,4,7,6,5,5.2,6,Up and down,Quiet rest day,high,high,none,None,strained,Day 4 check-in (fluctuating trajectory).
+CHK_0175,USR_035,2026-11-18,7,4,3,7,7.0,8,Up and down,Work sprint,moderate,moderate,stretching,None,good,Day 5 check-in (fluctuating trajectory).
+CHK_0176,USR_036,2026-11-10,7,8,7,6,6.5,7,Busy but supported,Work sprint,high,high,none,Grounding,good,Day 1 check-in (high_stress_steady_mood trajectory).
+CHK_0177,USR_036,2026-11-11,7,8,7,6,6.5,7,Busy but supported,Work sprint,high,high,yoga,None,good,Day 2 check-in (high_stress_steady_mood trajectory).
+CHK_0178,USR_036,2026-11-12,7,8,7,6,6.5,7,Busy but supported,Work sprint,high,low,yoga,Sleep routine,good,Day 3 check-in (high_stress_steady_mood trajectory).
+CHK_0179,USR_036,2026-11-13,7,8,7,6,6.5,7,Busy but supported,Work sprint,high,moderate,stretching,Grounding,good,Day 4 check-in (high_stress_steady_mood trajectory).
+CHK_0180,USR_036,2026-11-14,7,8,7,6,6.5,7,Busy but supported,Quiet rest day,high,low,yoga,None,good,Day 5 check-in (high_stress_steady_mood trajectory).
+CHK_0181,USR_037,2026-11-11,4,8,7,5,5.0,6,Gradually steadier,Work sprint,high,low,yoga,None,strained,Day 1 check-in (improving trajectory).
+CHK_0182,USR_037,2026-11-12,5,7,6,5,5.6,6,Gradually steadier,Quiet rest day,high,moderate,none,None,strained,Day 2 check-in (improving trajectory).
+CHK_0183,USR_037,2026-11-13,6,6,5,6,6.2,7,Gradually steadier,Poor sleep,moderate,moderate,none,None,good,Day 3 check-in (improving trajectory).
+CHK_0184,USR_037,2026-11-14,7,5,4,6,6.8,7,Gradually steadier,Exam prep,moderate,low,yoga,None,good,Day 4 check-in (improving trajectory).
+CHK_0185,USR_037,2026-11-15,8,4,3,7,7.4,8,Gradually steadier,Exam prep,moderate,high,none,Grounding,good,Day 5 check-in (improving trajectory).
+CHK_0186,USR_038,2026-11-12,7,4,3,7,7.5,8,Increasing strain,Quiet rest day,moderate,high,stretching,Task breakdown,good,Day 1 check-in (worsening trajectory).
+CHK_0187,USR_038,2026-11-13,6,5,4,6,6.8,7,Increasing strain,Poor sleep,moderate,moderate,stretching,Grounding,good,Day 2 check-in (worsening trajectory).
+CHK_0188,USR_038,2026-11-14,5,6,5,6,6.1,7,Increasing strain,Work sprint,moderate,moderate,stretching,None,strained,Day 3 check-in (worsening trajectory).
+CHK_0189,USR_038,2026-11-15,4,7,6,5,5.4,6,Increasing strain,Family schedule,high,high,yoga,Grounding,strained,Day 4 check-in (worsening trajectory).
+CHK_0190,USR_038,2026-11-16,3,8,7,4,4.7,5,Increasing strain,Exam prep,high,high,20m_walk,Grounding,strained,Day 5 check-in (worsening trajectory).
+CHK_0191,USR_039,2026-11-13,7,4,3,7,7.0,8,Up and down,Family schedule,moderate,moderate,stretching,Sleep routine,good,Day 1 check-in (fluctuating trajectory).
+CHK_0192,USR_039,2026-11-14,4,7,6,5,5.2,6,Up and down,Exam prep,high,low,20m_walk,None,strained,Day 2 check-in (fluctuating trajectory).
+CHK_0193,USR_039,2026-11-15,7,4,3,7,7.0,8,Up and down,Work sprint,moderate,high,yoga,Grounding,good,Day 3 check-in (fluctuating trajectory).
+CHK_0194,USR_039,2026-11-16,4,7,6,5,5.2,6,Up and down,Family schedule,high,high,20m_walk,Task breakdown,strained,Day 4 check-in (fluctuating trajectory).
+CHK_0195,USR_039,2026-11-17,7,4,3,7,7.0,8,Up and down,Exam prep,moderate,moderate,20m_walk,None,good,Day 5 check-in (fluctuating trajectory).
+CHK_0196,USR_040,2026-11-14,7,8,7,6,6.5,7,Busy but supported,Work sprint,high,high,stretching,Grounding,good,Day 1 check-in (high_stress_steady_mood trajectory).
+CHK_0197,USR_040,2026-11-15,7,8,7,6,6.5,7,Busy but supported,Poor sleep,high,low,none,None,good,Day 2 check-in (high_stress_steady_mood trajectory).
+CHK_0198,USR_040,2026-11-16,7,8,7,6,6.5,7,Busy but supported,Poor sleep,high,high,20m_walk,None,good,Day 3 check-in (high_stress_steady_mood trajectory).
+CHK_0199,USR_040,2026-11-17,7,8,7,6,6.5,7,Busy but supported,Exam prep,high,high,none,None,good,Day 4 check-in (high_stress_steady_mood trajectory).
+CHK_0200,USR_040,2026-11-18,7,8,7,6,6.5,7,Busy but supported,Quiet rest day,high,moderate,20m_walk,Task breakdown,good,Day 5 check-in (high_stress_steady_mood trajectory).
+CHK_0201,USR_041,2026-11-10,4,8,7,5,5.0,6,Gradually steadier,Work sprint,high,low,yoga,Sleep routine,strained,Day 1 check-in (improving trajectory).
+CHK_0202,USR_041,2026-11-11,5,7,6,5,5.6,6,Gradually steadier,Quiet rest day,high,moderate,yoga,Task breakdown,strained,Day 2 check-in (improving trajectory).
+CHK_0203,USR_041,2026-11-12,6,6,5,6,6.2,7,Gradually steadier,Family schedule,moderate,moderate,stretching,Sleep routine,good,Day 3 check-in (improving trajectory).
+CHK_0204,USR_041,2026-11-13,7,5,4,6,6.8,7,Gradually steadier,Poor sleep,moderate,low,20m_walk,None,good,Day 4 check-in (improving trajectory).
+CHK_0205,USR_041,2026-11-14,8,4,3,7,7.4,8,Gradually steadier,Quiet rest day,moderate,high,stretching,Sleep routine,good,Day 5 check-in (improving trajectory).
+CHK_0206,USR_042,2026-11-11,7,4,3,7,7.5,8,Increasing strain,Quiet rest day,moderate,high,20m_walk,Task breakdown,good,Day 1 check-in (worsening trajectory).
+CHK_0207,USR_042,2026-11-12,6,5,4,6,6.8,7,Increasing strain,Work sprint,moderate,high,stretching,Sleep routine,good,Day 2 check-in (worsening trajectory).
+CHK_0208,USR_042,2026-11-13,5,6,5,6,6.1,7,Increasing strain,Work sprint,moderate,high,20m_walk,Sleep routine,strained,Day 3 check-in (worsening trajectory).
+CHK_0209,USR_042,2026-11-14,4,7,6,5,5.4,6,Increasing strain,Exam prep,high,moderate,yoga,None,strained,Day 4 check-in (worsening trajectory).
+CHK_0210,USR_042,2026-11-15,3,8,7,4,4.7,5,Increasing strain,Quiet rest day,high,moderate,yoga,Grounding,strained,Day 5 check-in (worsening trajectory).
+CHK_0211,USR_043,2026-11-12,7,4,3,7,7.0,8,Up and down,Quiet rest day,moderate,low,none,None,good,Day 1 check-in (fluctuating trajectory).
+CHK_0212,USR_043,2026-11-13,4,7,6,5,5.2,6,Up and down,Work sprint,high,low,none,Task breakdown,strained,Day 2 check-in (fluctuating trajectory).
+CHK_0213,USR_043,2026-11-14,7,4,3,7,7.0,8,Up and down,Family schedule,moderate,low,stretching,Sleep routine,good,Day 3 check-in (fluctuating trajectory).
+CHK_0214,USR_043,2026-11-15,4,7,6,5,5.2,6,Up and down,Work sprint,high,low,stretching,Task breakdown,strained,Day 4 check-in (fluctuating trajectory).
+CHK_0215,USR_043,2026-11-16,7,4,3,7,7.0,8,Up and down,Quiet rest day,moderate,low,stretching,None,good,Day 5 check-in (fluctuating trajectory).
+CHK_0216,USR_044,2026-11-13,7,8,7,6,6.5,7,Busy but supported,Exam prep,high,high,20m_walk,None,good,Day 1 check-in (high_stress_steady_mood trajectory).
+CHK_0217,USR_044,2026-11-14,7,8,7,6,6.5,7,Busy but supported,Work sprint,high,high,stretching,Grounding,good,Day 2 check-in (high_stress_steady_mood trajectory).
+CHK_0218,USR_044,2026-11-15,7,8,7,6,6.5,7,Busy but supported,Poor sleep,high,moderate,yoga,Sleep routine,good,Day 3 check-in (high_stress_steady_mood trajectory).
+CHK_0219,USR_044,2026-11-16,7,8,7,6,6.5,7,Busy but supported,Quiet rest day,high,low,none,Sleep routine,good,Day 4 check-in (high_stress_steady_mood trajectory).
+CHK_0220,USR_044,2026-11-17,7,8,7,6,6.5,7,Busy but supported,Work sprint,high,high,yoga,Task breakdown,good,Day 5 check-in (high_stress_steady_mood trajectory).
+CHK_0221,USR_045,2026-11-14,4,8,7,5,5.0,6,Gradually steadier,Family schedule,high,high,20m_walk,Task breakdown,strained,Day 1 check-in (improving trajectory).
+CHK_0222,USR_045,2026-11-15,5,7,6,5,5.6,6,Gradually steadier,Family schedule,high,moderate,20m_walk,Grounding,strained,Day 2 check-in (improving trajectory).
+CHK_0223,USR_045,2026-11-16,6,6,5,6,6.2,7,Gradually steadier,Work sprint,moderate,low,none,None,good,Day 3 check-in (improving trajectory).
+CHK_0224,USR_045,2026-11-17,7,5,4,6,6.8,7,Gradually steadier,Exam prep,moderate,moderate,stretching,Sleep routine,good,Day 4 check-in (improving trajectory).
+CHK_0225,USR_045,2026-11-18,8,4,3,7,7.4,8,Gradually steadier,Work sprint,moderate,low,stretching,Grounding,good,Day 5 check-in (improving trajectory).
+CHK_0226,USR_046,2026-11-10,7,4,3,7,7.5,8,Increasing strain,Family schedule,moderate,moderate,20m_walk,Grounding,good,Day 1 check-in (worsening trajectory).
+CHK_0227,USR_046,2026-11-11,6,5,4,6,6.8,7,Increasing strain,Work sprint,moderate,moderate,none,Sleep routine,good,Day 2 check-in (worsening trajectory).
+CHK_0228,USR_046,2026-11-12,5,6,5,6,6.1,7,Increasing strain,Poor sleep,moderate,high,stretching,Grounding,strained,Day 3 check-in (worsening trajectory).
+CHK_0229,USR_046,2026-11-13,4,7,6,5,5.4,6,Increasing strain,Family schedule,high,high,20m_walk,Task breakdown,strained,Day 4 check-in (worsening trajectory).
+CHK_0230,USR_046,2026-11-14,3,8,7,4,4.7,5,Increasing strain,Quiet rest day,high,low,20m_walk,None,strained,Day 5 check-in (worsening trajectory).
+CHK_0231,USR_047,2026-11-11,7,4,3,7,7.0,8,Up and down,Quiet rest day,moderate,high,yoga,Grounding,good,Day 1 check-in (fluctuating trajectory).
+CHK_0232,USR_047,2026-11-12,4,7,6,5,5.2,6,Up and down,Family schedule,high,low,20m_walk,Sleep routine,strained,Day 2 check-in (fluctuating trajectory).
+CHK_0233,USR_047,2026-11-13,7,4,3,7,7.0,8,Up and down,Family schedule,moderate,moderate,stretching,Task breakdown,good,Day 3 check-in (fluctuating trajectory).
+CHK_0234,USR_047,2026-11-14,4,7,6,5,5.2,6,Up and down,Quiet rest day,high,high,yoga,Grounding,strained,Day 4 check-in (fluctuating trajectory).
+CHK_0235,USR_047,2026-11-15,7,4,3,7,7.0,8,Up and down,Exam prep,moderate,high,stretching,None,good,Day 5 check-in (fluctuating trajectory).
+CHK_0236,USR_048,2026-11-12,7,8,7,6,6.5,7,Busy but supported,Work sprint,high,high,20m_walk,Grounding,good,Day 1 check-in (high_stress_steady_mood trajectory).
+CHK_0237,USR_048,2026-11-13,7,8,7,6,6.5,7,Busy but supported,Family schedule,high,moderate,none,None,good,Day 2 check-in (high_stress_steady_mood trajectory).
+CHK_0238,USR_048,2026-11-14,7,8,7,6,6.5,7,Busy but supported,Family schedule,high,high,stretching,Grounding,good,Day 3 check-in (high_stress_steady_mood trajectory).
+CHK_0239,USR_048,2026-11-15,7,8,7,6,6.5,7,Busy but supported,Quiet rest day,high,moderate,yoga,None,good,Day 4 check-in (high_stress_steady_mood trajectory).
+CHK_0240,USR_048,2026-11-16,7,8,7,6,6.5,7,Busy but supported,Exam prep,high,moderate,20m_walk,Sleep routine,good,Day 5 check-in (high_stress_steady_mood trajectory).
+CHK_0241,USR_049,2026-11-13,4,8,7,5,5.0,6,Gradually steadier,Quiet rest day,high,low,none,Task breakdown,strained,Day 1 check-in (improving trajectory).
+CHK_0242,USR_049,2026-11-14,5,7,6,5,5.6,6,Gradually steadier,Quiet rest day,high,high,none,Grounding,strained,Day 2 check-in (improving trajectory).
+CHK_0243,USR_049,2026-11-15,6,6,5,6,6.2,7,Gradually steadier,Work sprint,moderate,high,20m_walk,None,good,Day 3 check-in (improving trajectory).
+CHK_0244,USR_049,2026-11-16,7,5,4,6,6.8,7,Gradually steadier,Exam prep,moderate,low,yoga,Grounding,good,Day 4 check-in (improving trajectory).
+CHK_0245,USR_049,2026-11-17,8,4,3,7,7.4,8,Gradually steadier,Work sprint,moderate,low,yoga,Sleep routine,good,Day 5 check-in (improving trajectory).
+CHK_0246,USR_050,2026-11-14,7,4,3,7,7.5,8,Increasing strain,Exam prep,moderate,low,none,Grounding,good,Day 1 check-in (worsening trajectory).
+CHK_0247,USR_050,2026-11-15,6,5,4,6,6.8,7,Increasing strain,Work sprint,moderate,moderate,none,Task breakdown,good,Day 2 check-in (worsening trajectory).
+CHK_0248,USR_050,2026-11-16,5,6,5,6,6.1,7,Increasing strain,Family schedule,moderate,moderate,yoga,None,strained,Day 3 check-in (worsening trajectory).
+CHK_0249,USR_050,2026-11-17,4,7,6,5,5.4,6,Increasing strain,Poor sleep,high,moderate,stretching,Grounding,strained,Day 4 check-in (worsening trajectory).
+CHK_0250,USR_050,2026-11-18,3,8,7,4,4.7,5,Increasing strain,Poor sleep,high,high,none,Grounding,strained,Day 5 check-in (worsening trajectory).
+CHK_0251,USR_051,2026-11-10,7,4,3,7,7.0,8,Up and down,Quiet rest day,moderate,low,none,Grounding,good,Day 1 check-in (fluctuating trajectory).
+CHK_0252,USR_051,2026-11-11,4,7,6,5,5.2,6,Up and down,Family schedule,high,high,none,Sleep routine,strained,Day 2 check-in (fluctuating trajectory).
+CHK_0253,USR_051,2026-11-12,7,4,3,7,7.0,8,Up and down,Family schedule,moderate,high,none,Sleep routine,good,Day 3 check-in (fluctuating trajectory).
+CHK_0254,USR_051,2026-11-13,4,7,6,5,5.2,6,Up and down,Poor sleep,high,moderate,yoga,Grounding,strained,Day 4 check-in (fluctuating trajectory).
+CHK_0255,USR_051,2026-11-14,7,4,3,7,7.0,8,Up and down,Poor sleep,moderate,low,20m_walk,Task breakdown,good,Day 5 check-in (fluctuating trajectory).
+CHK_0256,USR_052,2026-11-11,7,8,7,6,6.5,7,Busy but supported,Poor sleep,high,high,stretching,Task breakdown,good,Day 1 check-in (high_stress_steady_mood trajectory).
+CHK_0257,USR_052,2026-11-12,7,8,7,6,6.5,7,Busy but supported,Family schedule,high,high,stretching,Grounding,good,Day 2 check-in (high_stress_steady_mood trajectory).
+CHK_0258,USR_052,2026-11-13,7,8,7,6,6.5,7,Busy but supported,Quiet rest day,high,high,20m_walk,Grounding,good,Day 3 check-in (high_stress_steady_mood trajectory).
+CHK_0259,USR_052,2026-11-14,7,8,7,6,6.5,7,Busy but supported,Exam prep,high,low,yoga,Grounding,good,Day 4 check-in (high_stress_steady_mood trajectory).
+CHK_0260,USR_052,2026-11-15,7,8,7,6,6.5,7,Busy but supported,Family schedule,high,low,stretching,Task breakdown,good,Day 5 check-in (high_stress_steady_mood trajectory).
+CHK_0261,USR_053,2026-11-12,4,8,7,5,5.0,6,Gradually steadier,Poor sleep,high,high,20m_walk,Task breakdown,strained,Day 1 check-in (improving trajectory).
+CHK_0262,USR_053,2026-11-13,5,7,6,5,5.6,6,Gradually steadier,Work sprint,high,low,stretching,Task breakdown,strained,Day 2 check-in (improving trajectory).
+CHK_0263,USR_053,2026-11-14,6,6,5,6,6.2,7,Gradually steadier,Exam prep,moderate,low,none,None,good,Day 3 check-in (improving trajectory).
+CHK_0264,USR_053,2026-11-15,7,5,4,6,6.8,7,Gradually steadier,Quiet rest day,moderate,low,stretching,Grounding,good,Day 4 check-in (improving trajectory).
+CHK_0265,USR_053,2026-11-16,8,4,3,7,7.4,8,Gradually steadier,Family schedule,moderate,low,20m_walk,None,good,Day 5 check-in (improving trajectory).
+CHK_0266,USR_054,2026-11-13,7,4,3,7,7.5,8,Increasing strain,Family schedule,moderate,moderate,20m_walk,Task breakdown,good,Day 1 check-in (worsening trajectory).
+CHK_0267,USR_054,2026-11-14,6,5,4,6,6.8,7,Increasing strain,Exam prep,moderate,moderate,none,Task breakdown,good,Day 2 check-in (worsening trajectory).
+CHK_0268,USR_054,2026-11-15,5,6,5,6,6.1,7,Increasing strain,Family schedule,moderate,moderate,yoga,Sleep routine,strained,Day 3 check-in (worsening trajectory).
+CHK_0269,USR_054,2026-11-16,4,7,6,5,5.4,6,Increasing strain,Quiet rest day,high,high,stretching,Task breakdown,strained,Day 4 check-in (worsening trajectory).
+CHK_0270,USR_054,2026-11-17,3,8,7,4,4.7,5,Increasing strain,Quiet rest day,high,high,stretching,Sleep routine,strained,Day 5 check-in (worsening trajectory).
+CHK_0271,USR_055,2026-11-14,7,4,3,7,7.0,8,Up and down,Poor sleep,moderate,low,none,Sleep routine,good,Day 1 check-in (fluctuating trajectory).
+CHK_0272,USR_055,2026-11-15,4,7,6,5,5.2,6,Up and down,Work sprint,high,low,yoga,Sleep routine,strained,Day 2 check-in (fluctuating trajectory).
+CHK_0273,USR_055,2026-11-16,7,4,3,7,7.0,8,Up and down,Family schedule,moderate,low,stretching,None,good,Day 3 check-in (fluctuating trajectory).
+CHK_0274,USR_055,2026-11-17,4,7,6,5,5.2,6,Up and down,Poor sleep,high,moderate,stretching,Sleep routine,strained,Day 4 check-in (fluctuating trajectory).
+CHK_0275,USR_055,2026-11-18,7,4,3,7,7.0,8,Up and down,Poor sleep,moderate,high,none,Task breakdown,good,Day 5 check-in (fluctuating trajectory).
+CHK_0276,USR_056,2026-11-10,7,8,7,6,6.5,7,Busy but supported,Quiet rest day,high,low,stretching,Task breakdown,good,Day 1 check-in (high_stress_steady_mood trajectory).
+CHK_0277,USR_056,2026-11-11,7,8,7,6,6.5,7,Busy but supported,Quiet rest day,high,low,stretching,Grounding,good,Day 2 check-in (high_stress_steady_mood trajectory).
+CHK_0278,USR_056,2026-11-12,7,8,7,6,6.5,7,Busy but supported,Exam prep,high,low,none,None,good,Day 3 check-in (high_stress_steady_mood trajectory).
+CHK_0279,USR_056,2026-11-13,7,8,7,6,6.5,7,Busy but supported,Quiet rest day,high,low,none,Sleep routine,good,Day 4 check-in (high_stress_steady_mood trajectory).
+CHK_0280,USR_056,2026-11-14,7,8,7,6,6.5,7,Busy but supported,Quiet rest day,high,high,yoga,Task breakdown,good,Day 5 check-in (high_stress_steady_mood trajectory).
+CHK_0281,USR_057,2026-11-11,4,8,7,5,5.0,6,Gradually steadier,Family schedule,high,moderate,20m_walk,Sleep routine,strained,Day 1 check-in (improving trajectory).
+CHK_0282,USR_057,2026-11-12,5,7,6,5,5.6,6,Gradually steadier,Work sprint,high,moderate,none,None,strained,Day 2 check-in (improving trajectory).
+CHK_0283,USR_057,2026-11-13,6,6,5,6,6.2,7,Gradually steadier,Family schedule,moderate,high,none,Task breakdown,good,Day 3 check-in (improving trajectory).
+CHK_0284,USR_057,2026-11-14,7,5,4,6,6.8,7,Gradually steadier,Quiet rest day,moderate,high,20m_walk,Task breakdown,good,Day 4 check-in (improving trajectory).
+CHK_0285,USR_057,2026-11-15,8,4,3,7,7.4,8,Gradually steadier,Poor sleep,moderate,low,20m_walk,Task breakdown,good,Day 5 check-in (improving trajectory).
+CHK_0286,USR_058,2026-11-12,7,4,3,7,7.5,8,Increasing strain,Poor sleep,moderate,moderate,none,Task breakdown,good,Day 1 check-in (worsening trajectory).
+CHK_0287,USR_058,2026-11-13,6,5,4,6,6.8,7,Increasing strain,Poor sleep,moderate,low,none,Sleep routine,good,Day 2 check-in (worsening trajectory).
+CHK_0288,USR_058,2026-11-14,5,6,5,6,6.1,7,Increasing strain,Family schedule,moderate,low,none,Task breakdown,strained,Day 3 check-in (worsening trajectory).
+CHK_0289,USR_058,2026-11-15,4,7,6,5,5.4,6,Increasing strain,Quiet rest day,high,moderate,yoga,None,strained,Day 4 check-in (worsening trajectory).
+CHK_0290,USR_058,2026-11-16,3,8,7,4,4.7,5,Increasing strain,Poor sleep,high,low,none,Sleep routine,strained,Day 5 check-in (worsening trajectory).
+CHK_0291,USR_059,2026-11-13,7,4,3,7,7.0,8,Up and down,Exam prep,moderate,high,stretching,Sleep routine,good,Day 1 check-in (fluctuating trajectory).
+CHK_0292,USR_059,2026-11-14,4,7,6,5,5.2,6,Up and down,Quiet rest day,high,high,20m_walk,None,strained,Day 2 check-in (fluctuating trajectory).
+CHK_0293,USR_059,2026-11-15,7,4,3,7,7.0,8,Up and down,Poor sleep,moderate,moderate,none,Sleep routine,good,Day 3 check-in (fluctuating trajectory).
+CHK_0294,USR_059,2026-11-16,4,7,6,5,5.2,6,Up and down,Poor sleep,high,low,yoga,Sleep routine,strained,Day 4 check-in (fluctuating trajectory).
+CHK_0295,USR_059,2026-11-17,7,4,3,7,7.0,8,Up and down,Family schedule,moderate,moderate,yoga,Grounding,good,Day 5 check-in (fluctuating trajectory).
+CHK_0296,USR_060,2026-11-14,7,8,7,6,6.5,7,Busy but supported,Quiet rest day,high,low,yoga,Task breakdown,good,Day 1 check-in (high_stress_steady_mood trajectory).
+CHK_0297,USR_060,2026-11-15,7,8,7,6,6.5,7,Busy but supported,Work sprint,high,low,stretching,Task breakdown,good,Day 2 check-in (high_stress_steady_mood trajectory).
+CHK_0298,USR_060,2026-11-16,7,8,7,6,6.5,7,Busy but supported,Work sprint,high,low,20m_walk,Sleep routine,good,Day 3 check-in (high_stress_steady_mood trajectory).
+CHK_0299,USR_060,2026-11-17,7,8,7,6,6.5,7,Busy but supported,Quiet rest day,high,high,none,Task breakdown,good,Day 4 check-in (high_stress_steady_mood trajectory).
+CHK_0300,USR_060,2026-11-18,7,8,7,6,6.5,7,Busy but supported,Poor sleep,high,moderate,none,None,good,Day 5 check-in (high_stress_steady_mood trajectory).

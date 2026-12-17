@@ -1,0 +1,6 @@
+,,auroc,auroc,sensitivity,sensitivity,specificity,specificity,bal_acc,bal_acc,auroc_pcosgen_test,auroc_pcosgen_test
+,,mean,std,mean,std,mean,std,mean,std,mean,std
+arch,setup,,,,,,,,,,
+vit_small_patch16_224,G0,0.776,0.025,0.605,0.202,0.807,0.1,0.706,0.052,0.95,0.014
+vit_small_patch16_224,G1,0.736,0.035,0.705,0.187,0.605,0.147,0.655,0.021,0.958,0.0
+vit_small_patch16_224,G2,0.737,0.046,0.493,0.097,0.86,0.03,0.676,0.034,0.964,0.014

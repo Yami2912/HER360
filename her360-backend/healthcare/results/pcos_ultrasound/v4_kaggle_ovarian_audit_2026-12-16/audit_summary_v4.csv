@@ -1,0 +1,7 @@
+dataset,folder,files,distinct_images,real_scans,scans_in_pcosgen,scans_in_kaggle_pcos_archive,scans_in_borna,NEW_scans
+kaggle_ovarian,complex_cyst,1368,456,205,0,0,0,205
+kaggle_ovarian,dominant_follicle,1296,426,141,0,0,141,0
+kaggle_ovarian,healthy,1464,488,1,1,1,0,0
+kaggle_ovarian,poly_cyst,1422,474,3,3,3,0,0
+kaggle_ovarian,simple_cyst,1326,440,205,0,0,0,205
+kaggle_ovarian,ALL,6876,2284,555,4,4,141,410

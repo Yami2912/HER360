@@ -1,0 +1,21 @@
+{
+ "seed": 42,
+ "img": 224,
+ "epochs": 12,
+ "archs": [
+  "efficientnet_b0",
+  "resnet50",
+  "vit_small_patch16_224"
+ ],
+ "pretrained": true,
+ "dedup_settings": {
+  "ham_candidate": 8,
+  "top_k": 10,
+  "min_central_inliers": 25,
+  "central_margin": 0.15,
+  "orb_features": 1000,
+  "orb_size": 320
+ },
+ "n_images": 16753,
+ "finished": "2026-12-12 16:37"
+}

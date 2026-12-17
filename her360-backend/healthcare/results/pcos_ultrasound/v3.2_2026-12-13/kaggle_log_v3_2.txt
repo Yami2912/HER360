@@ -1,0 +1,127 @@
+Logs
+
+Download Logs
+Successfully ran in 1646.4s
+Accelerator
+GPU T4 x2
+
+Environment
+[Latest Container Image](https://gcr.io/kaggle-gpu-images/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf)
+
+Output
+216.27 MB
+
+Time
+#
+Log Message
+6.4s	1	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+6.4s	2	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+6.4s	3	0.00s - to python to disable frozen modules.
+6.4s	4	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+7.0s	5	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+7.0s	6	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+7.0s	7	0.00s - to python to disable frozen modules.
+7.0s	8	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+36.3s	9	ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+36.3s	10	ydata-profiling 4.18.4 requires imagehash==4.3.2, but you have imagehash 5.0.3 which is incompatible.
+36.5s	11	ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+36.5s	12	ydata-profiling 4.18.4 requires imagehash==4.3.2, but you have imagehash 5.0.3 which is incompatible.
+36.5s	13	
+36.5s	14	ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+36.5s	15	ydata-profiling 4.18.4 requires imagehash==4.3.2, but you have imagehash 5.0.3 which is incompatible.
+45.0s	16	Device: cuda Tesla T4
+45.0s	17	Working folder: /kaggle/working/HER360/ultrasound
+54.1s	18	Zenodo 14592001 | PCOSGen-train dataset | licence: cc-by-4.0
+54.1s	19	  downloading updated train dataset.zip 72.3 MB
+57.2s	20	Zenodo 14591782 | PCOSGen-test dataset | licence: cc-by-4.0
+57.2s	21	  downloading updated test dataset.zip 20.6 MB
+62.2s	22	Cloning into '/kaggle/working/HER360/ultrasound/data/raw/borna'...
+62.4s	23	Cloning into '/kaggle/working/HER360/ultrasound/data/raw/borna'...
+62.4s	24	
+62.4s	25	Cloning into '/kaggle/working/HER360/ultrasound/data/raw/borna'...
+64.1s	26	v2 scan groups loaded: 16753 images; usable PCOSGen + Borna images: 396; missing on disk: 0
+64.1s	27	Borna: 151 scans (PCOS 113, normal 38), 5 parts of about 30
+64.1s	28	PCOSGen (one image per scan, v2 split): {'train': 171, 'val': 37, 'test': 37}
+64.1s	29	  part 1: test 31 scans (PCOS 23) | other parts 120
+64.1s	30	  part 2: test 30 scans (PCOS 22) | other parts 121
+64.1s	31	  part 3: test 30 scans (PCOS 22) | other parts 121
+64.1s	32	  part 4: test 30 scans (PCOS 23) | other parts 121
+64.1s	33	  part 5: test 30 scans (PCOS 23) | other parts 121
+64.6s	34	Helpers ready
+88.9s	35	Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+88.9s	36	
+88.9s	37	Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+88.9s	38	U1 efficientnet_b0          seed   42 done (24 s)
+101.3s	39	U1 efficientnet_b0          seed    7 done (12 s)
+113.6s	40	U1 efficientnet_b0          seed 2024 done (12 s)
+127.8s	41	U2 efficientnet_b0          seed   42 done (14 s)
+142.2s	42	U2 efficientnet_b0          seed    7 done (14 s)
+156.6s	43	U2 efficientnet_b0          seed 2024 done (14 s)
+175.6s	44	U3 efficientnet_b0          seed   42 done (19 s)
+194.5s	45	U3 efficientnet_b0          seed    7 done (19 s)
+213.4s	46	U3 efficientnet_b0          seed 2024 done (19 s)
+231.2s	47	U1 resnet50                 seed   42 done (18 s)
+246.8s	48	U1 resnet50                 seed    7 done (16 s)
+262.2s	49	U1 resnet50                 seed 2024 done (15 s)
+280.3s	50	U2 resnet50                 seed   42 done (18 s)
+298.2s	51	U2 resnet50                 seed    7 done (18 s)
+316.3s	52	U2 resnet50                 seed 2024 done (18 s)
+338.9s	53	U3 resnet50                 seed   42 done (23 s)
+361.3s	54	U3 resnet50                 seed    7 done (22 s)
+383.8s	55	U3 resnet50                 seed 2024 done (22 s)
+398.7s	56	U1 vit_small_patch16_224    seed   42 done (15 s)
+411.8s	57	U1 vit_small_patch16_224    seed    7 done (13 s)
+424.9s	58	U1 vit_small_patch16_224    seed 2024 done (13 s)
+440.6s	59	U2 vit_small_patch16_224    seed   42 done (16 s)
+456.0s	60	U2 vit_small_patch16_224    seed    7 done (15 s)
+471.4s	61	U2 vit_small_patch16_224    seed 2024 done (15 s)
+491.3s	62	U3 vit_small_patch16_224    seed   42 done (20 s)
+511.9s	63	U3 vit_small_patch16_224    seed    7 done (21 s)
+531.8s	64	U3 vit_small_patch16_224    seed 2024 done (20 s)
+565.2s	65	==== SUMMARY Part 1: truly unseen hospital (Borna, n = 151), mean and SD over 3 seeds ====
+565.2s	66	                             auroc        sensitivity        specificity        bal_acc        auroc_pcosgen_test       
+565.2s	67	                              mean    std        mean    std        mean    std    mean    std               mean    std
+565.2s	68	arch                  setup                                                                                             
+565.2s	69	efficientnet_b0       U1     0.752  0.064       0.507  0.226       0.781  0.204   0.644  0.091              0.843  0.053
+565.2s	70	                      U2     0.716  0.247       0.664  0.360       0.658  0.046   0.661  0.192              0.836  0.153
+565.2s	71	                      U3     0.692  0.133       0.510  0.275       0.728  0.199   0.619  0.077              0.805  0.105
+565.2s	72	resnet50              U1     0.474  0.081       0.758  0.158       0.211  0.121   0.484  0.030              0.902  0.016
+565.2s	73	                      U2     0.421  0.061       0.563  0.195       0.333  0.194   0.448  0.026              0.859  0.044
+565.2s	74	                      U3     0.614  0.101       0.676  0.151       0.412  0.279   0.544  0.094              0.820  0.010
+565.2s	75	vit_small_patch16_224 U1     0.797  0.092       0.826  0.169       0.561  0.171   0.694  0.073              0.959  0.012
+565.2s	76	                      U2     0.746  0.073       0.667  0.250       0.711  0.147   0.689  0.064              0.944  0.010
+565.2s	77	                      U3     0.741  0.094       0.369  0.271       0.947  0.046   0.658  0.113              0.942  0.014
+565.2s	78	Part 1 done in 8 min
+591.8s	79	C2 part 1/5 done (26 s)
+618.1s	80	C2 part 2/5 done (26 s)
+644.3s	81	C2 part 3/5 done (26 s)
+671.0s	82	C2 part 4/5 done (27 s)
+697.5s	83	C2 part 5/5 done (26 s)
+886.0s	84	C3 part 1/5 done (189 s)
+1071.9s	85	C3 part 2/5 done (186 s)
+1258.6s	86	C3 part 3/5 done (187 s)
+1445.7s	87	C3 part 4/5 done (187 s)
+1632.9s	88	C3 part 5/5 done (187 s)
+1635.0s	89	==== SUMMARY Part 2: ViT-small, Borna 5-part cross-fitted; C2 = copies to the larger class, C3 = copies to 1000 per class ====
+1635.0s	90	                 arch setup     n  auroc  ci_low  ci_high  sensitivity  specificity  bal_acc  accuracy    tp  fn  fp   tn
+1635.0s	91	vit_small_patch16_224    C2 151.0  0.939   0.884    0.981        0.991        0.789    0.890     0.940 112.0 1.0 8.0 30.0
+1635.0s	92	vit_small_patch16_224    C3 151.0  0.918   0.842    0.976        0.973        0.789    0.881     0.927 110.0 3.0 8.0 30.0
+1635.0s	93	Part 2 done in 18 min
+1635.0s	94	==== Training-set counts with augmented copies (training scans only; test scans untouched) ====
+1635.0s	95	                       run  pcos_before  normal_before  pcos_after  normal_after
+1635.0s	96	U2 efficientnet_b0 seed 42           72             99          99            99
+1635.0s	97	                 C2 part 1          140            121         140           140
+1635.0s	98	                 C2 part 4          139            122         139           139
+1635.0s	99	                 C3 part 1          140            121        1000          1000
+1635.0s	100	                 C3 part 4          139            122        1000          1000
+1635.5s	101	Saved: /kaggle/working/HER360/ultrasound/results/results_bundle_v3_2.zip
+1641.3s	102	/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+1641.3s	103	  cells[i][c] = re.sub('\\\\\|', '|', cell)
+1641.5s	104	/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+1641.5s	105	  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+1642.2s	106	[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+1642.3s	107	[NbConvertApp] Writing 156598 bytes to __notebook__.ipynb
+1644.8s	108	[NbConvertApp] Converting notebook __notebook__.ipynb to html
+1645.4s	109	[NbConvertApp] Support files will be in __results___files/
+1645.4s	110	[NbConvertApp] Making directory __results___files
+1645.4s	111	[NbConvertApp] Writing 503827 bytes to __results__.html

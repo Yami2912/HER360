@@ -1,0 +1,8 @@
+source,cls,files,distinct_pixels,original_scans
+borna,dominant_follicle,144,142,141
+borna,normal,41,41,38
+borna,pco,116,116,113
+kaggle,,11784,3996,323
+pcosgen,abnormal_other,2440,2400,346
+pcosgen,normal,1317,1308,169
+pcosgen,pco_visible,911,902,124

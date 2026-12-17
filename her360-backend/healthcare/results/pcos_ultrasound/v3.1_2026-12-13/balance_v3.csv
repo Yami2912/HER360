@@ -1,0 +1,19 @@
+run,pcos_before,normal_before,augmented_copies_added,pcos_after,normal_after
+B2 efficientnet_b0,72,99,27,99,99
+C2 efficientnet_b0 part 1,140,121,19,140,140
+C2 efficientnet_b0 part 2,140,121,19,140,140
+C2 efficientnet_b0 part 3,140,121,19,140,140
+C2 efficientnet_b0 part 4,139,122,17,139,139
+C2 efficientnet_b0 part 5,139,122,17,139,139
+B2 resnet50,72,99,27,99,99
+C2 resnet50 part 1,140,121,19,140,140
+C2 resnet50 part 2,140,121,19,140,140
+C2 resnet50 part 3,140,121,19,140,140
+C2 resnet50 part 4,139,122,17,139,139
+C2 resnet50 part 5,139,122,17,139,139
+B2 vit_small_patch16_224,72,99,27,99,99
+C2 vit_small_patch16_224 part 1,140,121,19,140,140
+C2 vit_small_patch16_224 part 2,140,121,19,140,140
+C2 vit_small_patch16_224 part 3,140,121,19,140,140
+C2 vit_small_patch16_224 part 4,139,122,17,139,139
+C2 vit_small_patch16_224 part 5,139,122,17,139,139

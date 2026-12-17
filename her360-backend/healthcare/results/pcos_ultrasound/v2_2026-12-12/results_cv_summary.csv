@@ -1,0 +1,13 @@
+train_source,setting,arch,test,mean,std,min,max
+pcosgen,ours,efficientnet_b0,external: borna,0.635,0.106,0.537,0.813
+pcosgen,ours,efficientnet_b0,internal (held-out fold),0.901,0.074,0.786,0.971
+pcosgen,ours,resnet50,external: borna,0.502,0.078,0.431,0.634
+pcosgen,ours,resnet50,internal (held-out fold),0.907,0.052,0.827,0.969
+pcosgen,ours,vit_small_patch16_224,external: borna,0.731,0.051,0.653,0.773
+pcosgen,ours,vit_small_patch16_224,internal (held-out fold),0.962,0.025,0.926,0.99
+pcosgen,usual,efficientnet_b0,external: borna,0.683,0.118,0.551,0.861
+pcosgen,usual,efficientnet_b0,internal (held-out fold),0.992,0.002,0.991,0.994
+pcosgen,usual,resnet50,external: borna,0.572,0.208,0.287,0.849
+pcosgen,usual,resnet50,internal (held-out fold),0.993,0.003,0.989,0.996
+pcosgen,usual,vit_small_patch16_224,external: borna,0.743,0.157,0.464,0.828
+pcosgen,usual,vit_small_patch16_224,internal (held-out fold),0.994,0.002,0.991,0.997

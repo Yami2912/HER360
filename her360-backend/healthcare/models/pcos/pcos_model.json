@@ -1,0 +1,61 @@
+{
+  "model_version": "pcos_lr_6q_v2",
+  "features": [
+    "age",
+    "irregular_cycles",
+    "weight_gain",
+    "excess_hair_growth",
+    "skin_darkening",
+    "pimples"
+  ],
+  "fill_values": [
+    31.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "mean": [
+    31.430683918669132,
+    0.27726432532347506,
+    0.37707948243992606,
+    0.2735674676524954,
+    0.3068391866913124,
+    0.4898336414048059
+  ],
+  "scale": [
+    5.406002456869452,
+    0.44764809753465196,
+    0.4846550797864019,
+    0.4457895336307216,
+    0.46118206838723286,
+    0.4998966344684808
+  ],
+  "coef": [
+    -0.3863261271713739,
+    0.607238289916691,
+    0.5820156116932027,
+    0.6361939565449933,
+    0.6703685420586984,
+    0.48499514934992716
+  ],
+  "intercept": -1.1050310747316756,
+  "threshold_higher": 0.23982318171075576,
+  "threshold_moderate": 0.058683937794339704,
+  "min_age": 20,
+  "out_of_fold_auc": 0.876,
+  "answer_rates": {
+    "irregular_cycles": 0.277,
+    "weight_gain": 0.377,
+    "excess_hair_growth": 0.274,
+    "skin_darkening": 0.307,
+    "pimples": 0.49
+  },
+  "trained_on": "PCOS 541-patient dataset (Kerala hospitals), 6 self-reportable questions",
+  "notes": [
+    "Screening hint only, not a diagnosis.",
+    "Age effect reflects the hospital sample; no one under 20 in the data, so ages under 20 are scored as 20.",
+    "Probabilities come from a sample where 32.7% have PCOS: show the band, never the number."
+  ]
+}

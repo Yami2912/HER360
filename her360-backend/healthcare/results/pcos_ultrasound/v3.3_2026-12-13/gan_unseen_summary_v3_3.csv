@@ -1,0 +1,9 @@
+,,auroc,auroc,sensitivity,sensitivity,specificity,specificity,bal_acc,bal_acc,auroc_pcosgen_test,auroc_pcosgen_test
+,,mean,std,mean,std,mean,std,mean,std,mean,std
+arch,setup,,,,,,,,,,
+efficientnet_b0,G0,0.716,0.247,0.664,0.36,0.658,0.046,0.661,0.192,0.836,0.153
+efficientnet_b0,G1,0.684,0.317,0.693,0.214,0.596,0.312,0.645,0.262,0.917,0.008
+efficientnet_b0,G2,0.774,0.13,0.472,0.335,0.868,0.079,0.67,0.164,0.932,0.008
+vit_small_patch16_224,G0,0.745,0.053,0.723,0.102,0.632,0.095,0.677,0.06,0.953,0.016
+vit_small_patch16_224,G1,0.805,0.047,0.808,0.054,0.64,0.03,0.724,0.014,0.943,0.021
+vit_small_patch16_224,G2,0.747,0.165,0.493,0.225,0.886,0.03,0.689,0.127,0.954,0.02

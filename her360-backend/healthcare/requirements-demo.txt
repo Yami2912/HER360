@@ -1,0 +1,19 @@
+# HER360 Healthcare (Menstrual + PCOS) demo and API.
+# Install:  pip install -r requirements-demo.txt
+# Torch: the plain "pip install torch" works. A smaller CPU-only build:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+fastapi>=0.110
+uvicorn>=0.27
+pydantic>=2.5
+python-multipart>=0.0.9
+sqlalchemy>=2.0
+requests>=2.31
+numpy>=1.26
+pandas>=2.0
+scipy>=1.11
+opencv-python-headless>=4.8
+pillow>=10.0
+torch>=2.2
+# tests only (the team's fertility tests also need: pip install -r requirements.txt pydantic-settings torchvision)
+pytest>=8.0
+httpx>=0.27

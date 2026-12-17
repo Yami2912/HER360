@@ -1,0 +1,84 @@
+Successfully ran in 1401.4s
+Accelerator
+GPU T4 x2
+
+Environment
+[Latest Container Image](https://gcr.io/kaggle-gpu-images/python)
+
+Output
+522.01 MB
+
+Time
+#
+Log Message
+7.0s	1	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+7.0s	2	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+7.0s	3	0.00s - to python to disable frozen modules.
+7.0s	4	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+7.6s	5	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+7.6s	6	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+7.6s	7	0.00s - to python to disable frozen modules.
+7.6s	8	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+38.1s	9	ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+38.1s	10	ydata-profiling 4.18.4 requires imagehash==4.3.2, but you have imagehash 5.0.3 which is incompatible.
+38.3s	11	ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+38.3s	12	ydata-profiling 4.18.4 requires imagehash==4.3.2, but you have imagehash 5.0.3 which is incompatible.
+38.3s	13	
+38.3s	14	ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+38.3s	15	ydata-profiling 4.18.4 requires imagehash==4.3.2, but you have imagehash 5.0.3 which is incompatible.
+47.5s	16	Device: cuda Tesla T4
+47.5s	17	Working folder: /kaggle/working/HER360/ultrasound
+375.3s	18	pcosgen: copied from attached input /kaggle/input/notebooks/gayatriparelkar789/v3-3-1b-gan-hospital-scans-pcos-her360/HER360/ultrasound/data/raw/pcosgen | 4668 images
+398.7s	19	borna: copied from attached input /kaggle/input/notebooks/gayatriparelkar789/v3-3-1b-gan-hospital-scans-pcos-her360/HER360/ultrasound/data/raw/borna | 301 images
+398.8s	20	v2 scan groups loaded: 16753 images; usable PCOSGen + Borna images: 396; missing on disk: 0
+614.7s	21	New images readable: 6876 (unreadable skipped: 0)
+614.7s	22	label                             no label  normal
+614.7s	23	source         cls                                
+614.7s	24	kaggle_ovarian complex_cyst           1368       0
+614.7s	25	               dominant_follicle      1296       0
+614.7s	26	               healthy                   0    1464
+614.7s	27	               poly_cyst              1422       0
+614.7s	28	               simple_cyst            1326       0
+615.7s	29	Images to fingerprint: 11845 (reference 4969, new 6876)
+805.5s	30	Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+805.5s	31	
+805.5s	32	Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+950.4s	33	Fingerprints for 11845 images (7152 distinct pixel contents) in 335 s
+950.4s	34	Matching functions ready: {'ham_candidate': 8, 'top_k': 10, 'min_central_inliers': 25, 'central_margin': 0.15, 'orb_features': 1000, 'orb_size': 320}
+959.4s	35	38024 candidate pairs (38024 to check; roughly 25 min per 70,000 on 4 CPU cores)...
+1185.9s	36	  checked 20000/38024 (4 min)
+1387.3s	37	  checked 38024/38024 (7 min)
+1387.3s	38	17718 confirmed copy pairs; grouping done in 7 min
+1388.0s	39	==== SUMMARY: files -> real scans -> NEW scans (not in PCOSGen or Borna) ====
+1388.0s	40	       dataset            folder  files  distinct_images  real_scans  scans_in_pcosgen  scans_in_kaggle_pcos_archive  scans_in_borna  NEW_scans
+1388.0s	41	kaggle_ovarian      complex_cyst   1368              456         205                 0                             0               0        205
+1388.0s	42	kaggle_ovarian dominant_follicle   1296              426         141                 0                             0             141          0
+1388.0s	43	kaggle_ovarian           healthy   1464              488           1                 1                             1               0          0
+1388.0s	44	kaggle_ovarian         poly_cyst   1422              474           3                 3                             3               0          0
+1388.0s	45	kaggle_ovarian       simple_cyst   1326              440         205                 0                             0               0        205
+1388.0s	46	kaggle_ovarian               ALL   6876             2284         555                 4                             4             141        410
+1388.0s	47	
+1388.0s	48	Scans found in BOTH new datasets: 0
+1388.0s	49	
+1388.0s	50	==== Same scan, two labels: new dataset's folder (rows) vs PCOSGen expert label (columns), counted in scans ====
+1388.0s	51	pcosgen_label             PCO visible  abnormal, other
+1388.0s	52	source         cls                                    
+1388.0s	53	kaggle_ovarian healthy              0                1
+1388.0s	54	               poly_cyst            3                0
+1388.0s	55	
+1388.0s	56	New scans by dataset and folder:
+1388.0s	57	source          cls         
+1388.0s	58	kaggle_ovarian  complex_cyst    205
+1388.0s	59	                simple_cyst     205
+1391.0s	60	Saved: /kaggle/working/HER360/ultrasound/results/results_bundle_v4.zip
+1396.5s	61	/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+1396.5s	62	  cells[i][c] = re.sub('\\\\\|', '|', cell)
+1396.6s	63	/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+1396.6s	64	  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+1397.4s	65	[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+1397.5s	66	[NbConvertApp] Writing 1874390 bytes to __notebook__.ipynb
+1400.1s	67	[NbConvertApp] Converting notebook __notebook__.ipynb to html
+1400.8s	68	[NbConvertApp] Support files will be in __results___files/
+1400.8s	69	[NbConvertApp] Making directory __results___files
+1400.8s	70	[NbConvertApp] Making directory __results___files
+1400.8s	71	[NbConvertApp] Writing 526659 bytes to __results__.html

@@ -1,0 +1,10 @@
+run,real_after_copies,synthetic
+G0 vit_small_patch16_224 seed 42,198,0
+G0 vit_small_patch16_224 seed 7,198,0
+G0 vit_small_patch16_224 seed 2024,198,0
+G1 vit_small_patch16_224 seed 42,198,200
+G1 vit_small_patch16_224 seed 7,198,200
+G1 vit_small_patch16_224 seed 2024,198,200
+G2 vit_small_patch16_224 seed 42,198,800
+G2 vit_small_patch16_224 seed 7,198,800
+G2 vit_small_patch16_224 seed 2024,198,800

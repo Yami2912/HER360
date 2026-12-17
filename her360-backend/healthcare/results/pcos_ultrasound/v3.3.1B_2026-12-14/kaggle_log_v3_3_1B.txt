@@ -1,0 +1,137 @@
+Successfully ran in 4735.8s
+Accelerator
+GPU T4 x2
+
+Environment
+[Latest Container Image](https://gcr.io/kaggle-gpu-images/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf)
+
+Output
+361.14 MB
+
+Time
+#
+Log Message
+11.0s	1	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+11.0s	2	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+11.0s	3	0.00s - to python to disable frozen modules.
+11.0s	4	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+11.7s	5	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+11.7s	6	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+11.7s	7	0.00s - to python to disable frozen modules.
+11.7s	8	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+46.4s	9	ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+46.4s	10	ydata-profiling 4.18.4 requires imagehash==4.3.2, but you have imagehash 5.0.3 which is incompatible.
+46.6s	11	ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+46.6s	12	ydata-profiling 4.18.4 requires imagehash==4.3.2, but you have imagehash 5.0.3 which is incompatible.
+46.6s	13	
+46.6s	14	ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+46.6s	15	ydata-profiling 4.18.4 requires imagehash==4.3.2, but you have imagehash 5.0.3 which is incompatible.
+63.0s	16	Device: cuda Tesla T4
+63.0s	17	Working folder: /kaggle/working/HER360/ultrasound
+85.7s	18	Zenodo 14592001 | PCOSGen-train dataset | licence: cc-by-4.0
+85.7s	19	  downloading updated train dataset.zip 72.3 MB
+94.9s	20	Zenodo 14591782 | PCOSGen-test dataset | licence: cc-by-4.0
+94.9s	21	  downloading updated test dataset.zip 20.6 MB
+129.5s	22	Cloning into '/kaggle/working/HER360/ultrasound/data/raw/borna'...
+129.7s	23	Cloning into '/kaggle/working/HER360/ultrasound/data/raw/borna'...
+129.7s	24	
+129.7s	25	Cloning into '/kaggle/working/HER360/ultrasound/data/raw/borna'...
+132.7s	26	v2 scan groups loaded: 16753 images; usable PCOSGen + Borna images: 396; missing on disk: 0
+132.7s	27	Borna: 151 scans (PCOS 113, normal 38), 5 parts of about 30
+132.7s	28	PCOSGen (one image per scan, v2 split): {'train': 171, 'val': 37, 'test': 37}
+132.7s	29	  part 1: test 31 scans (PCOS 23) | other parts 120
+132.7s	30	  part 2: test 30 scans (PCOS 22) | other parts 121
+132.7s	31	  part 3: test 30 scans (PCOS 22) | other parts 121
+132.7s	32	  part 4: test 30 scans (PCOS 23) | other parts 121
+132.7s	33	  part 5: test 30 scans (PCOS 23) | other parts 121
+133.7s	34	Helpers ready
+136.8s	35	GAN helpers ready
+137.0s	36	---- half 1: train 227 (Borna 56), validation 56 (Borna 19), test 76 Borna scans ----
+147.3s	37	[B1] GAN training scans: 227 (PCOS 114, normal 113); real variety: normal 68.0, PCOS 64.6
+417.6s	38	[B1] step   2000: FID  223.0 | variety normal  49.1 PCOS  45.3 | loss D 1.54 G 0.34 ms 1.68 (4.5 min)
+690.1s	39	[B1] step   4000: FID  173.5 | variety normal  65.1 PCOS  55.7 | loss D 1.17 G 1.35 ms 1.83 (9.0 min)
+961.9s	40	[B1] step   6000: FID  152.4 | variety normal  76.1 PCOS  65.8 | loss D 1.17 G 0.72 ms 1.73 (13.6 min)
+1233.6s	41	[B1] step   8000: FID  135.6 | variety normal  72.4 PCOS  62.7 | loss D 0.99 G 1.00 ms 1.77 (18.1 min)
+1505.9s	42	[B1] step  10000: FID  122.1 | variety normal  72.9 PCOS  66.9 | loss D 1.10 G 0.89 ms 1.81 (22.6 min)
+1777.4s	43	[B1] step  12000: FID  124.9 | variety normal  74.6 PCOS  68.3 | loss D 1.02 G 0.49 ms 1.85 (27.2 min)
+2048.7s	44	[B1] step  14000: FID  116.6 | variety normal  73.1 PCOS  65.7 | loss D 0.54 G 1.18 ms 2.09 (31.7 min)
+2320.1s	45	[B1] step  15999: FID  110.5 | variety normal  74.4 PCOS  65.5 | loss D 0.76 G 1.83 ms 1.99 (36.2 min)
+2320.1s	46	[B1] GAN trained: 16000 steps in 36.2 min; kept step 15999 (FID 110.5)
+2364.0s	47	==== GAN checks [B1] ====
+2364.0s	48	  fid_real_heldout_vs_real_train         80.516
+2364.0s	49	  fid_synthetic_vs_real_train            106.644
+2364.0s	50	  fid_synthetic_vs_real_heldout          134.413
+2364.0s	51	  variety_real_normal                    68.015
+2364.0s	52	  variety_real_pcos                      64.551
+2364.0s	53	  variety_synthetic_normal               74.541
+2364.0s	54	  variety_synthetic_pcos                 64.454
+2364.0s	55	  nn_similarity_heldout_median           0.862
+2364.0s	56	  nn_similarity_synthetic_median         0.820
+2364.0s	57	  near_copy_limit                        0.946
+2364.0s	58	  rejected_normal                        0
+2364.0s	59	  rejected_pcos                          0
+2364.0s	60	  kept_normal                            200
+2364.0s	61	  kept_pcos                              200
+2364.0s	62	Reading: synthetic FID near the real-vs-real FID and synthetic variety near real variety = realistic and varied.
+2367.1s	63	Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2367.1s	64	
+2367.1s	65	Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2394.1s	66	Label fidelity: {'label_fidelity_auroc': np.float64(0.974), 'synthetic_pcos_called_pcos': 0.95, 'synthetic_normal_called_normal': 0.83}
+2394.1s	67	H0 half 1 done (27 s)
+2436.1s	68	H1 half 1 done (42 s)
+2436.1s	69	---- half 2: train 228 (Borna 57), validation 56 (Borna 19), test 75 Borna scans ----
+2437.7s	70	[B2] GAN training scans: 228 (PCOS 115, normal 113); real variety: normal 68.8, PCOS 64.2
+2709.8s	71	[B2] step   2000: FID  260.4 | variety normal  49.6 PCOS  46.1 | loss D 1.44 G 0.45 ms 1.86 (4.5 min)
+2981.6s	72	[B2] step   4000: FID  166.8 | variety normal  63.2 PCOS  54.9 | loss D 1.10 G 0.96 ms 1.90 (9.1 min)
+3253.3s	73	[B2] step   6000: FID  135.3 | variety normal  72.0 PCOS  59.1 | loss D 0.89 G 0.53 ms 1.74 (13.6 min)
+3524.8s	74	[B2] step   8000: FID  125.4 | variety normal  80.2 PCOS  67.5 | loss D 0.95 G 1.05 ms 1.86 (18.1 min)
+3796.4s	75	[B2] step  10000: FID  114.2 | variety normal  77.1 PCOS  66.3 | loss D 1.03 G 1.19 ms 1.78 (22.6 min)
+4068.0s	76	[B2] step  12000: FID  116.0 | variety normal  75.1 PCOS  64.4 | loss D 0.88 G 0.08 ms 1.75 (27.2 min)
+4339.2s	77	[B2] step  14000: FID  114.8 | variety normal  73.8 PCOS  63.8 | loss D 0.55 G 1.54 ms 2.07 (31.7 min)
+4610.0s	78	[B2] step  15999: FID  105.5 | variety normal  78.0 PCOS  65.6 | loss D 0.78 G 1.82 ms 1.80 (36.2 min)
+4610.0s	79	[B2] GAN trained: 16000 steps in 36.2 min; kept step 15999 (FID 105.5)
+4651.0s	80	==== GAN checks [B2] ====
+4651.0s	81	  fid_real_heldout_vs_real_train         79.584
+4651.0s	82	  fid_synthetic_vs_real_train            99.782
+4651.0s	83	  fid_synthetic_vs_real_heldout          127.023
+4651.0s	84	  variety_real_normal                    68.754
+4651.0s	85	  variety_real_pcos                      64.200
+4651.0s	86	  variety_synthetic_normal               76.837
+4651.0s	87	  variety_synthetic_pcos                 66.622
+4651.0s	88	  nn_similarity_heldout_median           0.862
+4651.0s	89	  nn_similarity_synthetic_median         0.818
+4651.0s	90	  near_copy_limit                        0.946
+4651.0s	91	  rejected_normal                        0
+4651.0s	92	  rejected_pcos                          0
+4651.0s	93	  kept_normal                            200
+4651.0s	94	  kept_pcos                              200
+4651.0s	95	Reading: synthetic FID near the real-vs-real FID and synthetic variety near real variety = realistic and varied.
+4677.6s	96	Label fidelity: {'label_fidelity_auroc': np.float64(0.989), 'synthetic_pcos_called_pcos': 0.89, 'synthetic_normal_called_normal': 0.975}
+4677.6s	97	H0 half 2 done (24 s)
+4719.1s	98	H1 half 2 done (41 s)
+4721.4s	99	==== SUMMARY B: ViT-small, Borna 2-part cross-fitted (n = 151); H0 no synthetic, H1 +100/class from a GAN that saw half of Borna ====
+4721.4s	100	                 arch setup     n  auroc  ci_low  ci_high  sensitivity  specificity  bal_acc  accuracy    tp  fn   fp   tn
+4721.4s	101	vit_small_patch16_224    H0 151.0  0.942   0.892    0.979        0.982        0.684    0.833     0.907 111.0 2.0 12.0 26.0
+4721.4s	102	vit_small_patch16_224    H1 151.0  0.907   0.823    0.975        0.991        0.684    0.838     0.914 112.0 1.0 12.0 26.0
+4721.4s	103	Done in 76 min
+4721.6s	104	==== Training images per run (real after equal copies + synthetic) ====
+4721.6s	105	      run  real_after_copies  synthetic
+4721.6s	106	H0 half 1                228          0
+4721.6s	107	H1 half 1                228        200
+4721.6s	108	H0 half 2                230          0
+4721.6s	109	H1 half 2                230        200
+4724.3s	110	Saved: /kaggle/working/HER360/ultrasound/results/results_bundle_v3_3_1B.zip
+4730.7s	111	/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+4730.7s	112	  cells[i][c] = re.sub('\\\\\|', '|', cell)
+4730.9s	113	/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+4730.9s	114	  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+4731.8s	115	[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+4731.9s	116	[NbConvertApp] Writing 2348014 bytes to __notebook__.ipynb
+4734.4s	117	[NbConvertApp] Converting notebook __notebook__.ipynb to html
+4735.2s	118	[NbConvertApp] Support files will be in __results___files/
+4735.2s	119	[NbConvertApp] Making directory __results___files
+4735.2s	120	[NbConvertApp] Making directory __results___files
+4735.2s	121	[NbConvertApp] Making directory __results___files
+4735.2s	122	[NbConvertApp] Making directory __results___files
+4735.2s	123	[NbConvertApp] Making directory __results___files
+4735.2s	124	[NbConvertApp] Writing 604283 bytes to __results__.html

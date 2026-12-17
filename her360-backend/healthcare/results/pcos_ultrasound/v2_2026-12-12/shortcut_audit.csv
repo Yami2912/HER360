@@ -1,0 +1,19 @@
+stage,test,n,auroc
+before,properties -> PCOS label (pcosgen),2228,0.9911430112178244
+before,properties -> PCOS label (kaggle),11784,1.0
+before,properties -> PCOS label (borna),157,0.9114802354920101
+before,properties -> which dataset (pcosgen vs kaggle),16452,0.8769478450585256
+before,properties -> which dataset (pcosgen vs borna),4969,1.0
+before,properties -> which dataset (kaggle vs borna),12085,1.0
+after (usual preprocessing),what the model sees -> PCOS label (pcosgen),245,0.8691352973267867
+after (usual preprocessing),what the model sees -> PCOS label (kaggle),297,
+after (usual preprocessing),what the model sees -> PCOS label (borna),151,0.8612016767582673
+after (usual preprocessing),what the model sees -> which dataset (pcosgen vs kaggle),857,0.2572751322751323
+after (usual preprocessing),what the model sees -> which dataset (pcosgen vs borna),852,0.9918970156555773
+after (usual preprocessing),what the model sees -> which dataset (kaggle vs borna),589,0.9948341866150086
+after (ours preprocessing),what the model sees -> PCOS label (pcosgen),245,0.881001091107474
+after (ours preprocessing),what the model sees -> PCOS label (kaggle),297,
+after (ours preprocessing),what the model sees -> PCOS label (borna),151,0.9076618537494179
+after (ours preprocessing),what the model sees -> which dataset (pcosgen vs kaggle),857,0.22614237614237614
+after (ours preprocessing),what the model sees -> which dataset (pcosgen vs borna),852,0.9609344422700588
+after (ours preprocessing),what the model sees -> which dataset (kaggle vs borna),589,0.9642774779761082
