@@ -1,0 +1,184 @@
+Logs
+
+Download Logs
+Successfully ran in 1843.2s
+Accelerator
+GPU T4 x2
+
+Environment
+Latest Container Image
+
+Output
+217.15 MB
+
+Time
+#
+Log Message
+6.6s	1	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+6.6s	2	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+6.6s	3	0.00s - to python to disable frozen modules.
+6.6s	4	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+7.1s	5	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+7.1s	6	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+7.1s	7	0.00s - to python to disable frozen modules.
+7.1s	8	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+36.5s	9	ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+36.5s	10	ydata-profiling 4.18.4 requires imagehash==4.3.2, but you have imagehash 5.0.3 which is incompatible.
+36.7s	11	ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+36.7s	12	ydata-profiling 4.18.4 requires imagehash==4.3.2, but you have imagehash 5.0.3 which is incompatible.
+36.7s	13	
+36.7s	14	ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+36.7s	15	ydata-profiling 4.18.4 requires imagehash==4.3.2, but you have imagehash 5.0.3 which is incompatible.
+45.6s	16	Device: cuda Tesla T4
+45.6s	17	Working folder: /kaggle/working/HER360/ultrasound
+395.2s	18	pcosgen: copied from attached input /kaggle/input/notebooks/gayatriparelkar789/v3-3-1b-gan-hospital-scans-pcos-her360/HER360/ultrasound/data/raw/pcosgen | 4668 images
+420.0s	19	borna: copied from attached input /kaggle/input/notebooks/gayatriparelkar789/v3-3-1b-gan-hospital-scans-pcos-her360/HER360/ultrasound/data/raw/borna | 301 images
+420.1s	20	v2 scan groups loaded: 16753 images; usable PCOSGen + Borna images: 396; missing on disk: 0
+420.2s	21	Borna: 151 scans (PCOS 113, normal 38), 5 parts of about 30
+420.2s	22	PCOSGen (one image per scan, v2 split): {'train': 171, 'val': 37, 'test': 37}
+420.2s	23	  part 1: test 31 scans (PCOS 23) | other parts 120
+420.2s	24	  part 2: test 30 scans (PCOS 22) | other parts 121
+420.2s	25	  part 3: test 30 scans (PCOS 22) | other parts 121
+420.2s	26	  part 4: test 30 scans (PCOS 23) | other parts 121
+420.2s	27	  part 5: test 30 scans (PCOS 23) | other parts 121
+420.7s	28	Helpers ready
+422.6s	29	Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+422.6s	30	
+422.6s	31	Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+427.5s	32	
+427.5s	33	=== VGG16: 14.7 M parameters with our head ===
+429.2s	34	  original VGG16 with its dense layers: 138.4 M; removed 123.6 M
+429.2s	35	  block5                   7.08 M
+429.2s	36	  block4                   5.90 M
+429.2s	37	  block3                   1.48 M
+429.2s	38	  blocks1-2                0.26 M
+429.2s	39	  new head                0.001 M
+431.2s	40	
+431.2s	41	=== ResNet-50: 23.5 M parameters with our head ===
+431.2s	42	  layer4                  14.96 M
+431.2s	43	  layer3                   7.10 M
+431.2s	44	  layer2                   1.22 M
+431.2s	45	  layer1+stem              0.23 M
+431.2s	46	  new head                0.002 M
+431.9s	47	
+431.9s	48	=== EfficientNet-B0: 4.0 M parameters with our head ===
+431.9s	49	  conv_head+stage7         1.13 M
+431.9s	50	  stage6                   2.03 M
+431.9s	51	  stage5                   0.54 M
+431.9s	52	  stage4                   0.24 M
+431.9s	53	  stages1-3+stem           0.07 M
+431.9s	54	  new head                0.001 M
+433.8s	55	
+433.8s	56	=== ViT-small: 21.7 M parameters with our head ===
+433.8s	57	  norm+blocks10-12         5.32 M
+433.8s	58	  blocks7-9                5.32 M
+433.8s	59	  blocks4-6                5.32 M
+433.8s	60	  blocks1-3+embed          5.62 M
+433.8s	61	  new head                0.000 M
+433.8s	62	
+433.8s	63	Trainable parameters per strategy (S3 grows from S0 to all; S4 = all with smaller rates lower down):
+433.8s	64	strategy            S0      S1      S2      S5
+433.8s	65	model                                         
+433.8s	66	EfficientNet-B0  0.001   1.131   3.157   4.009
+433.8s	67	ResNet-50        0.002  14.967  22.065  23.510
+433.8s	68	VGG16            0.001   7.080  12.980  14.715
+433.8s	69	ViT-small        0.000   5.325  10.648  21.666
+433.9s	70	D2 pool: 248 images of 171 training scans (PCOS 141, normal 107); no scan shared with validation/test
+433.9s	71	  images per scan: {'min': 1.0, '50%': 1.0, 'max': 10.0}
+433.9s	72	Fine-tuning helpers ready
+479.0s	73	A VGG16            S0: val 0.878 (best epoch 27/30) | internal 0.884 | Borna 0.648 (45 s)
+504.6s	74	A VGG16            S1: val 0.952 (best epoch 17/17) | internal 0.943 | Borna 0.789 (26 s)
+534.2s	75	A VGG16            S2: val 0.952 (best epoch 9/17) | internal 0.955 | Borna 0.766 (30 s)
+573.6s	76	A VGG16            S3: val 0.943 (best epoch 18/20) | internal 0.964 | Borna 0.665 (39 s)
+619.1s	77	A VGG16            S4: val 0.970 (best epoch 10/18) | internal 0.970 | Borna 0.650 (45 s)
+661.2s	78	A VGG16            S5: val 0.958 (best epoch 9/17) | internal 0.985 | Borna 0.807 (42 s)
+680.5s	79	A ResNet-50        S0: val 0.890 (best epoch 9/17) | internal 0.872 | Borna 0.687 (19 s)
+693.7s	80	A ResNet-50        S1: val 0.923 (best epoch 2/10) | internal 0.857 | Borna 0.552 (13 s)
+709.4s	81	A ResNet-50        S2: val 0.982 (best epoch 3/11) | internal 0.860 | Borna 0.689 (16 s)
+737.7s	82	A ResNet-50        S3: val 0.979 (best epoch 12/20) | internal 0.917 | Borna 0.782 (28 s)
+768.9s	83	A ResNet-50        S4: val 0.920 (best epoch 11/19) | internal 0.857 | Borna 0.520 (31 s)
+801.7s	84	A ResNet-50        S5: val 0.929 (best epoch 12/20) | internal 0.875 | Borna 0.633 (33 s)
+821.0s	85	A EfficientNet-B0  S0: val 0.914 (best epoch 8/16) | internal 0.881 | Borna 0.504 (19 s)
+844.3s	86	A EfficientNet-B0  S1: val 0.985 (best epoch 16/23) | internal 0.926 | Borna 0.686 (23 s)
+861.7s	87	A EfficientNet-B0  S2: val 0.973 (best epoch 16/16) | internal 0.982 | Borna 0.551 (17 s)
+890.7s	88	A EfficientNet-B0  S3: val 0.991 (best epoch 16/24) | internal 0.914 | Borna 0.837 (29 s)
+904.2s	89	A EfficientNet-B0  S4: val 0.949 (best epoch 1/9) | internal 0.818 | Borna 0.796 (13 s)
+917.5s	90	A EfficientNet-B0  S5: val 0.952 (best epoch 1/9) | internal 0.810 | Borna 0.777 (13 s)
+932.2s	91	A ViT-small        S0: val 0.893 (best epoch 5/13) | internal 0.887 | Borna 0.566 (15 s)
+952.2s	92	A ViT-small        S1: val 0.943 (best epoch 10/18) | internal 0.932 | Borna 0.750 (20 s)
+975.7s	93	A ViT-small        S2: val 0.958 (best epoch 12/20) | internal 0.949 | Borna 0.767 (23 s)
+997.0s	94	A ViT-small        S3: val 0.935 (best epoch 9/17) | internal 0.940 | Borna 0.724 (21 s)
+1019.0s	95	A ViT-small        S4: val 0.949 (best epoch 7/15) | internal 0.958 | Borna 0.618 (22 s)
+1045.7s	96	A ViT-small        S5: val 0.967 (best epoch 11/19) | internal 0.970 | Borna 0.823 (27 s)
+1045.7s	97	
+1045.7s	98	==== STAGE A: strategy comparison (D1 data; val = PCOSGen validation, internal = PCOSGen test n=37, Borna = unseen n=151) ====
+1045.7s	99	           arch strategy data  val_auroc  best_epoch  internal_auroc  borna_auroc  borna_sensitivity  borna_specificity  borna_bal_acc
+1045.7s	100	          VGG16       S0   D1      0.878          27           0.884        0.648              0.708              0.605          0.657
+1045.7s	101	          VGG16       S1   D1      0.952          17           0.943        0.789              0.788              0.711          0.749
+1045.7s	102	          VGG16       S2   D1      0.952           9           0.955        0.766              0.673              0.684          0.678
+1045.7s	103	          VGG16       S3   D1      0.943          18           0.964        0.665              0.637              0.605          0.621
+1045.7s	104	          VGG16       S4   D1      0.970          10           0.970        0.650              0.646              0.605          0.626
+1045.7s	105	          VGG16       S5   D1      0.958           9           0.985        0.807              0.867              0.579          0.723
+1045.7s	106	      ResNet-50       S0   D1      0.890           9           0.872        0.687              0.779              0.474          0.626
+1045.7s	107	      ResNet-50       S1   D1      0.923           2           0.857        0.552              0.690              0.447          0.569
+1045.7s	108	      ResNet-50       S2   D1      0.982           3           0.860        0.689              0.832              0.368          0.600
+1045.7s	109	      ResNet-50       S3   D1      0.979          12           0.917        0.782              0.549              0.842          0.695
+1045.7s	110	      ResNet-50       S4   D1      0.920          11           0.857        0.520              0.460              0.526          0.493
+1045.7s	111	      ResNet-50       S5   D1      0.929          12           0.875        0.633              0.071              0.921          0.496
+1045.7s	112	EfficientNet-B0       S0   D1      0.914           8           0.881        0.504              0.823              0.211          0.517
+1045.7s	113	EfficientNet-B0       S1   D1      0.985          16           0.926        0.686              0.903              0.289          0.596
+1045.7s	114	EfficientNet-B0       S2   D1      0.973          16           0.982        0.551              0.841              0.263          0.552
+1045.7s	115	EfficientNet-B0       S3   D1      0.991          16           0.914        0.837              0.796              0.605          0.701
+1045.7s	116	EfficientNet-B0       S4   D1      0.949           1           0.818        0.796              0.496              0.921          0.708
+1045.7s	117	EfficientNet-B0       S5   D1      0.952           1           0.810        0.777              0.319              0.947          0.633
+1045.7s	118	      ViT-small       S0   D1      0.893           5           0.887        0.566              0.301              0.842          0.571
+1045.7s	119	      ViT-small       S1   D1      0.943          10           0.932        0.750              0.549              0.868          0.709
+1045.7s	120	      ViT-small       S2   D1      0.958          12           0.949        0.767              0.327              0.947          0.637
+1045.7s	121	      ViT-small       S3   D1      0.935           9           0.940        0.724              0.265              0.921          0.593
+1045.7s	122	      ViT-small       S4   D1      0.949           7           0.958        0.618              0.204              0.921          0.562
+1045.7s	123	      ViT-small       S5   D1      0.967          11           0.970        0.823              0.708              0.816          0.762
+1045.7s	124	Stage A done in 10 min
+1047.5s	125	Best strategy per model (by validation AUROC): {'VGG16': 'S4', 'ResNet-50': 'S2', 'EfficientNet-B0': 'S3', 'ViT-small': 'S5'}
+1083.7s	126	B VGG16            S4 D2: 248 images/epoch | val 0.946 | internal 0.890 | Borna 0.901 (36 s)
+1279.1s	127	B VGG16            S4 D3: 2000 images/epoch | val 0.926 | internal 0.949 | Borna 0.911 (195 s)
+1295.4s	128	B ResNet-50        S2 D2: 248 images/epoch | val 0.973 | internal 0.833 | Borna 0.555 (16 s)
+1439.1s	129	B ResNet-50        S2 D3: 2000 images/epoch | val 1.000 | internal 0.967 | Borna 0.795 (144 s)
+1473.4s	130	B EfficientNet-B0  S3 D2: 248 images/epoch | val 0.979 | internal 0.946 | Borna 0.816 (34 s)
+1640.4s	131	B EfficientNet-B0  S3 D3: 2000 images/epoch | val 0.988 | internal 0.952 | Borna 0.757 (167 s)
+1673.8s	132	B ViT-small        S5 D2: 248 images/epoch | val 0.994 | internal 0.952 | Borna 0.721 (33 s)
+1832.8s	133	B ViT-small        S5 D3: 2000 images/epoch | val 0.973 | internal 0.967 | Borna 0.782 (159 s)
+1832.8s	134	
+1832.8s	135	==== STAGE B: data versions (best strategy per model) ====
+1832.8s	136	           arch strategy data  val_auroc  best_epoch  internal_auroc  borna_auroc  borna_sensitivity  borna_specificity  borna_bal_acc
+1832.8s	137	          VGG16       S4   D1      0.970          10           0.970        0.650              0.646              0.605          0.626
+1832.8s	138	          VGG16       S4   D2      0.946           4           0.890        0.901              0.920              0.737          0.829
+1832.8s	139	          VGG16       S4   D3      0.926           1           0.949        0.911              0.947              0.658          0.802
+1832.8s	140	      ResNet-50       S2   D1      0.982           3           0.860        0.689              0.832              0.368          0.600
+1832.8s	141	      ResNet-50       S2   D2      0.973           2           0.833        0.555              0.681              0.395          0.538
+1832.8s	142	      ResNet-50       S2   D3      1.000           5           0.967        0.795              0.628              0.789          0.709
+1832.8s	143	EfficientNet-B0       S3   D1      0.991          16           0.914        0.837              0.796              0.605          0.701
+1832.8s	144	EfficientNet-B0       S3   D2      0.979          19           0.946        0.816              0.947              0.342          0.645
+1832.8s	145	EfficientNet-B0       S3   D3      0.988          10           0.952        0.757              0.894              0.421          0.657
+1832.8s	146	      ViT-small       S5   D1      0.967          11           0.970        0.823              0.708              0.816          0.762
+1832.8s	147	      ViT-small       S5   D2      0.994          13           0.952        0.721              0.566              0.763          0.665
+1832.8s	148	      ViT-small       S5   D3      0.973           5           0.967        0.782              0.903              0.447          0.675
+1832.8s	149	Stage B done in 13 min
+1832.8s	150	
+1832.8s	151	Earlier results to compare with (same data and test):
+1832.8s	152	           arch                                previous_borna_auroc
+1832.8s	153	EfficientNet-B0                    0.716 ± 0.247 (v3.2 U2, 3 seeds)
+1832.8s	154	      ResNet-50                    0.421 ± 0.061 (v3.2 U2, 3 seeds)
+1832.8s	155	      ViT-small 0.746 ± 0.073 (v3.2 U2); 0.776 ± 0.025 (v3.3.1A G0)
+1832.8s	156	          VGG16                                      not run before
+1832.9s	157	Saved: /kaggle/working/HER360/ultrasound/results/results_bundle_v5.zip
+1838.5s	158	/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+1838.5s	159	  cells[i][c] = re.sub('\\\\\|', '|', cell)
+1838.7s	160	/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+1838.7s	161	  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+1839.4s	162	[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+1839.5s	163	[NbConvertApp] Writing 451244 bytes to __notebook__.ipynb
+1842.0s	164	[NbConvertApp] Converting notebook __notebook__.ipynb to html
+1842.7s	165	[NbConvertApp] Support files will be in __results___files/
+1842.7s	166	[NbConvertApp] Making directory __results___files
+1842.7s	167	[NbConvertApp] Making directory __results___files
+1842.7s	168	[NbConvertApp] Writing 664138 bytes to __results__.html

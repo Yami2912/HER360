@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HER360 · Healthcare demo (Menstrual + PCOS)</title>
+<style>
+  :root { --ink:#1f2430; --muted:#6b7280; --line:#e5e7eb; --bg:#faf7fb; --card:#fff; --accent:#8e3b8e; --accent2:#c2569b;
+          --good:#1f7a4d; --bad:#b42318; --warn:#a15c07; --soft:#f3e8f3; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  header { background:linear-gradient(90deg,var(--accent),var(--accent2)); color:#fff; padding:14px 22px; display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+  header h1 { font-size:20px; margin:0; font-weight:600; }
+  header .who { margin-left:auto; display:flex; gap:8px; align-items:center; }
+  header select, header button { font-size:14px; }
+  nav { display:flex; gap:4px; padding:8px 16px 0; background:#fff; border-bottom:1px solid var(--line); overflow-x:auto; }
+  nav button { border:0; background:none; padding:10px 14px; cursor:pointer; font-size:14px; color:var(--muted); border-bottom:3px solid transparent; white-space:nowrap; }
+  nav button.on { color:var(--accent); border-bottom-color:var(--accent); font-weight:600; }
+  main { max-width:1100px; margin:0 auto; padding:18px; }
+  section { display:none; } section.on { display:block; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin-bottom:14px; }
+  .card h2 { font-size:17px; margin:0 0 10px; } .card h3 { font-size:15px; margin:14px 0 6px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; }
+  label { display:block; font-size:13px; color:var(--muted); margin:6px 0 2px; }
+  input, select, textarea { width:100%; padding:7px 9px; border:1px solid #d1d5db; border-radius:8px; font-size:14px; background:#fff; }
+  input[type=checkbox] { width:auto; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end; } .row > * { flex:1; min-width:120px; }
+  button.btn { background:var(--accent); color:#fff; border:0; border-radius:8px; padding:8px 14px; cursor:pointer; font-size:14px; }
+  button.btn.ghost { background:#fff; color:var(--accent); border:1px solid var(--accent); }
+  button.btn:disabled { opacity:.5; cursor:default; }
+  .pill { display:inline-block; padding:2px 10px; border-radius:999px; font-size:13px; font-weight:600; }
+  .pill.low, .pill.good { background:#e6f4ec; color:var(--good); } .pill.moderate, .pill.warn { background:#fdf1e1; color:var(--warn); }
+  .pill.higher, .pill.bad { background:#fde8e7; color:var(--bad); } .pill.grey { background:#eef0f3; color:#4b5563; }
+  .big { font-size:22px; font-weight:600; margin:4px 0; }
+  .muted { color:var(--muted); font-size:13px; }
+  ul.items { padding-left:18px; margin:6px 0; } ul.items li { margin:5px 0; }
+  .warn { color:var(--warn); } .bad { color:var(--bad); } .good { color:var(--good); }
+  .warnbox { background:#fff8eb; border:1px solid #f5d9a8; border-radius:8px; padding:8px 10px; margin:8px 0; font-size:13px; }
+  .note { background:var(--soft); border-radius:8px; padding:8px 12px; font-size:13px; margin-top:8px; }
+  .q { display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--line); gap:10px; }
+  .q:last-child { border-bottom:0; } .q .opts { display:flex; gap:4px; flex:0 0 auto; }
+  .q .opts button { border:1px solid #d1d5db; background:#fff; border-radius:6px; padding:4px 10px; cursor:pointer; }
+  .q .opts button.sel { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .samples { display:grid; grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); gap:10px; }
+  .samples div { border:1px solid var(--line); border-radius:8px; padding:6px; text-align:center; cursor:pointer; font-size:12px; background:#fff; }
+  .samples div:hover { border-color:var(--accent); } .samples img { width:100%; height:90px; object-fit:cover; border-radius:6px; background:#000; }
+  table { border-collapse:collapse; width:100%; font-size:13px; } th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); }
+  .trend { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:10px; }
+  .trend .t { border:1px solid var(--line); border-radius:10px; padding:8px 10px; background:#fff; }
+  .trend .t .lab { font-size:13px; font-weight:600; } svg text { font:11px system-ui,sans-serif; fill:#6b7280; }
+  #toast { position:fixed; bottom:18px; left:50%; transform:translateX(-50%); background:#1f2430; color:#fff; padding:8px 14px; border-radius:8px; font-size:13px; display:none; }
+  .disclaimer { font-size:12px; color:var(--muted); text-align:center; padding:12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>HER360 · Healthcare: Menstrual & PCOS</h1>
+  <div class="who">
+    <select id="userSel" title="Choose a profile"></select>
+    <button class="btn ghost" style="background:#fff" onclick="tab('profile')">Profile</button>
+  </div>
+</header>
+<nav id="nav"></nav>
+<main>
+
+<!-- PROFILE -->
+<section id="profile">
+  <div class="grid">
+    <div class="card">
+      <h2>New profile</h2>
+      <label>Name</label><input id="pName" placeholder="e.g. Demo user">
+      <div class="row"><div><label>Age</label><input id="pAge" type="number" min="10" max="60" value="24"></div>
+        <div><label>Age at first period</label><input id="pAfp" type="number" min="8" max="20" value="12"></div></div>
+      <div class="row"><div><label>Goal</label><select id="pGoal"><option value="health">Stay healthy</option><option value="weight_loss">Lose some weight</option><option value="prevent_regain">Avoid regaining weight</option></select></div>
+        <div><label>Food preference</label><select id="pDiet"><option value="vegetarian">Vegetarian</option><option value="eggetarian">Eggetarian</option><option value="non_vegetarian">Non-vegetarian</option><option value="vegan">Vegan</option><option value="jain">Jain</option></select></div></div>
+      <p><button class="btn" onclick="createUser()">Create profile</button></p>
+    </div>
+    <div class="card">
+      <h2>Current profile</h2>
+      <div id="pInfo" class="muted">No profile selected.</div>
+      <h3>Quick demo</h3>
+      <p class="muted">Fill this profile with made-up data: about 7 months of periods, a symptom log, and 8 weeks of a lifestyle log with slowly improving habits.</p>
+      <p class="row" style="gap:8px;flex-wrap:nowrap"><button class="btn ghost" onclick="demoData(false)">Demo: regular cycles</button>
+      <button class="btn ghost" onclick="demoData(true)">Demo: irregular cycles</button></p>
+      <p class="muted">Tip: use a separate profile for each, because demo periods are added to what is already saved.</p>
+      <h3>Diagnosed with PCOS?</h3>
+      <label><input type="checkbox" id="pDiag" onchange="setDiagnosed()"> A doctor has diagnosed me with PCOS (switches on the lifestyle log and trends)</label>
+      <p><button class="btn ghost" onclick="deleteUser()" style="border-color:#b42318;color:#b42318">Delete this profile</button></p>
+    </div>
+  </div>
+</section>
+
+<!-- MENSTRUAL -->
+<section id="menstrual">
+  <div class="grid">
+    <div class="card">
+      <h2>Log a period</h2>
+      <label>First day of the period</label><input id="mDate" type="date">
+      <p><button class="btn" onclick="addPeriod()">Add</button></p>
+      <div id="mDates" class="muted"></div>
+    </div>
+    <div class="card">
+      <h2>Log a day (optional)</h2>
+      <div class="row"><div><label>Date</label><input id="sDay" type="date"></div>
+        <div><label>Flow</label><select id="sFlow"><option value="">-</option><option>none</option><option>spotting</option><option>light</option><option>medium</option><option>heavy</option></select></div></div>
+      <div class="row"><div><label>Pain (0-10)</label><input id="sPain" type="number" min="0" max="10"></div>
+        <div><label>Sleep (hours)</label><input id="sSleep" type="number" min="0" max="16" step="0.5"></div>
+        <div><label>Exercise (min)</label><input id="sEx" type="number" min="0" max="600"></div></div>
+      <label>Symptoms</label>
+      <div id="sSym" class="row" style="gap:6px"></div>
+      <p><button class="btn" onclick="addSymptom()">Save day</button></p>
+    </div>
+  </div>
+  <div class="card"><h2>Your cycle</h2><div id="mOut" class="muted">Add at least 3 periods to see a prediction.</div></div>
+</section>
+
+<!-- PCOS SCREEN -->
+<section id="screen">
+  <div class="grid">
+    <div class="card">
+      <h2>PCOS screening questions</h2>
+      <p class="muted">Five questions. Your age comes from your profile; if you have logged enough periods, your cycle log is used instead of question 1.</p>
+      <div id="qList"></div>
+      <p><button class="btn" onclick="runScreen()">See my result</button></p>
+    </div>
+    <div class="card"><h2>Result</h2><div id="scOut" class="muted">Answer the questions and press the button.</div></div>
+  </div>
+  <div class="card"><h2>History</h2><div id="scHist" class="muted">No screens yet.</div></div>
+</section>
+
+<!-- ULTRASOUND -->
+<section id="scan">
+  <div class="grid">
+    <div class="card">
+      <h2>Ultrasound image check</h2>
+      <p class="muted">Upload a greyscale ovarian ultrasound image, or try one of the sample scans below. The image is not stored, only the result.</p>
+      <input type="file" id="uFile" accept="image/*">
+      <p><button class="btn" onclick="uploadScan()">Check my scan</button></p>
+      <h3>Sample scans (held-out PCOSGen test images; true labels are revealed after the check)</h3>
+      <div id="samples" class="samples"></div>
+    </div>
+    <div class="card"><h2>Result</h2><div id="uOut" class="muted">No scan checked yet.</div>
+      <h3>Your test as a user</h3><div id="uTally" class="muted">Check sample scans to see how often the app agrees with the expert label.</div></div>
+  </div>
+</section>
+
+<!-- REPORT -->
+<section id="report">
+  <div class="grid">
+    <div class="card">
+      <h2>Explain my ultrasound report</h2>
+      <p class="muted">Type the numbers your radiologist wrote. Leave blank what the report does not mention.</p>
+      <div class="row"><div><label>Follicles, left ovary</label><input id="rFl" type="number" min="0"></div><div><label>Follicles, right ovary</label><input id="rFr" type="number" min="0"></div></div>
+      <div class="row"><div><label>Volume left (mL / cc)</label><input id="rVl" type="number" min="0" step="0.1"></div><div><label>Volume right (mL / cc)</label><input id="rVr" type="number" min="0" step="0.1"></div></div>
+      <div class="row"><div><label>Follicles in one section, left</label><input id="rSl" type="number" min="0"></div><div><label>Follicles in one section, right</label><input id="rSr" type="number" min="0"></div></div>
+      <label>Type of scan</label><select id="rRoute"><option value="">Not stated</option><option value="transvaginal">Transvaginal (internal)</option><option value="transabdominal">Abdominal</option></select>
+      <p><button class="btn" onclick="runReport()">Explain</button></p>
+    </div>
+    <div class="card"><h2>What it means</h2><div id="rOut" class="muted">Enter at least one number.</div></div>
+  </div>
+</section>
+
+<!-- SUMMARY -->
+<section id="summary">
+  <div class="card"><h2>PCOS summary to take to a doctor</h2>
+    <p class="muted">Combines your cycle log, your latest screening answers and your latest scan or report, using the 2023 international guideline's "two of three features" rule. It is a summary, never a diagnosis.</p>
+    <button class="btn" onclick="runSummary()">Build my summary</button>
+    <div id="suOut" style="margin-top:10px"></div></div>
+</section>
+
+<!-- DIAGNOSED MODE -->
+<section id="diag">
+  <div id="diagOff" class="card">Diagnosed mode is off. Tick "A doctor has diagnosed me with PCOS" on the Profile tab to start logging.</div>
+  <div id="diagOn" style="display:none">
+    <div class="grid">
+      <div class="card"><h2>Log today</h2>
+        <div class="row"><div><label>Date</label><input id="lDay" type="date"></div><div><label>Weight (kg)</label><input id="lW" type="number" step="0.1"></div><div><label>Waist (cm)</label><input id="lWaist" type="number" step="0.5"></div></div>
+        <div class="row"><div><label>Moderate activity (min)</label><input id="lMod" type="number" min="0"></div><div><label>Vigorous activity (min)</label><input id="lVig" type="number" min="0"></div><div><label>Sleep (h)</label><input id="lSleep" type="number" step="0.5"></div></div>
+        <label><input type="checkbox" id="lStr"> Did strength training today</label>
+        <label><input type="checkbox" id="lPer"> My period started today</label>
+        <h3>How were these today? (0 = none, 10 = worst)</h3>
+        <div class="row"><div><label>Acne</label><input id="lAcne" type="number" min="0" max="10"></div><div><label>Hair growth</label><input id="lHair" type="number" min="0" max="10"></div><div><label>Low mood</label><input id="lMood" type="number" min="0" max="10"></div></div>
+        <div class="row"><div><label>Fatigue</label><input id="lFat" type="number" min="0" max="10"></div><div><label>Sugar cravings</label><input id="lCrav" type="number" min="0" max="10"></div><div></div></div>
+        <p><button class="btn" onclick="addLifestyle()">Save</button></p></div>
+      <div class="card"><h2>Highlights</h2><div id="tHigh" class="muted">Log for a few weeks to see trends.</div></div>
+    </div>
+    <div class="card"><h2>Your trends (last 8 weeks)</h2><div id="tOut" class="trend"></div></div>
+  </div>
+</section>
+
+<!-- LIFESTYLE -->
+<section id="life">
+  <div class="card"><h2>Diet, exercise and wellbeing</h2>
+    <p class="muted">Personalised from your profile, your latest PCOS screen and, in diagnosed mode, your last full week of logging. Targets come from the 2023 international PCOS guideline.</p>
+    <button class="btn" onclick="runLife()">Show my recommendations</button>
+    <div id="lifeOut" style="margin-top:10px"></div></div>
+</section>
+
+<!-- GYNAE -->
+<section id="gyn">
+  <div class="card"><h2>Find gynaecologists near me</h2>
+    <div class="row"><div><label>City, area or pincode</label><input id="gPlace" placeholder="e.g. Dadar, Mumbai or 400014"></div>
+      <div style="flex:0 0 120px"><label>Radius (km)</label><select id="gRad"><option>2</option><option selected>5</option><option>10</option><option>20</option></select></div></div>
+    <p class="row" style="gap:8px;flex-wrap:nowrap"><button class="btn" onclick="gynae(false)">Search this place</button><button class="btn ghost" onclick="gynae(true)">Use my location</button></p>
+    <div id="gOut"></div>
+    <p class="muted">Listings come from OpenStreetMap and may be incomplete; they are not recommendations. Needs internet.</p></div>
+</section>
+</main>
+<div class="disclaimer">HER360 student project demo. Screening support only: it does not diagnose PCOS or any condition. Please see a doctor for medical advice.</div>
+<div id="toast"></div>
+
+<script>
+const RF={variation_above_figo:"lengths vary more than usual",some_cycles_long:"some cycles over 38 days",some_cycles_short:"some cycles under 24 days",some_cycles_very_long:"some cycles over 90 days",insufficient_history:"few cycles logged",adolescent_norms_unvalidated:"teen ranges used",age_unknown_lenient_threshold:"age not given",first_year:"first year after first period",not_assessable_first_year:"too soon after first period"};
+const API = "/healthcare";
+const TABS = [["profile","Profile"],["menstrual","Menstrual"],["screen","PCOS screen"],["scan","Ultrasound image"],["report","Report explainer"],["summary","PCOS summary"],["diag","Diagnosed mode"],["life","Lifestyle"],["gyn","Find gynaecologist"]];
+const Q = [["irregular_cycles","Are your periods irregular (often shorter than 21 or longer than 35 days apart, or missing for months)?"],
+           ["weight_gain","Have you gained weight without a clear reason?"],
+           ["excess_hair_growth","Do you have excess hair on the face, chest or belly?"],
+           ["skin_darkening","Do you have dark, velvety skin patches (neck, armpits)?"],
+           ["pimples","Do you have frequent pimples or acne?"]];
+const SYM = ["cramps","fatigue","headache","bloating","low_mood","irritability","acne","breast_tenderness"];
+let USER = null, answers = {}, tally = {n:0, agree:0, seen:{}};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const today = () => new Date().toISOString().slice(0,10);
+function toast(m){ const t=$("toast"); t.textContent=m; t.style.display="block"; clearTimeout(t._h); t._h=setTimeout(()=>t.style.display="none",2600); }
+async function call(path, opt={}){
+  const r = await fetch(API+path, opt); let js=null; try { js = await r.json(); } catch(e) {}
+  if(!r.ok){ const d = js && js.detail; throw new Error(typeof d==="string"?d:(d?JSON.stringify(d):r.statusText)); }
+  return js;
+}
+const post = (p,b) => call(p,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b||{})});
+const num = id => { const v=$(id).value; return v===""?null:Number(v); };
+function need(){ if(!USER){ toast("Create or choose a profile first"); tab("profile"); throw new Error("no user"); } }
+function warns(env){ const w=(env&&env.warnings)||[]; return w.length? `<div class="warnbox">${w.map(x=>esc(x.message)).join("<br>")}</div>`:""; }
+
+function tab(id){ document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===id));
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===id));
+  if(USER){ if(id==="menstrual") loadMenstrual(); if(id==="screen") loadHistory(); if(id==="diag") loadTrends(); } }
+$("nav").innerHTML = TABS.map(([id,l])=>`<button data-t="${id}" onclick="tab('${id}')">${l}</button>`).join("");
+
+// ---------- profile ----------
+async function loadUsers(sel){
+  const us = await call("/users"); const s=$("userSel");
+  s.innerHTML = `<option value="">Choose profile…</option>` + us.map(u=>`<option value="${u.id}">${esc(u.name||u.id)} (${u.age??"?"})</option>`).join("");
+  if(sel){ s.value=sel; await pick(sel); }
+}
+$("userSel").onchange = e => pick(e.target.value);
+async function pick(id){
+  if(!id){ USER=null; $("pInfo").textContent="No profile selected."; return; }
+  const info = await call("/users/"+id); USER = info.user;
+  $("pDiag").checked = !!USER.diagnosed_pcos;
+  $("pInfo").innerHTML = `<b>${esc(USER.name||USER.id)}</b>, age ${USER.age??"?"}, first period at ${USER.age_at_first_period??"?"}<br>
+     Goal: ${esc(USER.goal||"health")} · Food: ${esc(USER.diet_preference||"-")}<br>
+     Saved: ${info.periods} periods · ${info.symptom_days} symptom days · ${info.screens} screens · ${info.scans} scans/reports · ${info.lifestyle_days} lifestyle days
+     ${USER.diagnosed_pcos?`<br><span class="pill warn">Diagnosed mode on</span>`:""}`;
+  $("diagOn").style.display = USER.diagnosed_pcos?"block":"none"; $("diagOff").style.display = USER.diagnosed_pcos?"none":"block";
+}
+async function createUser(){
+  const u = await post("/users",{name:$("pName").value||null, age:num("pAge"), age_at_first_period:num("pAfp"), goal:$("pGoal").value, diet_preference:$("pDiet").value});
+  toast("Profile created"); await loadUsers(u.id);
+}
+async function demoData(irregular){ need(); await post(`/users/${USER.id}/demo-data?irregular=${irregular}`); toast("Demo data loaded"); await pick(USER.id); }
+async function setDiagnosed(){ need(); await post(`/users/${USER.id}/diagnosed`,{diagnosed:$("pDiag").checked}); await pick(USER.id); }
+async function deleteUser(){ need(); if(!confirm("Delete this profile and all its data?")) return; await call(`/users/${USER.id}`,{method:"DELETE"}); USER=null; await loadUsers(); toast("Deleted"); }
+
+// ---------- menstrual ----------
+$("sSym").innerHTML = SYM.map(s=>`<label style="flex:0 0 auto;margin:0"><input type="checkbox" value="${s}"> ${s.replace("_"," ")}</label>`).join("");
+async function addPeriod(){ need(); if(!$("mDate").value) return toast("Pick a date");
+  try { await post(`/users/${USER.id}/periods`,{dates:[$("mDate").value]}); toast("Period saved"); loadMenstrual(); } catch(e){ toast(e.message); } }
+async function addSymptom(){ need(); if(!$("sDay").value) return toast("Pick a date");
+  const sym=[...$("sSym").querySelectorAll("input:checked")].map(x=>x.value);
+  await post(`/users/${USER.id}/symptoms`,{day:$("sDay").value, flow:$("sFlow").value||null, pain:num("sPain"), sleep_hours:num("sSleep"), exercise_minutes:num("sEx"), symptoms:sym});
+  toast("Day saved"); loadMenstrual(); }
+function bars(cycles){
+  if(!cycles.length) return "";
+  const bw=34, gap=16, m=28, H=190, W=Math.max(560, 60+cycles.length*(bw+gap)), mx=Math.max(60,...cycles.map(c=>c.length_days));
+  const y=v=>H-m-(v/mx)*(H-2*m);
+  let s=`<svg width="${W}" height="${H}" style="max-width:100%;height:auto" viewBox="0 0 ${W} ${H}">`;
+  s+=`<rect x="40" y="${y(35)}" width="${W-40}" height="${y(21)-y(35)}" fill="#e6f4ec"/>`;
+  s+=`<text x="${W-4}" y="${y(35)-4}" text-anchor="end">typical adult range 21-35 days</text>`;
+  [0,21,35,mx].forEach(v=>{ s+=`<text x="34" y="${y(v)+4}" text-anchor="end">${v}</text>`; });
+  cycles.forEach((c,i)=>{ const x=50+i*(bw+gap), bad=c.length_days<21||c.length_days>35;
+    s+=`<rect x="${x}" y="${y(c.length_days)}" width="${bw}" height="${H-m-y(c.length_days)}" fill="${bad?"#c2569b":"#8e3b8e"}" rx="3"/>
+        <text x="${x+bw/2}" y="${y(c.length_days)-4}" text-anchor="middle">${c.length_days}</text>
+        <text x="${x+bw/2}" y="${H-10}" text-anchor="middle">${c.start.slice(5)}</text>`; });
+  return s+`</svg><div class="muted">Days between period starts (bar date = start of that cycle). Pink bars are outside 21-35 days.</div>`;
+}
+async function loadMenstrual(){ if(!USER) return;
+  const r = await call(`/users/${USER.id}/menstrual`); const c=r.cycle, res=c.result||{};
+  $("mDates").innerHTML = r.history.cycles.length+1+" periods logged";
+  let h="";
+  if(res.next_start_low) h+=`<div class="big">Next period: ${res.next_start_low} to ${res.next_start_high}</div>
+     <div class="muted">Predicted cycle ${res.predicted_cycle_length_days} days (range ${res.range_low_days}-${res.range_high_days}) · confidence: ${esc(res.confidence_label)}</div>`;
+  else h+=`<div class="big">No prediction yet</div>`;
+  if(res.cycle_regularity) h+=`<p>Regularity: <span class="pill ${res.cycle_regularity==="regular"?"good":"warn"}">${esc(res.cycle_regularity)}</span> ${(res.regularity_flags||[]).map(f=>`<span class="pill grey">${esc(RF[f]||f.replaceAll("_"," "))}</span>`).join(" ")}</p>`;
+  h+=warns(c);
+  const st=r.history.stats; if(st.cycles) h+=`<h3>Cycle lengths</h3>${bars(r.history.cycles)}<p class="muted">Average ${st.mean_days} days · shortest ${st.shortest} · longest ${st.longest} · ${st.outside_21_35} cycle(s) outside 21-35 days</p>`;
+  const g=r.guidance; if(g&&g.items&&g.items.length) h+=`<h3>Guidance</h3><ul class="items">${g.items.map(i=>`<li><b>${esc(i.title)}</b>: ${esc(i.message)}</li>`).join("")}</ul>`;
+  const s=r.symptoms; if(s&&s.typical_period_pain) h+=`<p class="muted">From your log: typical period pain ${esc(s.typical_period_pain)}${s.pain_trend?`, trend ${esc(s.pain_trend)}`:""}.</p>`;
+  $("mOut").innerHTML=h; }
+
+// ---------- PCOS screen ----------
+function drawQ(){ $("qList").innerHTML = Q.map(([k,t])=>`<div class="q"><span>${t}</span><span class="opts">
+   ${[["Yes",true],["No",false],["Not sure",null]].map(([l,v])=>`<button class="${answers[k]===v&&k in answers?"sel":""}" onclick="ans('${k}',${v})">${l}</button>`).join("")}</span></div>`).join(""); }
+function ans(k,v){ answers[k]=v; drawQ(); } drawQ();
+async function runScreen(){ need(); const r = await post(`/users/${USER.id}/pcos/screen`, answers); const e=r.screen, res=e.result||{};
+  let h = res.risk_band?`<div>PCOS risk band</div><div class="big"><span class="pill ${res.risk_band}">${res.risk_band}</span></div>`:`<div class="big">Not enough answers yet</div>`;
+  if(res.main_reasons_raising&&res.main_reasons_raising.length) h+=`<p>Main reasons it is higher: ${res.main_reasons_raising.map(esc).join(", ")}</p>`;
+  if(res.main_reasons_lowering&&res.main_reasons_lowering.length) h+=`<p class="muted">Reasons it is lower: ${res.main_reasons_lowering.map(esc).join(", ")}</p>`;
+  if(res.irregular_cycles_source) h+=`<p class="muted">Cycle information from: ${esc(res.irregular_cycles_source.replace("_"," "))}</p>`;
+  h+=warns(e);
+  const p=r.plan; if(p&&p.items) h+=`<h3>Next steps</h3><ul class="items">${p.items.map(i=>`<li><b>${esc(i.title)}</b>: ${esc(i.message)}</li>`).join("")}</ul>`;
+  h+=`<div class="note">A screening result, not a diagnosis. The exact probability is not shown on purpose.</div>`;
+  $("scOut").innerHTML=h; loadHistory(); }
+async function loadHistory(){ if(!USER) return; const r = await call(`/users/${USER.id}/pcos/history`);
+  if(!r.screens.length && !r.scans.length){ $("scHist").textContent="No screens yet."; return; }
+  let h = r.screens.length?`<table><tr><th>Date</th><th>Band</th><th>Yes answers</th></tr>${r.screens.map(s=>`<tr><td>${s.screened_on}</td><td><span class="pill ${s.risk_band}">${s.risk_band}</span></td><td>${Object.entries(s.answers).filter(([k,v])=>v).map(([k])=>k.replaceAll("_"," ")).join(", ")||"-"}</td></tr>`).join("")}</table>`:"";
+    const AL={band_increased:"Your risk band went up since the previous screen.",band_decreased:"Your risk band went down since the previous screen.",
+            new_hair_growth_see_doctor:"Excess hair growth is new since your last screen: the guideline advises seeing a doctor about new or worsening hair growth.",
+            rescreen_due:"It has been about 6 months since your last screen: consider answering the questions again.",no_screen_yet:"No screening yet."};
+  const t=r.tracking; if(t&&t.alerts&&t.alerts.length) h+=`<div class="warnbox">${t.alerts.map(a=>esc(AL[a]||a.message||a)).join("<br>")}</div>`;
+  if(t&&t.band_change) h+=`<p class="muted">Change since the previous screen: ${esc(t.band_change)}</p>`;
+  if(r.scans.length) h+=`<h3>Scans and reports</h3><table><tr><th>Date</th><th>Source</th><th>Finding</th></tr>${r.scans.map(s=>`<tr><td>${s.taken_on}</td><td>${esc(s.source)}</td><td>${esc(s.finding)}</td></tr>`).join("")}</table>`;
+  $("scHist").innerHTML=h; }
+
+// ---------- ultrasound ----------
+function showScan(e, sample){
+  const r=e.result||{}; const f=r.ultrasound_finding; let h="";
+  if(f==="pcom_pattern_likely") h+=`<div class="big"><span class="pill bad">PCOS-like pattern likely</span></div>`;
+  else if(f==="pcom_pattern_unlikely") h+=`<div class="big"><span class="pill good">Pattern not seen</span></div>`;
+  else h+=`<div class="big"><span class="pill grey">Not assessed</span></div>`;
+  if(r.explanation) h+=`<p>${esc(r.explanation)}</p>`;
+  if(r.reliability_on_new_data) h+=`<p class="muted">Reliability: ${esc(r.reliability_on_new_data)}</p>`;
+  h+=warns(e);
+  if(sample){ const pred = f==="pcom_pattern_likely"?1:f==="pcom_pattern_unlikely"?0:null; const ok = pred===sample.label;
+    h+=`<div class="note">Expert label for this sample: <b>${esc(sample.true_label)}</b>. ${pred===null?"Not assessed.":ok?`<span class="good">The app agrees.</span>`:`<span class="bad">The app disagrees.</span>`}</div>`;
+    if(pred!==null && !tally.seen[sample.file]){ tally.seen[sample.file]=1; tally.n++; if(ok) tally.agree++; }
+    $("uTally").innerHTML = `${tally.agree} of ${tally.n} sample scan(s) agree with the expert label.`; }
+  $("uOut").innerHTML=h; }
+async function sendScan(blob, name, sample){ need(); const fd=new FormData(); fd.append("file", blob, name);
+  $("uOut").innerHTML="Checking…"; try { showScan(await call(`/users/${USER.id}/pcos/scan`,{method:"POST",body:fd}), sample); } catch(e){ $("uOut").innerHTML=`<span class="bad">${esc(e.message)}</span>`; } }
+async function uploadScan(){ const f=$("uFile").files[0]; if(!f) return toast("Choose an image"); await sendScan(f, f.name, null); }
+async function loadSamples(){ const s = await (await fetch("/demo/samples")).json();
+  $("samples").innerHTML = s.map((x,i)=>`<div onclick='trySample(${i})'><img src="/demo/sample-files/${x.file}" alt="sample scan ${i+1}"><br>Sample ${i+1}</div>`).join("");
+  window._samples=s; }
+async function trySample(i){ const x=window._samples[i]; const b=await (await fetch("/demo/sample-files/"+x.file)).blob(); await sendScan(b, x.file, x); }
+
+// ---------- report ----------
+async function runReport(){ need();
+  const e = await post(`/users/${USER.id}/pcos/report`,{follicles_left:num("rFl"),follicles_right:num("rFr"),volume_left_ml:num("rVl"),volume_right_ml:num("rVr"),
+     follicles_per_section_left:num("rSl"),follicles_per_section_right:num("rSr"),scan_route:$("rRoute").value||null});
+  const r=e.result||{}; let h="";
+  if(r.pcom==="met") h+=`<div class="big"><span class="pill warn">Polycystic ovarian morphology: yes</span></div>`;
+  else if(r.pcom==="not_met") h+=`<div class="big"><span class="pill good">Polycystic ovarian morphology: no</span></div>`;
+  else h+=`<div class="big"><span class="pill grey">Not assessed</span></div>`;
+  if(r.reasons) h+=`<ul class="items">${r.reasons.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+  if(r.explanation) h+=`<p>${esc(r.explanation)}</p>`;
+  h+=warns(e); if(r.source) h+=`<p class="muted">Source: ${esc(r.source)}</p>`;
+  $("rOut").innerHTML=h; }
+
+// ---------- summary ----------
+async function runSummary(){ need(); const e = await call(`/users/${USER.id}/pcos/summary`); const r=e.result||{};
+  const lab={pattern_met:["bad","Guideline pattern met"],incomplete:["grey","Not enough information yet"],partial_reassess_later:["warn","Partly met: reassess later"],pattern_not_met:["good","Guideline pattern not met"]};
+  const v=lab[r.verdict]||["grey",r.verdict||"-"]; let h=`<div class="big"><span class="pill ${v[0]}">${esc(v[1])}</span></div>`;
+  const FN={ovulatory_dysfunction:"Irregular cycles (ovulatory dysfunction)",hyperandrogenism:"Signs of high androgens (hair growth, acne)",ovarian_morphology:"Polycystic ovarian morphology (scan or report)"};
+  const ST={present:["bad","present"],absent:["good","absent"],possible:["warn","possible"],unknown:["grey","unknown"],not_used:["grey","not used at this age"]};
+  const feats=r.features||{}; h+=`<table><tr><th>Feature</th><th>Status</th></tr>${Object.entries(feats).map(([k,f])=>{ const st=typeof f==="object"?f.status:f; const c=ST[st]||["grey",st];
+     return `<tr><td>${esc(FN[k]||k)}</td><td><span class="pill ${c[0]}">${esc(c[1])}</span></td></tr>`; }).join("")}</table>`;
+  if(r.ovulatory_source) h+=`<p class="muted">Cycle information from: ${esc(r.ovulatory_source.replaceAll("_"," "))}</p>`;
+  const tc = Array.isArray(r.to_complete)? r.to_complete : Object.values(r.to_complete||{});
+  if(tc.length) h+=`<p class="muted">To complete: ${tc.map(esc).join("; ")}</p>`;
+  if(r.message) h+=`<p>${esc(r.message)}</p>`; h+=warns(e);
+  const u=e.inputs_used||{}; h+=`<p class="muted">Used: ${u.periods_logged} periods · latest screen ${u.latest_screen||"none"} · ultrasound from ${u.ultrasound_source||"none"}</p>`;
+  h+=`<div class="note">Not a diagnosis: a doctor must exclude other conditions before diagnosing PCOS.</div>`;
+  $("suOut").innerHTML=h; }
+
+// ---------- diagnosed mode ----------
+async function addLifestyle(){ need(); if(!$("lDay").value) $("lDay").value=today();
+  await post(`/users/${USER.id}/lifestyle`,{day:$("lDay").value, weight_kg:num("lW"), waist_cm:num("lWaist"), moderate_min:num("lMod"), vigorous_min:num("lVig"),
+     sleep_hours:num("lSleep"), strength:$("lStr").checked||null, period_started:$("lPer").checked||null, acne:num("lAcne"), hair_growth:num("lHair"),
+     mood_low:num("lMood"), fatigue:num("lFat"), cravings:num("lCrav")});
+  toast("Saved"); loadTrends(); }
+function spark(weeks, key){
+  const pts = weeks.map((w,i)=>[i,w[key]]).filter(p=>p[1]!==null&&p[1]!==undefined); if(pts.length<2) return `<div class="muted">not enough data</div>`;
+  const W=220,H=60,ys=pts.map(p=>p[1]),lo=Math.min(...ys),hi=Math.max(...ys),r=(hi-lo)||1,n=Math.max(1,weeks.length-1);
+  const xy=pts.map(([i,v])=>[8+i*(W-16)/n, H-8-(v-lo)/r*(H-16)]);
+  return `<svg width="100%" viewBox="0 0 ${W} ${H}"><polyline fill="none" stroke="#8e3b8e" stroke-width="2" points="${xy.map(p=>p.join(",")).join(" ")}"/>${xy.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2.5" fill="#8e3b8e"/>`).join("")}</svg>`; }
+async function loadTrends(){ if(!USER||!USER.diagnosed_pcos) return; const r = await call(`/users/${USER.id}/lifestyle/trends`);
+  $("tHigh").innerHTML = `<ul class="items">${(r.highlights||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>` + (r.note?`<p class="muted">${esc(r.note)}</p>`:"");
+  const cls={improving:"good",worsening:"bad",stable:"grey",not_enough_data:"grey"};
+  $("tOut").innerHTML = (r.trends||[]).map(t=>`<div class="t"><div class="lab">${esc(t.label)} <span class="pill ${cls[t.direction]}">${esc(t.direction.replaceAll("_"," "))}</span></div>
+     ${spark(r.weeks||[],t.measure)}<div class="muted">${t.latest!==undefined?`latest ${t.latest}${t.unit==="0-10"?"/10":" "+esc(t.unit||"")}${t.change_over_period!==undefined?` · change ${t.change_over_period>0?"+":""}${t.change_over_period}`:""}`:""}</div></div>`).join(""); }
+
+// ---------- lifestyle ----------
+async function runLife(){ need(); const r = await call(`/users/${USER.id}/lifestyle/recommendations`);
+  const t=r.targets||{}; let h=`<p class="muted">Your activity target: ${esc(t.note||"")}</p>`;
+  const cats={exercise:"Exercise",diet:"Food",symptoms:"Symptoms",wellbeing:"Wellbeing",care:"Care"};
+  for(const [c,l] of Object.entries(cats)){ const it=(r.items||[]).filter(i=>i.category===c); if(!it.length) continue;
+    h+=`<h3>${l}</h3><ul class="items">${it.map(i=>`<li><b>${esc(i.title)}</b>: ${esc(i.message)}<br><span class="muted">${esc(i.source)}</span></li>`).join("")}</ul>`; }
+  h+=`<div class="note">${esc(r.note||"")}</div>`; $("lifeOut").innerHTML=h; }
+
+// ---------- gynae ----------
+async function gynae(useLoc){
+  $("gOut").innerHTML="Searching…"; const rad=$("gRad").value;
+  const go = async q => { try { const r = await call(`/gynae/nearby?${q}&radius_km=${rad}`); let h=warns(r);
+      if(r.center) h+=`<p class="muted">Around: ${esc(r.center.label)}</p>`;
+      if((r.results||[]).length) h+=`<table><tr><th>Name</th><th>Distance</th><th>Details</th><th></th></tr>${r.results.map(x=>`<tr><td><b>${esc(x.name)}</b><br><span class="muted">${esc(x.speciality||x.kind)}</span></td><td>${x.distance_km} km</td><td>${esc(x.address||"")}${x.phone?`<br>${esc(x.phone)}`:""}${x.opening_hours?`<br><span class="muted">${esc(x.opening_hours)}</span>`:""}</td><td><a href="${x.maps_link}" target="_blank" rel="noopener">Open in Google Maps</a></td></tr>`).join("")}</table>`;
+      if(r.maps_link) h+=`<p><a class="btn ghost" style="text-decoration:none;display:inline-block" href="${r.maps_link}" target="_blank" rel="noopener">Search gynaecologists in Google Maps</a></p>`;
+      $("gOut").innerHTML=h; } catch(e){ $("gOut").innerHTML=`<span class="bad">${esc(e.message)}</span>`; } };
+  if(useLoc){ if(!navigator.geolocation) return toast("Location not available in this browser");
+    navigator.geolocation.getCurrentPosition(p=>go(`lat=${p.coords.latitude}&lon=${p.coords.longitude}`), ()=>{ $("gOut").innerHTML=""; toast("Location permission denied: type a place instead"); }); }
+  else { const pl=$("gPlace").value.trim(); if(!pl){ $("gOut").innerHTML=""; return toast("Type a city, area or pincode"); } go(`place=${encodeURIComponent(pl)}`); }
+}
+
+["mDate","sDay","lDay"].forEach(id=>$(id).value=today());
+tab("profile"); loadUsers(); loadSamples();
+</script>
+</body>
+</html>

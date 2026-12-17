@@ -93,7 +93,7 @@ def summarise(user_id, menstrual_envelope=None, pcos_answers=None, ultrasound_en
                "ovarian_morphology": "upload a recent ovarian ultrasound (optional)"}
     if young:
         env["warnings"].append(dict(code="ULTRASOUND_NOT_USED_WITHIN_8_YEARS",
-                                    message="Within 8 years of the first period, guidelines use cycles and symptoms only."))
+                                    message="Within 8 years of the first period (before full reproductive maturity), the 2023 guideline does not use ovarian ultrasound; cycles and symptoms only."))
     if age_at_first_period is None and age is not None:
         env["warnings"].append(dict(code="AGE_AT_FIRST_PERIOD_ASSUMED", message="12 was assumed for the 8-year rule."))
     result = dict(features=features, ovulatory_source=ovul_src, features_present=len(present), verdict=verdict,

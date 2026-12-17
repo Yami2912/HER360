@@ -1,0 +1,50 @@
+[
+ {
+  "file": "sample_1.jpg",
+  "true_label": "Normal",
+  "label": 0,
+  "source": "PCOSGen train part, file 18image47.jpg"
+ },
+ {
+  "file": "sample_2.jpg",
+  "true_label": "Normal",
+  "label": 0,
+  "source": "PCOSGen train part, file 94image21.jpg"
+ },
+ {
+  "file": "sample_3.jpg",
+  "true_label": "Normal",
+  "label": 0,
+  "source": "PCOSGen train part, file normal_26.jpg"
+ },
+ {
+  "file": "sample_4.jpg",
+  "true_label": "PCOS (polycystic ovary visible)",
+  "label": 1,
+  "source": "PCOSGen train part, file 260image33.jpg"
+ },
+ {
+  "file": "sample_5.jpg",
+  "true_label": "PCOS (polycystic ovary visible)",
+  "label": 1,
+  "source": "PCOSGen train part, file 77image35.jpg"
+ },
+ {
+  "file": "sample_6.jpg",
+  "true_label": "PCOS (polycystic ovary visible)",
+  "label": 1,
+  "source": "PCOSGen train part, file 79image3.jpg"
+ },
+ {
+  "file": "sample_7.jpg",
+  "true_label": "Normal",
+  "label": 0,
+  "source": "PCOSGen train part, file normal_7.jpg"
+ },
+ {
+  "file": "sample_8.jpg",
+  "true_label": "PCOS (polycystic ovary visible)",
+  "label": 1,
+  "source": "PCOSGen train part, file 102image93.jpg"
+ }
+]

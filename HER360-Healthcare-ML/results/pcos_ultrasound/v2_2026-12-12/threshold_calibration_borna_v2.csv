@@ -1,0 +1,4 @@
+rule,sens_mean,spec_mean,bal_acc_mean,acc_mean,seed42_tp,seed42_fn,seed42_fp,seed42_tn,deploy_threshold,sens_sd,spec_sd,bal_acc_sd
+"original (PCOSGen, 0.5385)",0.283,1.0,0.642,0.464,32,81,0,38,0.5385,,,
+balanced (Youden),0.676,0.761,0.718,0.697,77,36,10,28,0.3206,0.015,0.035,0.015
+screening (sens>=80%),0.796,0.559,0.677,0.736,87,26,18,20,0.2549,0.011,0.025,0.014

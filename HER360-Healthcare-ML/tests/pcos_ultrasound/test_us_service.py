@@ -43,7 +43,7 @@ def test_result_is_a_pattern_word_never_a_probability(model_dir):
     for out in (many, few):
         assert not any(isinstance(v, float) for v in out["result"].values())
         assert "not a diagnosis" in out["result"]["explanation"]
-        assert "external" not in out["result"]["reliability_on_new_data"] and "borna" in out["result"]["reliability_on_new_data"]
+        assert "external" not in out["result"]["reliability_on_new_data"] and "borna" in out["result"]["reliability_on_new_data"].lower()
 
 
 def test_colour_photo_is_flagged(model_dir):

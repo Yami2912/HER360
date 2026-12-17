@@ -1,2 +1,13 @@
 models/pcos_ultrasound/deploy/*.pt
 __pycache__/
+# local demo database (SQLite) and test databases
+*.db
+her360_demo.db
+models/pcos_ultrasound/gan/*.pt
+# never commit secrets, caches, environments or large files
+kaggle.json
+.env
+*.zip
+.pytest_cache/
+.venv/
+venv/

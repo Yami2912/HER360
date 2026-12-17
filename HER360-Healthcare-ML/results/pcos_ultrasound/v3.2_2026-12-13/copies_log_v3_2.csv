@@ -1,0 +1,29 @@
+run,pcos_before,normal_before,pcos_after,normal_after
+U2 efficientnet_b0 seed 42,72,99,99,99
+U2 efficientnet_b0 seed 7,72,99,99,99
+U2 efficientnet_b0 seed 2024,72,99,99,99
+U3 efficientnet_b0 seed 42,72,99,99,99
+U3 efficientnet_b0 seed 7,72,99,99,99
+U3 efficientnet_b0 seed 2024,72,99,99,99
+U2 resnet50 seed 42,72,99,99,99
+U2 resnet50 seed 7,72,99,99,99
+U2 resnet50 seed 2024,72,99,99,99
+U3 resnet50 seed 42,72,99,99,99
+U3 resnet50 seed 7,72,99,99,99
+U3 resnet50 seed 2024,72,99,99,99
+U2 vit_small_patch16_224 seed 42,72,99,99,99
+U2 vit_small_patch16_224 seed 7,72,99,99,99
+U2 vit_small_patch16_224 seed 2024,72,99,99,99
+U3 vit_small_patch16_224 seed 42,72,99,99,99
+U3 vit_small_patch16_224 seed 7,72,99,99,99
+U3 vit_small_patch16_224 seed 2024,72,99,99,99
+C2 part 1,140,121,140,140
+C2 part 2,140,121,140,140
+C2 part 3,140,121,140,140
+C2 part 4,139,122,139,139
+C2 part 5,139,122,139,139
+C3 part 1,140,121,1000,1000
+C3 part 2,140,121,1000,1000
+C3 part 3,140,121,1000,1000
+C3 part 4,139,122,1000,1000
+C3 part 5,139,122,1000,1000

@@ -1,0 +1,5 @@
+run,real_after_copies,synthetic
+H0 half 1,228,0
+H1 half 1,228,200
+H0 half 2,230,0
+H1 half 2,230,200

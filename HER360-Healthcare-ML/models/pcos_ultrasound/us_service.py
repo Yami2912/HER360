@@ -6,8 +6,10 @@ age at first period. Output: the shared envelope used by every HER360 submodule.
 
 Rules
   - Paused states (pregnancy, loss, postpartum, paused) return nothing and give no reason.
-  - 2023 International PCOS Guideline: pelvic ultrasound is not recommended for PCOS diagnosis within 8 years of
-    the first period (Teede et al. 2023, doi:10.1093/humrep/dead156). Within that window the image is NOT analysed.
+  - 2023 International PCOS Guideline (Teede et al. 2023, doi:10.1093/humrep/dead156): there are no definitive criteria
+    for polycystic ovarian morphology in adolescents, so ultrasound is not used for PCOS in adolescents (rec 1.4.6);
+    full reproductive maturity is taken as 8 years after the first period (rec 1.1.4). Project rule: within 8 years of
+    the first period the image is NOT analysed.
     If age at first period is missing, 12 is assumed and a warning says so.
   - The model's probability is never returned. The result is a pattern word (likely / unlikely polycystic ovarian
     morphology), the reliability measured on external data, and a doctor prompt.
@@ -71,8 +73,9 @@ def analyse_scan(image_bytes, user_id, age=None, age_at_first_period=None,
                                "Age at first period not given; 12 was assumed for the 8-year ultrasound rule."))
         if age - first < MIN_YEARS_SINCE_FIRST_PERIOD:
             warnings.append(_w("ULTRASOUND_NOT_USED_WITHIN_8_YEARS",
-                               "Guidelines do not use ovarian ultrasound for PCOS within 8 years of the first period, "
-                               "because many follicles are normal at this age. Your cycle log and symptoms are used instead."))
+                               "The 2023 PCOS guideline does not use ovarian ultrasound for PCOS in adolescents, because many follicles are "
+                               "normal while the body is still maturing (about 8 years after the first period). "
+                               "Your cycle log and symptoms are used instead."))
             return _envelope("insufficient_data", "not_applicable", dict(ultrasound_finding="not_assessed"),
                              warnings, user_id)
     else:
@@ -103,12 +106,23 @@ def analyse_scan(image_bytes, user_id, age=None, age_at_first_period=None,
         p = float(torch.sigmoid(model(x)).reshape(-1)[0])
     likely = p >= cfg["threshold_higher"]
     ext = {k: v for k, v in cfg.get("metrics", {}).items() if k.startswith("external")}
-    reliability = ", ".join(f"AUROC {v['auroc']} on {k.split(': ')[1]}" for k, v in ext.items()) or "not measured"
+    def _describe(k, v):
+        where = k.split(": ")[1].replace("borna", "the Borna hospital dataset", 1)
+        txt = f"AUROC {v['auroc']} on {where}"
+        if "sensitivity" in v and "specificity" in v:
+            txt += (f": caught {round(100 * v['sensitivity'])}% of PCOS scans and correctly cleared "
+                    f"{round(100 * v['specificity'])}% of normal scans")
+        return txt
+    reliability = ", ".join(_describe(k, v) for k, v in ext.items()) or "not measured"
+    if cfg.get("trained_on", "").find("borna") >= 0:
+        reliability += (". Measured on new patients of a hospital whose other scans were used in training; "
+                        "results for scans from other clinics may be lower")
     result = dict(
         ultrasound_finding="pcom_pattern_likely" if likely else "pcom_pattern_unlikely",
         suggest_doctor=bool(likely),
         explanation=("The scan shows a pattern often seen in polycystic ovaries (many small follicles). "
-                     if likely else "The scan does not show the pattern typical of polycystic ovaries. ")
+                     if likely else "The scan does not show the pattern typical of polycystic ovaries. "
+                     "This does not rule out PCOS: the check can miss cases, especially for scans from other machines. ")
                     + "This is a screening aid, not a diagnosis; only a doctor can diagnose PCOS.",
         reliability_on_new_data=reliability,
         model_version=cfg.get("model_version"))

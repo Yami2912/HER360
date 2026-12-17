@@ -19,7 +19,8 @@ from fastapi import APIRouter, File, Form, UploadFile
 from pydantic import BaseModel, Field
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-for sub in ("models/menstrual", "models/pcos", "models/pcos_ultrasound", "integration/menstrual", "integration/pcos"):
+for sub in ("models/menstrual", "models/pcos", "models/pcos_ultrasound", "integration/menstrual", "integration/pcos",
+            "integration/services"):
     sys.path.insert(0, str(ROOT / sub))
 
 import menstrual_coordinator_adapter as m_adapter          # noqa: E402
@@ -35,6 +36,10 @@ from pcos_service import screen_pcos                       # noqa: E402
 from pcos_summary import summarise                         # noqa: E402
 from symptom_analysis import analyse_symptoms              # noqa: E402
 from us_service import analyse_scan, load_model            # noqa: E402
+from pcos_report_explainer import explain_report           # noqa: E402
+from pcos_lifestyle import recommend as recommend_lifestyle  # noqa: E402
+from pcos_tracking import analyse_log                      # noqa: E402
+from gynae_finder import find_nearby                       # noqa: E402
 
 PCOS_MODEL = json.loads((ROOT / "models" / "pcos" / "pcos_model.json").read_text())
 router = APIRouter(prefix="/healthcare", tags=["healthcare"])
@@ -69,6 +74,56 @@ class SummaryRequest(BaseModel):
     period_start_dates: List[date] = Field(default_factory=list)
     pcos_answers: Dict[str, Optional[bool]] = Field(default_factory=dict)
     ultrasound_envelope: Optional[dict] = None       # what /pcos/scan returned, if the user uploaded a scan
+
+
+class ReportRequest(BaseModel):
+    user_id: Optional[str] = None
+    age: Optional[int] = Field(default=None, ge=10, le=60)
+    age_at_first_period: Optional[int] = Field(default=None, ge=8, le=20)
+    follicles_left: Optional[int] = Field(default=None, ge=0, le=100)
+    follicles_right: Optional[int] = Field(default=None, ge=0, le=100)
+    follicles_per_section_left: Optional[int] = Field(default=None, ge=0, le=60)
+    follicles_per_section_right: Optional[int] = Field(default=None, ge=0, le=60)
+    volume_left_ml: Optional[float] = Field(default=None, ge=0, le=60)
+    volume_right_ml: Optional[float] = Field(default=None, ge=0, le=60)
+    scan_route: Optional[Literal["transvaginal", "transabdominal"]] = None
+    reproductive_state: State = "cycle_tracking"
+
+
+Goal = Literal["health", "weight_loss", "prevent_regain"]
+
+
+class LifestyleRequest(BaseModel):
+    age: Optional[int] = Field(default=None, ge=10, le=60)
+    diagnosed: bool = False
+    goal: Goal = "health"
+    risk_band: Optional[Literal["low", "moderate", "higher"]] = None
+    symptoms: Dict[str, Optional[bool]] = Field(default_factory=dict)
+    recent: Optional[Dict[str, Optional[float]]] = None       # weekly averages: moderate_min, vigorous_min, strength_days
+    diet_preference: Optional[str] = None
+
+
+class LifestyleDay(BaseModel):
+    day: date
+    moderate_min: Optional[int] = Field(default=None, ge=0, le=600)
+    vigorous_min: Optional[int] = Field(default=None, ge=0, le=600)
+    strength: Optional[bool] = None
+    sleep_hours: Optional[float] = Field(default=None, ge=0, le=16)
+    weight_kg: Optional[float] = Field(default=None, ge=25, le=250)
+    waist_cm: Optional[float] = Field(default=None, ge=40, le=200)
+    acne: Optional[int] = Field(default=None, ge=0, le=10)
+    hair_growth: Optional[int] = Field(default=None, ge=0, le=10)
+    mood_low: Optional[int] = Field(default=None, ge=0, le=10)
+    fatigue: Optional[int] = Field(default=None, ge=0, le=10)
+    cravings: Optional[int] = Field(default=None, ge=0, le=10)
+    period_started: Optional[bool] = None
+    note: Optional[str] = Field(default=None, max_length=300)
+
+
+class TrendsRequest(BaseModel):
+    age: Optional[int] = Field(default=None, ge=10, le=60)
+    goal: Goal = "health"
+    entries: List[LifestyleDay] = Field(default_factory=list)
 
 
 @router.get("/health")
@@ -120,3 +175,28 @@ def pcos_summary(req: SummaryRequest):
     return summarise(req.user_id, menstrual_envelope=menstrual, pcos_answers=req.pcos_answers,
                      ultrasound_envelope=req.ultrasound_envelope, age=req.age,
                      age_at_first_period=req.age_at_first_period, reproductive_state=req.reproductive_state)
+
+
+@router.post("/pcos/report-explain")
+def pcos_report_explain(req: ReportRequest):
+    """Explain the numbers from a radiologist's ultrasound report against the 2023 guideline PCOM thresholds."""
+    return explain_report(**req.model_dump())
+
+
+@router.post("/pcos/lifestyle")
+def pcos_lifestyle(req: LifestyleRequest):
+    """Diet, exercise and wellbeing recommendations, guideline-cited, personalised."""
+    return recommend_lifestyle(**req.model_dump())
+
+
+@router.post("/pcos/lifestyle-trends")
+def pcos_lifestyle_trends(req: TrendsRequest):
+    """Weekly trends from a lifestyle log (diagnosed mode), sent in full with the request."""
+    return analyse_log([e.model_dump() for e in req.entries], age=req.age, goal=req.goal)
+
+
+@router.get("/gynae/nearby")
+def gynae_nearby(lat: Optional[float] = None, lon: Optional[float] = None, place: Optional[str] = None,
+                 radius_km: float = 5):
+    """Gynaecologists and women's clinics near a point or a typed place (OpenStreetMap), plus a Google Maps link."""
+    return find_nearby(lat=lat, lon=lon, place=place, radius_km=min(max(radius_km, 1), 25))

@@ -1,0 +1,7 @@
+,crop 88%,zoom (crop 75%),zoom (crop 65%),rotate 90,mirror,brightness +25%,contrast -30%,JPEG q=25,half size,marks + text,ALL copies,Borna pairs matched (of 45150)
+exact pixel hash,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2
+"perceptual hash (upright only, <=10)",0.075,0.0,0.0,0.0,0.0,1.0,1.0,1.0,1.0,1.0,0.5075,81
+"perceptual hash, 8 orientations (<=8)",0.03,0.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.703,27
+deep embedding only (>= 0.95),0.0,0.0,0.0,0.0,0.0,0.975,0.65,0.2,0.35,0.075,0.225,5
+OURS: geometric check alone (copy vs original),1.0,0.995,0.975,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.997,10
+OURS: end to end (suggest + check + group),1.0,1.0,0.95,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.995,10
