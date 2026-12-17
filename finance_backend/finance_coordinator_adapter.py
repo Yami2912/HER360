@@ -279,9 +279,9 @@ def to_coordinator_format(
     blocking_flags = {"missing_critical_documents", "expired_or_conflicting_docs", "budget_constraint_detected"}
     review_flags = {"document_review_required"}
 
-    if flags & blocking_flags:
+    if set(flags) & blocking_flags:
         resolved_assessment = "readiness_action_required"
-    elif flags & review_flags:
+    elif set(flags) & review_flags:
         resolved_assessment = "verification_needed"
     else:
         resolved_assessment = "finance_ready"
