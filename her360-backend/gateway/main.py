@@ -73,6 +73,21 @@ def create_app() -> FastAPI:
         print("Ultrasound model loaded" if load_model() is not None else
               "Ultrasound model not found: scan check will answer MODEL_NOT_AVAILABLE")
 
+    def openapi_with_login():
+        """Adds the green 'Authorize' button to /docs: paste the token from /auth/signup or /auth/login once,
+        and every route you try in the browser sends it."""
+        if app.openapi_schema:
+            return app.openapi_schema
+        from fastapi.openapi.utils import get_openapi
+        schema = get_openapi(title=app.title, version=app.version, routes=app.routes)
+        schema.setdefault("components", {}).setdefault("securitySchemes", {})["HER360Login"] = {
+            "type": "http", "scheme": "bearer", "description": "Paste the token from /auth/signup or /auth/login"}
+        schema["security"] = [{"HER360Login": []}]
+        app.openapi_schema = schema
+        return schema
+
+    app.openapi = openapi_with_login
+
     @app.get("/health", tags=["health"])
     def health():
         return {"status": "ok", "database": config.DATABASE_URL.split("@")[-1].split("/")[-1] if "@" in config.DATABASE_URL else "sqlite",
