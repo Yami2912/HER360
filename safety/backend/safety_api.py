@@ -12,26 +12,29 @@ Sending: DEMO mode uses the stub notifier (prints and stores messages). Real eme
 from __future__ import annotations
 
 import os
-from typing import Optional
+import pathlib
+from typing import Dict, Optional
+
+import numpy as np
+from fastapi import APIRouter, Body, File, Form, Query, UploadFile
+from fastapi.responses import HTMLResponse
+
+from .drivers import EmergencyNumberBlocked, StubNotifier, is_emergency_number
 from .help_content import HELPLINES, REPORT_GUIDES, f4_takedown_notice, f4_triage, image_abuse_steps, report_steps
+from .live import LiveDetector, match_help_words
 from .schemas import (
     ContactsRequest,
     GeoFix,
     ImageAbuseTriageRequest,
     PinRequest,
     SosRequest,
+    SpeechRequest,
     TakedownNoticeRequest,
     Warning_,
     WalkStartRequest,
     envelope,
 )
-
-from fastapi import APIRouter, Body, File, Query, UploadFile
-
-from .drivers import EmergencyNumberBlocked, StubNotifier, is_emergency_number
-from .help_content import HELPLINES, REPORT_GUIDES, image_abuse_steps, report_steps
-from .schemas import ContactsRequest, GeoFix, PinRequest, SosRequest, Warning_, WalkStartRequest, envelope
-from .scorer import AudioScorer, ModelNotLoaded
+from .scorer import AudioScorer, ModelNotLoaded, decode_audio
 from .walk import SafetyService, walk_view
 
 router = APIRouter(prefix="/safety", tags=["safety"])
@@ -39,6 +42,12 @@ router = APIRouter(prefix="/safety", tags=["safety"])
 NOTIFIER = StubNotifier()
 _scorer: Optional[AudioScorer] = None
 _scorer_error: Optional[str] = None
+
+
+_live: Optional[LiveDetector] = None
+TAILS: Dict[str, np.ndarray] = {}      # last 0.5 s of each walk's previous audio chunk (in memory, never saved)
+TAIL_S = 0.5
+BG_MAX_S = 600                         # background calibration uses at most 10 minutes (spread over a longer file)
 
 
 def get_scorer() -> Optional[AudioScorer]:
@@ -51,10 +60,19 @@ def get_scorer() -> Optional[AudioScorer]:
     return _scorer
 
 
+def get_live() -> Optional[LiveDetector]:
+    global _live
+    sc = get_scorer()
+    if sc is not None and (_live is None or _live.scorer is not sc):
+        _live = LiveDetector(sc)
+    return _live if sc is not None else None
+
+
 def reset(model_dir: Optional[str] = None, clock=None) -> SafetyService:
     """Used by tests and the demo to start clean (optionally with another model folder or a fake clock)."""
-    global _scorer, _scorer_error, SERVICE
-    _scorer, _scorer_error = None, None
+    global _scorer, _scorer_error, SERVICE, _live
+    _scorer, _scorer_error, _live = None, None, None
+    TAILS.clear()
     if model_dir:
         os.environ["HER360_SAFETY_MODEL_DIR"] = model_dir
     NOTIFIER.outbox.clear(); NOTIFIER.messages.clear(); CONTACTS.clear()
@@ -68,8 +86,11 @@ SERVICE = SafetyService(NOTIFIER)
 CONTACTS: dict = {}          # user_id -> saved trusted contacts (memory for the demo; PostgreSQL in the team backend)
 
 
-def _walk_env(w, feature="safety_walk", warnings=None):
-    return envelope(feature, "success", "sufficient", walk_view(w, SERVICE), warnings, user_id=w.user_id)
+def _walk_env(w, feature="safety_walk", warnings=None, extra=None):
+    res = walk_view(w, SERVICE)
+    if extra and not w.silent_alert:
+        res = {**res, **extra}
+    return envelope(feature, "success", "sufficient", res, warnings, user_id=w.user_id)
 
 
 def _not_found(walk_id: str):
@@ -174,14 +195,116 @@ async def walk_audio(walk_id: str, file: UploadFile = File(...)):
         w = SERVICE.get(walk_id)
     except KeyError:
         return _not_found(walk_id)
-    sc = get_scorer()
-    if sc is None or not w.listen_audio:
+    live = get_live()
+    if live is None or not w.listen_audio:
         return _walk_env(SERVICE.tick(walk_id), warnings=[Warning_(code="AUDIO_OFF", message="Sound detection is off.")])
     try:
-        scores = sc.score_bytes(await file.read())
+        chunk = decode_audio(await file.read())
     except Exception:
         return _walk_env(SERVICE.tick(walk_id), warnings=[Warning_(code="AUDIO_UNREADABLE", message="Could not read audio.")])
-    return _walk_env(SERVICE.add_scores(walk_id, scores))
+    # short chunks (the live page sends 1 s): prepend the previous 0.5 s so windows keep a 0.5 s hop across chunks
+    y = np.concatenate([TAILS.get(walk_id, np.zeros(0, np.float32)), chunk]) if len(chunk) < 3 * 16000 else chunk
+    TAILS[walk_id] = chunk[-int(TAIL_S * 16000):]
+    r = live.score(w.user_id, y)
+    w.rule = live.profile(w.user_id).rule
+    w = SERVICE.add_scores(walk_id, r["combined"].tolist())
+    return _walk_env(w, extra={"live": _peak(r, w.rule)})
+
+
+def _peak(r: Dict, rule) -> Dict:
+    return {**{k: (round(v, 3) if isinstance(v, float) else v) for k, v in r["peak"].items()},
+            "threshold": round(rule.threshold, 3), "vote": f"{rule.k}/{rule.n}"}
+
+
+@router.post("/walk/{walk_id}/speech")
+def walk_speech(walk_id: str, req: SpeechRequest):
+    """What the phone's speech recogniser heard. A help word ("help", "bachao", "chhodo", ...) starts the countdown."""
+    try:
+        SERVICE.get(walk_id)
+    except KeyError:
+        return _not_found(walk_id)
+    phrase = match_help_words(req.text)
+    w = SERVICE.help_word(walk_id, phrase) if phrase else SERVICE.tick(walk_id)
+    return _walk_env(w)             # never echo which word: the screen must not say why a countdown started
+
+
+# ---------- personal calibration (background + her own screams) and practice scoring ----------
+def _no_live(user_id: str = None):
+    return envelope("safety_personal", "error", "not_applicable", {}, [Warning_(
+        code="MODEL_NOT_LOADED", message=f"No detector loaded: {_scorer_error or 'copy the notebook export into safety/models/'}")],
+        user_id)
+
+
+@router.post("/personal/{user_id}/background")
+async def personal_background(user_id: str, file: UploadFile = File(...)):
+    """30-120 s of the place she is in, with no screaming. Sets her alarm threshold just above it."""
+    live = get_live()
+    if live is None:
+        return _no_live(user_id)
+    try:
+        y = decode_audio(await file.read())
+    except Exception as e:
+        return envelope("safety_personal", "error", "not_applicable", {}, [Warning_(code="AUDIO_UNREADABLE",
+                        message=str(e)[:200])], user_id)
+    if len(y) > BG_MAX_S * 16000:        # long recordings (a whole walk): 20 evenly spread 30-s slices = 10 minutes
+        n, step = 30 * 16000, len(y) // 20
+        y = np.concatenate([y[i:i + n] for i in range(0, len(y) - n + 1, step)][:20])
+    if len(y) < 10 * 16000:
+        return envelope("safety_personal", "insufficient_data", "insufficient", {}, [Warning_(
+            code="TOO_SHORT", message="Record at least 10 seconds of background (30-60 s is better).")], user_id)
+    return envelope("safety_personal", "success", "sufficient", live.calibrate_background(user_id, y), user_id=user_id)
+
+
+@router.post("/personal/{user_id}/scream")
+async def personal_scream(user_id: str, file: UploadFile = File(...)):
+    """One recording of her scream (1-5 s). Repeat 3-5 times."""
+    live = get_live()
+    if live is None:
+        return _no_live(user_id)
+    res = live.enroll_scream(user_id, decode_audio(await file.read()))
+    return envelope("safety_personal", "success", "sufficient", res, user_id=user_id)
+
+
+@router.get("/personal/{user_id}")
+def personal_get(user_id: str):
+    live = get_live()
+    return _no_live(user_id) if live is None else envelope("safety_personal", "success", "sufficient",
+                                                            live.profile(user_id).to_dict(), user_id=user_id)
+
+
+@router.delete("/personal/{user_id}")
+def personal_reset(user_id: str):
+    live = get_live()
+    return _no_live(user_id) if live is None else envelope("safety_personal", "success", "sufficient",
+                                                            live.reset(user_id), user_id=user_id)
+
+
+@router.post("/live/score")
+async def live_score(user_id: str = Form(...), file: UploadFile = File(...)):
+    """Practice mode: scores a chunk without a walk (for the live meter while rehearsing)."""
+    live = get_live()
+    if live is None:
+        return _no_live(user_id)
+    chunk = decode_audio(await file.read())
+    key = "practice:" + user_id                      # keep the 0.5 s overlap between practice chunks too
+    y = np.concatenate([TAILS.get(key, np.zeros(0, np.float32)), chunk]) if len(chunk) < 3 * 16000 else chunk
+    TAILS[key] = chunk[-int(TAIL_S * 16000):]
+    r = live.score(user_id, y)
+    rule = live.profile(user_id).rule
+    return envelope("safety_live", "success", "sufficient", {**_peak(r, rule),
+                    "would_alarm": int((r["combined"] >= rule.threshold).sum()) >= rule.k}, user_id=user_id)
+
+
+@router.get("/demo", response_class=HTMLResponse)
+def demo_page():
+    """Live demo page: microphone -> backend every second; help words via the browser's speech recogniser."""
+    return (pathlib.Path(__file__).parent / "demo_web" / "index.html").read_text(encoding="utf-8")
+
+
+@router.get("/demo/outbox")
+def demo_outbox():
+    """DEMO ONLY: the messages the stub notifier 'sent' (nothing leaves this machine)."""
+    return envelope("safety_demo_outbox", "success", "not_applicable", {"messages": list(NOTIFIER.messages[-10:])})
 
 
 @router.post("/walk/{walk_id}/location")

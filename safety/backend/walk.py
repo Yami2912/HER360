@@ -105,6 +105,8 @@ class Walk:
     closest_m: Optional[float] = None
     stop_flagged: bool = False                 # one check-in per stop until she moves again
     off_route_flagged: bool = False
+    rule: Optional[AlarmRule] = None           # her personal calibrated rule (live mode); None = service default
+    trigger_note: Optional[str] = None         # internal only (e.g. which help word); never shown on her screen
 
 
 class SafetyService:
@@ -181,7 +183,7 @@ class SafetyService:
         w = self.tick(walk_id)
         if w.state != "active" or not w.listen_audio:
             return w
-        r = self.rule
+        r = w.rule or self.rule
         for s in scores:
             w.recent_scores.append(float(s))
             w.windows_scored += 1
@@ -192,6 +194,14 @@ class SafetyService:
                 w.last_alarm_at = now
                 self._start_countdown(w, "sound", COUNTDOWN_S)
                 break
+        return w
+
+    def help_word(self, walk_id: str, phrase: str) -> Walk:
+        """Speech recogniser heard a help word ("help", "bachao", ...): same cancellable countdown as a scream."""
+        w = self.tick(walk_id)
+        if w.state == "active":
+            w.trigger_note = phrase
+            self._start_countdown(w, "keyword", COUNTDOWN_S)
         return w
 
     def cancel_countdown(self, walk_id: str, pin: Optional[str] = None) -> Walk:

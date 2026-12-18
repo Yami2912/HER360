@@ -1,4 +1,5 @@
 """API routes (envelope shape, audio scoring, walk flow) and the Coordinator adapter's privacy rules."""
+import numpy as np
 import pytest
 from fastapi.testclient import TestClient
 
@@ -110,3 +111,32 @@ def test_paused_context_passes_nothing(client):
     assert env["status"] == "paused"
     assert AD.to_career_inputs(env) == {} and AD.to_coordinator_format(env)["details"] == {}
     assert AD.to_coordinator_format(env)["flags"] == []
+
+
+def test_v3_two_stage_scorer(tmp_path):
+    """A tiny v3 export (log-mel summary as stage 2): silence scores 0; the gate follows stage 1."""
+    import json, joblib
+    from sklearn.ensemble import RandomForestClassifier
+    from sklearn.linear_model import LogisticRegression
+    from safety.backend.scorer import AudioScorer, melstats
+    from safety.ml import audio_features as AF
+    rng = np.random.default_rng(0)
+    t = np.arange(AF.SR) / AF.SR
+    hi = [0.3 * np.sin(2 * np.pi * rng.uniform(1500, 2500) * t) for _ in range(30)]
+    lo = [0.3 * np.sin(2 * np.pi * rng.uniform(100, 300) * t) for _ in range(30)]
+    W = np.stack(hi + lo).astype(np.float32)
+    y_dis = np.array([1] * 30 + [0] * 30)
+    s1 = RandomForestClassifier(50, random_state=0).fit(AF.batch_features(W, "mfcc_plus", normalize=True), y_dis)
+    s2 = LogisticRegression(max_iter=1000).fit(np.stack([melstats(w) for w in W]), np.where(y_dis == 1, 0, 3))
+    joblib.dump(s1, tmp_path / "stage1_rf.joblib"); joblib.dump(s2, tmp_path / "stage2_lr.joblib")
+    rule = {"threshold": 0.5, "k": 3, "n": 4, "refractory_s": 10.0, "t1": 0.5}
+    cfg = {"version": "v3", "classes": ["scream", "cry", "laugh", "speech", "other"], "distress": ["scream", "cry"],
+           "embedding": "melstats", "stage1_model": "stage1_rf.joblib", "stage2_model": "stage2_lr.joblib",
+           "rules": {"two-stage@5": rule, "stage 1 only@5": rule}, "default": {"method": "two-stage", "budget_per_hour": 5}}
+    (tmp_path / "alarm_config.json").write_text(json.dumps(cfg))
+    sc = AudioScorer(str(tmp_path))
+    assert sc.method == "two-stage" and sc.rule.k == 3
+    loud_hi = np.tile(hi[0], 3).astype(np.float32)
+    assert min(sc.score_array(loud_hi)) > 0.5
+    assert max(sc.score_array(np.zeros(3 * AF.SR, np.float32))) == 0.0
+    assert max(sc.score_array(np.tile(lo[0], 3).astype(np.float32))) < 0.5

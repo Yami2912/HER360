@@ -12,3 +12,7 @@ requests
 torch            # only for the CNN in the notebook
 pytest
 httpx            # for FastAPI's TestClient
+
+# optional, for the v3 two-stage model's stage 2 (YAMNet) in the backend:
+# tensorflow>=2.15
+# tensorflow-hub>=0.16

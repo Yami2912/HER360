@@ -169,7 +169,8 @@ def find_fime_source():
     if os.path.exists(FIME_ZIP):
         return "zip", FIME_ZIP
     zips = [z for z in glob.glob(os.path.join(DATA_ROOT, "**", "*.zip"), recursive=True)
-            if os.path.basename(z) != os.path.basename(CODE_ZIP) and "results_F1" not in z]
+            if os.path.basename(z) != os.path.basename(CODE_ZIP) and "results_F1" not in z
+            and "her360" not in os.path.basename(z).lower()]          # our own code / model zips are never Fime
     if len(zips) == 1:
         return "zip", zips[0]
     if len(zips) > 1:

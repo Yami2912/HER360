@@ -48,6 +48,14 @@ safety/
 `False` (v1), then Save Version → Save & Run All. Results appear in the Output tab (`results_F1_v2/` or `results_F1/`).
 `notebooks/check_fime_screams.py` (one cell) checks what the Women/Child/Normal clips contain.
 
+**v3 (two-stage, multi-source): `notebooks/F1_v3_two_stage.ipynb`.** Same Kaggle setup (Internet ON; GPU T4 optional,
+it speeds up YAMNet). It downloads Nonspeech7k (Zenodo 6967442, CC BY-NC-SA 4.0, 2.5 GB) and LibriSpeech dev-clean
+(OpenSLR 12, 337 MB) itself. Stage 1 = MFCC+ random forest, stage 2 = YAMNet embeddings + 5-class logistic regression
+(scream, cry, laugh, speech, other); thresholds and vote rule are tuned together on calibration audio and validation
+walks only, then tested on DESED and on test walks. Outputs go to `results_F1_v3/` (tables 1-5, figure, export/).
+Copy `results_F1_v3/export/` into `safety/models/` to serve it; without TensorFlow the backend falls back to the
+stage-1 rule calibrated for the same budget.
+
 **Colab:**
 
 1. Download the Fime dataset: https://data.mendeley.com/datasets/gfvsdtnf3v/1 → **Download All**.
@@ -79,6 +87,40 @@ Main routes: `GET /safety/health`, `POST /safety/audio/score`, `PUT|GET /safety/
 `POST /safety/walk/{id}/audio | /location | /cancel | /checkin | /arrived | /sos` (cancel, checkin and arrived take
 `{"pin": "...."}` when a PIN is set), `GET /safety/walk/{id}`, `POST /safety/sos`, `GET /safety/help/image-abuse?age=`,
 `GET /safety/help/report?situation=&age=`, `GET /safety/helplines`, `GET /safety/context/{user_id}`.
+
+## Live demo: Walk With Me tuned to you (`/safety/demo`)
+
+The research notebooks measure one fixed detector for everyone. The live demo tunes it to one person and one place,
+the way Face ID enrols a face:
+
+| Part | What it does |
+| --- | --- |
+| General detectors | our v3 two-stage model **and** YAMNet's own AudioSet scores for Screaming, Yell, Crying, Wail, Whimper; the higher counts |
+| Background calibration | 30 s of the room/street, no screaming: threshold set just above the highest score it reached |
+| Scream enrolment | 3-5 recordings of her scream: windows that sound like them (YAMNet embedding), are as high-pitched and clearly louder than the background count as hers; the threshold moves halfway between background and her weakest scream |
+| Help words | the browser's speech recogniser (Chrome; en-IN / hi-IN / mr-IN) sends text; "help", "bachao", "chhodo", "koi hai", "बचाओ", ... start the same cancellable countdown |
+
+Nothing here changes the model's weights: the "fine-tuning" is to her voice and place (thresholds and enrolled
+examples), which needs seconds, not a GPU. Audio is never saved; Chrome's speech recogniser does send audio to Google.
+
+**Run it (Python 3.10-3.12 recommended):**
+```
+pip install -r safety/requirements.txt scikit-learn==1.6.1 tensorflow tensorflow-hub
+# copy the v3 export (stage1_rf.joblib, stage2_lr.joblib, alarm_config.json) into safety/models/
+uvicorn safety.backend.safety_app:app --port 8000
+# open http://localhost:8000/safety/demo in Chrome, allow the microphone
+```
+First start downloads YAMNet (about 15 MB, internet needed). Without TensorFlow the page still works with the
+stage-1 model, but YAMNet's AudioSet scores are off and enrolment uses MFCC features (weaker).
+`scikit-learn==1.6.1` matters: the models were saved by Kaggle's version.
+
+## Street evaluation (`notebooks/F1_street_eval.ipynb`)
+
+Uses your own walk recording(s) (any phone format) with the v3 export and held-out test screams (Fime test split,
+Nonspeech7k test set): (1) false alarms per hour on the walk with the v3 rules as shipped, (2) route calibration on
+the first half of the walk, tested on the second half, (3) test screams mixed into the street audio at -5 to +10 dB,
+(4) 3-s clips around every false alarm to listen to and label. The recording stays private (bystanders' voices):
+only scores and short clips for your own listening are written.
 
 ## F1 results so far (Kaggle, 13-14 Dec 2026)
 

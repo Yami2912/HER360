@@ -144,3 +144,13 @@ def mix_at_snr(background: np.ndarray, event: np.ndarray, start: int, snr_db: fl
     if peak > 1.0:
         out = out / peak
     return out
+
+
+def spectral_centroid_hz(windows) -> np.ndarray:
+    """Average spectral centroid (Hz) of each window: higher = brighter / higher-pitched sound."""
+    import librosa
+    out = []
+    for w in windows:
+        S = np.abs(librosa.stft(fix_length(w), n_fft=N_FFT, hop_length=HOP_LENGTH)) + 1e-10
+        out.append(float(librosa.feature.spectral_centroid(S=S, sr=SR).mean()))
+    return np.array(out)

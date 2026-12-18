@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HER360 · Walk With Me (live demo)</title>
+<style>
+  :root { --bg:#fbf8f6; --card:#fff; --ink:#22181c; --muted:#7a6b70; --line:#eadfe2; --accent:#8e2c55;
+          --ok:#2f7d5b; --warn:#c77700; --bad:#c0392b; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding:18px 20px 8px; }
+  header h1 { margin:0; font-size:20px; letter-spacing:.2px; }
+  header p { margin:4px 0 0; color:var(--muted); font-size:13px; }
+  main { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:14px; padding:12px 20px 30px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; }
+  .card h2 { margin:0 0 10px; font-size:15px; }
+  label { display:block; font-size:12px; color:var(--muted); margin:8px 0 3px; }
+  input, select { width:100%; padding:8px 10px; border:1px solid var(--line); border-radius:9px; font:inherit; }
+  .row { display:flex; gap:8px; } .row > * { flex:1; }
+  button { font:inherit; border:0; border-radius:10px; padding:10px 14px; cursor:pointer; background:var(--accent); color:#fff; margin-top:10px; }
+  button.secondary { background:#efe6e9; color:var(--ink); }
+  button.danger { background:var(--bad); }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  .status { font-size:28px; font-weight:650; margin:4px 0; }
+  .meter { height:16px; background:#f1eaec; border-radius:9px; position:relative; overflow:hidden; margin:6px 0 2px; }
+  .meter > div { height:100%; width:0; background:var(--ok); transition:width .15s; }
+  .meter .thr { position:absolute; top:-2px; bottom:-2px; width:2px; background:var(--ink); }
+  .small { font-size:12px; color:var(--muted); }
+  .bars { display:grid; grid-template-columns:90px 1fr 42px; gap:4px 8px; align-items:center; font-size:12px; margin-top:8px; }
+  .bars .b { height:8px; background:#f1eaec; border-radius:5px; overflow:hidden; } .bars .b > div { height:100%; width:0; background:var(--accent); }
+  .pill { display:inline-block; padding:2px 8px; border-radius:20px; background:#f1eaec; font-size:12px; margin:2px 4px 0 0; }
+  #countdown { display:none; text-align:center; padding:18px; border-radius:14px; background:#fff4e5; border:1px solid #f3d6a8; margin-top:10px; }
+  #countdown .num { font-size:54px; font-weight:700; color:var(--warn); }
+  #alerted { display:none; padding:16px; border-radius:14px; background:#fdecea; border:1px solid #f5c2bd; margin-top:10px; }
+  #log { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:12px; max-height:210px; overflow:auto; white-space:pre-wrap; background:#faf6f7; border-radius:9px; padding:8px; }
+  .transcript { min-height:22px; font-style:italic; color:var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>HER360 · Walk With Me — live detector</h1>
+  <p>Demo mode: alerts go to the on-screen outbox only. Emergency numbers are never contacted. Audio is scored and dropped, never saved.</p>
+</header>
+<main>
+  <section class="card">
+    <h2>1 · Setup</h2>
+    <div class="row">
+      <div><label>Your user id</label><input id="uid" value="demo-user"></div>
+      <div><label>Your name (shown to contacts)</label><input id="uname" value="Yami"></div>
+    </div>
+    <div class="row">
+      <div><label>Trusted contact</label><input id="cname" value="Riya"></div>
+      <div><label>Contact phone</label><input id="cphone" value="+91 98765 43210"></div>
+    </div>
+    <div class="row">
+      <div><label>Safety PIN (optional)</label><input id="pin" inputmode="numeric" placeholder="4-6 digits"></div>
+      <div><label>Duress PIN (optional)</label><input id="dpin" inputmode="numeric" placeholder="different PIN"></div>
+    </div>
+    <div class="row">
+      <div><label>Destination</label><input id="dest" value="Home"></div>
+      <div><label>ETA (minutes)</label><input id="eta" type="number" value="20"></div>
+    </div>
+    <label>Help-word language (speech recogniser)</label>
+    <select id="lang"><option value="en-IN">English (India)</option><option value="hi-IN">Hindi</option><option value="mr-IN">Marathi</option></select>
+    <p class="small" id="modelinfo">Checking detector…</p>
+  </section>
+
+  <section class="card">
+    <h2>2 · Tune it to you (about 1 minute)</h2>
+    <p class="small">Do this where you will demo. Background first, then your scream 3–5 times.</p>
+    <button id="bgBtn" class="secondary">Record background (30 s, stay quiet)</button>
+    <label>…or use a recording of your route as background (m4a / mp3 / wav, no screaming)</label>
+    <input type="file" id="bgFile" accept="audio/*">
+    <button id="scBtn" class="secondary">Record my scream (3 s)</button>
+    <button id="rsBtn" class="secondary">Reset my tuning</button>
+    <div id="calib" class="small" style="margin-top:10px"></div>
+    <button id="practiceBtn" class="secondary">Practice meter (no walk)</button>
+  </section>
+
+  <section class="card">
+    <h2>3 · Walk</h2>
+    <div class="status" id="state">Not walking</div>
+    <div class="meter"><div id="mfill"></div><span class="thr" id="mthr" style="left:60%"></span></div>
+    <div class="small">Danger score (line = your alarm threshold) · <span id="mlabel">–</span></div>
+    <div class="bars">
+      <span>Trained model</span><div class="b"><div id="bgen"></div></div><span id="vgen">–</span>
+      <span>AudioSet scream</span><div class="b"><div id="baud"></div></div><span id="vaud">–</span>
+      <span>Your voice</span><div class="b"><div id="bper"></div></div><span id="vper">–</span>
+    </div>
+    <div style="margin-top:8px"><span class="small">Heard: </span><span class="transcript" id="heard"></span></div>
+    <button id="startBtn">Start walk with me</button>
+    <button id="homeBtn" class="secondary" disabled>I'm home</button>
+    <button id="sosBtn" class="danger" disabled>SOS now</button>
+    <div id="countdown">
+      <div>Check-in pending</div><div class="num" id="cnum">10</div>
+      <input id="cpin" inputmode="numeric" placeholder="PIN (if you set one)" style="max-width:220px">
+      <br><button id="cancelBtn">I'm OK</button>
+    </div>
+    <div id="alerted"><b>Contacts alerted.</b><div class="small" id="outbox"></div>
+      <div class="small">On a real phone the app would also offer to open the dialler with 112.</div></div>
+  </section>
+
+  <section class="card">
+    <h2>Log</h2>
+    <div id="log"></div>
+  </section>
+</main>
+
+<script>
+const API = location.pathname.replace(/\/demo\/?$/, "");     // .../safety
+const $ = id => document.getElementById(id);
+const log = m => { const t = new Date().toLocaleTimeString(); $("log").textContent = `${t}  ${m}\n` + $("log").textContent; };
+let walkId = null, ctx = null, proc = null, stream = null, buf = [], sending = false, mode = null, recognizer = null;
+let recording = null;  // {samples:[], need:n, done:fn}
+
+async function api(path, opts = {}) {
+  const r = await fetch(API + path, opts);
+  return r.json();
+}
+function wav16(samples) {           // Float32 16 kHz mono -> WAV bytes
+  const b = new ArrayBuffer(44 + samples.length * 2), v = new DataView(b);
+  const w = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  w(0, "RIFF"); v.setUint32(4, 36 + samples.length * 2, true); w(8, "WAVE"); w(12, "fmt ");
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 16000, true);
+  v.setUint32(28, 32000, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, "data");
+  v.setUint32(40, samples.length * 2, true);
+  for (let i = 0; i < samples.length; i++) { const s = Math.max(-1, Math.min(1, samples[i])); v.setInt16(44 + i * 2, s * 32767, true); }
+  return new Blob([b], { type: "audio/wav" });
+}
+function resample(x, from) {         // linear resampling to 16 kHz (if the browser ignores sampleRate)
+  if (from === 16000) return x;
+  const r = from / 16000, n = Math.floor(x.length / r), y = new Float32Array(n);
+  for (let i = 0; i < n; i++) { const p = i * r, j = Math.floor(p), f = p - j; y[i] = x[j] * (1 - f) + (x[j + 1] || 0) * f; }
+  return y;
+}
+async function mic() {
+  if (ctx) return;
+  stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+  ctx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 16000 });
+  const src = ctx.createMediaStreamSource(stream);
+  proc = ctx.createScriptProcessor(4096, 1, 1);
+  proc.onaudioprocess = e => {
+    const x = resample(new Float32Array(e.inputBuffer.getChannelData(0)), ctx.sampleRate);
+    if (recording) { recording.samples.push(...x); if (recording.samples.length >= recording.need) { const r = recording; recording = null; r.done(new Float32Array(r.samples.slice(0, r.need))); } }
+    if (mode) { buf.push(...x); if (buf.length >= 16000 && !sending) { const chunk = new Float32Array(buf.splice(0, 16000)); sendChunk(chunk); } }
+  };
+  src.connect(proc); proc.connect(ctx.destination);
+  log("microphone on (" + ctx.sampleRate + " Hz)");
+}
+function record(seconds) { return new Promise(res => { recording = { samples: [], need: Math.round(seconds * 16000), done: res }; }); }
+
+function showScores(l) {
+  if (!l) return;
+  const pct = v => Math.round(100 * Math.min(1, v || 0)) + "%";
+  $("mfill").style.width = pct(l.combined);
+  $("mfill").style.background = l.combined >= l.threshold ? "var(--bad)" : (l.combined >= 0.6 * l.threshold ? "var(--warn)" : "var(--ok)");
+  $("mthr").style.left = pct(l.threshold);
+  $("mlabel").textContent = (l.label || "–") + ` · rule ${l.vote} above ${l.threshold}`;
+  [["gen", l.general], ["aud", l.audioset], ["per", l.personal]].forEach(([k, v]) => { $("b" + k).style.width = pct(v); $("v" + k).textContent = (v || 0).toFixed(2); });
+}
+async function sendChunk(chunk) {
+  sending = true;
+  const fd = new FormData(); fd.append("file", wav16(chunk), "chunk.wav");
+  try {
+    if (mode === "walk" && walkId) {
+      const r = await api(`/walk/${walkId}/audio`, { method: "POST", body: fd });
+      showScores(r.result.live); render(r.result);
+    } else if (mode === "practice") {
+      fd.append("user_id", $("uid").value);
+      const r = await api(`/live/score`, { method: "POST", body: fd });
+      if (r.result) { showScores(r.result); $("state").textContent = r.result.would_alarm ? "Would alarm" : "Practice"; }
+    }
+  } catch (e) { log("send failed: " + e); }
+  sending = false;
+}
+
+function render(v) {
+  if (!v) return;
+  const s = v.state;
+  $("state").textContent = { active: "Walking · listening", countdown: "Check-in pending", alerted: "Alert sent", ended: "Walk ended" }[s] || s;
+  $("countdown").style.display = s === "countdown" ? "block" : "none";
+  if (s === "countdown") $("cnum").textContent = v.countdown_seconds_left ?? "";
+  $("homeBtn").disabled = $("sosBtn").disabled = !(s === "active" || s === "countdown");
+  if (s === "alerted" && $("alerted").style.display !== "block") {
+    $("alerted").style.display = "block";
+    api("/demo/outbox").then(r => { $("outbox").textContent = (r.result.messages || []).slice(-1)[0] || ""; });
+    log("ALERT: contacts notified");
+  }
+  if (s === "ended" || s === "alerted") stopWalk(false);
+}
+
+async function loadInfo() {
+  const r = await api("/health"), m = r.audio_model;
+  $("modelinfo").textContent = m ? `Detector: ${m.model} · tuned for ${m.budget_per_hour} false alarms/h${m.note ? " · " + m.note : ""}`
+                                 : "Detector NOT loaded: " + r.audio_model_error;
+}
+
+$("bgBtn").onclick = async () => {
+  await mic(); $("bgBtn").disabled = true;
+  for (let i = 30; i > 0; i -= 5) { $("calib").textContent = `Recording background… ${i}s left (stay quiet, normal room noise is fine)`; if (i === 30) var p = record(30); await new Promise(r => setTimeout(r, 5000)); }
+  const y = await p;
+  const fd = new FormData(); fd.append("file", wav16(y), "bg.wav");
+  const r = await api(`/personal/${encodeURIComponent($("uid").value)}/background`, { method: "POST", body: fd });
+  const x = r.result || {};
+  $("calib").textContent = r.status === "success"
+    ? `Background done: highest score ${x.background_max_score}, alarm threshold now ${x.rule.threshold.toFixed(2)} (vote ${x.rule.k}/${x.rule.n}); false alarms in this background: ${x.background_false_alarms}.`
+    : (r.warnings[0] || {}).message;
+  log("background calibrated"); $("bgBtn").disabled = false;
+};
+$("bgFile").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  $("calib").textContent = `Calibrating on ${f.name}… (a long walk takes a few minutes)`;
+  const fd = new FormData(); fd.append("file", f, f.name);
+  const r = await api(`/personal/${encodeURIComponent($("uid").value)}/background`, { method: "POST", body: fd });
+  const x = r.result || {};
+  $("calib").textContent = r.status === "success"
+    ? `Route background done (${x.background_seconds}s used): highest score ${x.background_max_score}, threshold ${x.rule.threshold.toFixed(2)}; false alarms in it: ${x.background_false_alarms}.`
+    : (r.warnings[0] || {}).message;
+  log("background calibrated from file " + f.name);
+};
+$("scBtn").onclick = async () => {
+  await mic(); $("scBtn").disabled = true;
+  for (const n of [3, 2, 1]) { $("calib").textContent = `Scream in ${n}…`; await new Promise(r => setTimeout(r, 700)); }
+  $("calib").textContent = "SCREAM NOW (3 s)";
+  const y = await record(3);
+  const fd = new FormData(); fd.append("file", wav16(y), "scream.wav");
+  const r = await api(`/personal/${encodeURIComponent($("uid").value)}/scream`, { method: "POST", body: fd });
+  const x = r.result || {};
+  $("calib").textContent = `Scream ${x.screams_enrolled ? "#" + Math.ceil(x.screams_enrolled / 2) : ""} recorded. ` +
+    (x.would_trigger ? "This scream WOULD trigger the alarm ✓" : "This one would NOT trigger yet — try louder / longer, or record again.") +
+    (x.reason ? " (" + x.reason + ")" : "") + (x.peak ? ` Peak score ${x.peak.combined.toFixed(2)} (${x.peak.label || ""}).` : "");
+  log("scream recorded"); $("scBtn").disabled = false;
+};
+$("rsBtn").onclick = async () => { await api(`/personal/${encodeURIComponent($("uid").value)}`, { method: "DELETE" }); $("calib").textContent = "Tuning reset."; };
+$("practiceBtn").onclick = async () => {
+  await mic();
+  if (mode === "practice") { mode = null; $("practiceBtn").textContent = "Practice meter (no walk)"; $("state").textContent = "Not walking"; return; }
+  if (mode === "walk") return;
+  mode = "practice"; buf = []; $("practiceBtn").textContent = "Stop practice"; log("practice meter on");
+};
+
+function startSpeech() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { log("speech recogniser not available in this browser (use Chrome) — help words off"); return; }
+  recognizer = new SR(); recognizer.lang = $("lang").value; recognizer.continuous = true; recognizer.interimResults = true;
+  let lastSent = "";
+  recognizer.onresult = e => {
+    const res = e.results[e.results.length - 1], text = res[0].transcript.trim();
+    $("heard").textContent = text;
+    if (walkId && text && text !== lastSent) { lastSent = text; api(`/walk/${walkId}/speech`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text }) }).then(r => render(r.result)); }
+  };
+  recognizer.onend = () => { if (mode === "walk") try { recognizer.start(); } catch (e) {} };
+  recognizer.onerror = e => log("speech: " + e.error);
+  try { recognizer.start(); log("listening for help words (" + recognizer.lang + ")"); } catch (e) {}
+}
+
+$("startBtn").onclick = async () => {
+  await mic();
+  const uid = $("uid").value;
+  const c = await api(`/contacts/${encodeURIComponent(uid)}`, { method: "PUT", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ contacts: [{ name: $("cname").value, phone: $("cphone").value }] }) });
+  if (c.status !== "success") { log("contact refused: " + (c.warnings[0] || {}).message); return; }
+  const body = { user_id: uid, display_name: $("uname").value, destination_label: $("dest").value, eta_minutes: +$("eta").value };
+  if ($("pin").value) body.safety_pin = $("pin").value;
+  if ($("dpin").value) body.duress_pin = $("dpin").value;
+  const r = await api("/walk/start", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  if (r.status !== "success") { log("could not start: " + JSON.stringify(r.warnings)); return; }
+  walkId = r.result.walk_id; mode = "walk"; buf = []; $("alerted").style.display = "none";
+  $("startBtn").disabled = true; render(r.result); log("walk started " + walkId); startSpeech();
+  if (navigator.geolocation) navigator.geolocation.watchPosition(p => walkId && api(`/walk/${walkId}/location`, { method: "POST",
+    headers: { "Content-Type": "application/json" }, body: JSON.stringify({ lat: p.coords.latitude, lon: p.coords.longitude, accuracy_m: p.coords.accuracy }) }), () => {}, { enableHighAccuracy: true });
+  poll();
+};
+async function poll() { while (walkId) { const r = await api(`/walk/${walkId}`); render(r.result); await new Promise(r => setTimeout(r, 1000)); } }
+function stopWalk(reset = true) {
+  mode = null; if (recognizer) { try { recognizer.onend = null; recognizer.stop(); } catch (e) {} recognizer = null; }
+  $("startBtn").disabled = false; if (reset) walkId = null; else setTimeout(() => (walkId = null), 1500);
+}
+const pinBody = () => ($("cpin").value ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pin: $("cpin").value }) } : { method: "POST" });
+$("cancelBtn").onclick = async () => { const r = await api(`/walk/${walkId}/cancel`, pinBody()); render(r.result); $("cpin").value = ""; log("cancel pressed"); };
+$("homeBtn").onclick = async () => { const r = await api(`/walk/${walkId}/arrived`, pinBody()); render(r.result); log("arrived"); };
+$("sosBtn").onclick = async () => { const r = await api(`/walk/${walkId}/sos`, { method: "POST" }); render(r.result); log("SOS pressed"); };
+loadInfo();
+</script>
+</body>
+</html>

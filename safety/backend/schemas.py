@@ -104,3 +104,7 @@ class TakedownNoticeRequest(BaseModel):
     offending_url_or_handle: str = Field(min_length=2, max_length=300)
     incident_date: Optional[str] = Field(default=None, max_length=60)
     complainant_label: str = Field(default="Affected Individual", min_length=1, max_length=80)
+
+
+class SpeechRequest(BaseModel):
+    text: str = Field(min_length=1, max_length=500)     # what the phone's speech recogniser heard (not stored)
