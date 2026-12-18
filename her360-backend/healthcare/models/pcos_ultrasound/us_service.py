@@ -67,7 +67,7 @@ def describe_reliability(cfg):
 
     def _rates(v):
         if "sensitivity" in v and "specificity" in v:
-            return (f": caught {round(100 * v['sensitivity'])}% of PCOS scans and correctly cleared "
+            return (f", catching {round(100 * v['sensitivity'])}% of PCOS scans and correctly clearing "
                     f"{round(100 * v['specificity'])}% of normal scans")
         return ""
     parts = [f"On a hospital never used in training (Borna): AUROC {v['auroc']}{_rates(v)}" for _, v in unseen]

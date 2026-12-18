@@ -1,18 +1,18 @@
 {
- "model_version": "pcos_us_multisource_vit_small_patch16_224_v3.1",
- "arch": "vit_small_patch16_224",
+ "model_version": "pcos_us_multisource_vgg16_lastblock_v7",
+ "arch": "vgg16.tv_in1k",
+ "fine_tuning": "S1: last convolutional block + new head",
  "trained_on": "pcosgen+borna",
  "img_size": 224,
- "threshold_higher": 0.9272,
+ "threshold_higher": 0.3231,
  "threshold_rule": "balanced (Youden) on validation images",
- "training": "robust augmentation + equal PCOS/normal counts by augmented copies (training only)",
+ "training": "scanner-style augmentation + class-balanced sampling (D1)",
  "training_counts": {
   "run": "app model",
-  "pcos_before": 157,
-  "normal_before": 127,
-  "augmented_copies_added": 30,
-  "pcos_after": 157,
-  "normal_after": 157
+  "scans": 284,
+  "pcos": 157,
+  "normal": 127,
+  "validation_scans": 75
  },
  "normalise": {
   "mean": 0.449,
@@ -30,21 +30,31 @@
  },
  "metrics": {
   "external: borna (5-part cross-fitted estimate)": {
-   "auroc": 0.942,
+   "auroc": 0.938,
    "ci": [
-    0.892,
-    0.982
+    0.886,
+    0.981
    ],
-   "sensitivity": 0.956,
-   "specificity": 0.842,
-   "bal_acc": 0.899,
+   "sensitivity": 1.0,
+   "specificity": 0.763,
+   "bal_acc": 0.882,
+   "n": 151
+  },
+  "unseen hospital: borna, never in training (v6, 5 seeds)": {
+   "auroc": 0.864,
+   "auroc_sd": 0.006,
+   "sensitivity": 0.669,
+   "specificity": 0.821,
+   "bal_acc": 0.745,
+   "seeds": 5,
    "n": 151
   },
   "internal test": {
-   "auroc": 0.932,
+   "auroc": 0.94,
    "n": 37
   }
  },
- "note": "Performance is the cross-fitted estimate; this final model was trained on all of Borna, so no untouched Borna scans remain.",
- "created": "2026-12-13"
+ "sha256": "140704ad0dc5b850a7804f9a8e33f67b5d85e98158346caa5df8cb57c13a3230",
+ "note": "Chosen for its accuracy on a hospital never seen in training (v6). The cross-fitted estimate is for the same recipe and seed; this final model was trained on all of Borna, so no untouched Borna scans remain.",
+ "created": "2026-12-18"
 }

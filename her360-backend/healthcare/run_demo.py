@@ -2,7 +2,7 @@
 HER360 Healthcare demo (Menstrual + PCOS): run   python run_demo.py   from this folder, then open http://127.0.0.1:8000
 
 Data is saved in her360_demo.db in this folder (SQLite). To use PostgreSQL instead, set HER360_DATABASE_URL first.
-The ultrasound model must be at models/pcos_ultrasound/deploy/pcos_us_model.pt (from the team Drive / Kaggle v3.1 run).
+The ultrasound model must be at models/pcos_ultrasound/deploy/pcos_us_model.pt (from the team Drive / Kaggle v7 run).
 """
 import os
 import pathlib

@@ -15,7 +15,7 @@ If torch is slow to download, use the smaller CPU build:
 `pip install torch --index-url https://download.pytorch.org/whl/cpu`
 
 ## 2. Put the ultrasound model in place
-Copy `pcos_us_model.pt` (about 85 MB, from Drive: the v3.1 run) into
+Copy `pcos_us_model.pt` (about 59 MB, from Drive: the v7 VGG16 run) into
 `models\pcos_ultrasound\deploy\`. `pcos_us_config.json` is already there.
 Without the model, everything works except the Ultrasound image tab.
 

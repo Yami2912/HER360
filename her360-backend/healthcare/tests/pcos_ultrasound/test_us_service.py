@@ -70,5 +70,5 @@ def test_unseen_hospital_result_is_shown_first():
         "internal test": dict(auroc=0.95, n=37)}}
     text = describe_reliability(cfg)
     assert text.startswith("On a hospital never used in training (Borna): AUROC 0.864")
-    assert "caught 67% of PCOS scans" in text and "0.93" in text and "0.95" not in text
+    assert "catching 67% of PCOS scans" in text and "0.93" in text and "0.95" not in text
     assert describe_reliability({"metrics": {}}) == "not measured"

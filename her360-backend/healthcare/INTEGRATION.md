@@ -16,7 +16,7 @@ and its config change (see "Updating the ultrasound model"); no route or field c
 | PCOS 6-question screen (+ management plan) | `POST /pcos/screen` | logistic regression, band only | `pcos_lr_6q_v2` |
 | Adaptive question order | `POST /pcos/next-question` | early stopping, same band guaranteed | — |
 | Repeated screens over time | `POST /pcos/track` | rules | — |
-| Ultrasound image | `POST /pcos/scan` (multipart) | fine-tuned VGG16, TorchScript (v7; v3.1 ViT-small until the v7 files are copied in) | `pcos_us_multisource_vgg16_lastblock_v7` |
+| Ultrasound image | `POST /pcos/scan` (multipart) | fine-tuned VGG16 (last block), TorchScript (v7) | `pcos_us_multisource_vgg16_lastblock_v7` |
 | Radiologist report values | `POST /pcos/report-explain` | 2023 guideline thresholds | — |
 | Three-feature guideline summary | `POST /pcos/summary` | 2-of-3 rule with adolescent rules | — |
 | Lifestyle advice / log trends | `POST /pcos/lifestyle`, `POST /pcos/lifestyle-trends` | rules with citations | — |
@@ -65,7 +65,7 @@ If `id` is left out, the module makes one (`u_xxxxxxxxxx`).
 
 | File | Size | SHA-256 |
 |---|---|---|
-| `pcos_us_model.pt` (v3.1, app model) | 87,112,637 bytes | `313313cc2c69c1fb69f8d20c763ebd6c9eb3b9362244402a147413e1f2e28280` |
+| `pcos_us_model.pt` (v7, app model, VGG16) | 58,936,905 bytes | `140704ad0dc5b850a7804f9a8e33f67b5d85e98158346caa5df8cb57c13a3230` |
 
 Place it in `models/pcos_ultrasound/deploy/` (next to `pcos_us_config.json`, which is in git) or point
 `HER360_US_MODEL_DIR` at its folder. Check: `GET /healthcare/health` → `"ultrasound_model_loaded": true`.
@@ -136,8 +136,9 @@ Team decision (18 Dec): the app model is chosen by the **unseen-hospital test** 
 because new users' scans come from clinics the model has never seen. On that test the fine-tuned VGG16 (v6 recipe R1, last
 convolutional block trained) scored 0.864 ± 0.006 over 5 seeds against 0.786 ± 0.062 for ViT-small, so the app model moves
 from ViT-small (v3.1) to VGG16. Notebook v7 (`HER360_PCOS_Ultrasound_v7_VGG16_AppModel.ipynb`) trains it on PCOSGen + all of
-Borna, measures it in the app setting and writes the two deploy files. Until those files are copied in, the server keeps
-serving v3.1. To switch (and for any later model):
+Borna, measures it in the app setting and writes the two deploy files. Result (19 Dec): Borna 5-part cross-fitted AUROC
+0.938 (0.886–0.981), sensitivity 1.00, specificity 0.76 (seed 11; mean of 2 seeds 0.936), above ViT-small (0.932) and
+ResNet-50 (0.921) in the same setting. The v7 files are now the app model. To switch models later:
 1. Replace `pcos_us_model.pt` (Drive) and `pcos_us_config.json` (git) with the new pair. The config carries the new
    `model_version`, cut-off and preprocessing; the service reads them, so **no code or route changes**.
 2. Update the SHA-256 in section 3 and the version in this file.

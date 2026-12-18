@@ -157,3 +157,12 @@ page clicked through with no JS errors.
 - `us_service.py`: the reliability text now shows the result on a never-seen hospital first, then the cross-fitted one
   (`describe_reliability`, with a test). Works with both the old and the new config.
 Tests: gateway SQLite 36 + 10 skipped, PostgreSQL 46; Healthcare 288 (tests/).
+
+## 19 Dec: VGG16 app model installed
+- Notebook v7 ran on Kaggle (15 min). App setting, Borna 5-part cross-fitted: AUROC 0.938 (0.886–0.981), sensitivity
+  1.00, specificity 0.76, balanced accuracy 0.88 (seed 11; 2-seed mean 0.936). Final model: 284 training scans,
+  cut-off 0.3231, PCOSGen internal test AUROC 0.940. SHA-256 140704ad…3a3230.
+- `pcos_us_config.json` (git) replaced by the v7 config; `pcos_us_model.pt` (Drive) must be replaced too: the config's
+  cut-off belongs to the VGG16 model, so the old ViT file must not be used with the new config.
+- Reliability text reads "AUROC 0.864, catching 67% of PCOS scans and correctly clearing 82% of normal scans".
+- All 8 demo sample scans agree with their expert labels. Tests: Healthcare 307; smoke and feature tests pass.
