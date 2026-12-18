@@ -116,6 +116,22 @@ def test_healthcare_and_finance_context_reach_career(client, user):
     assert r2["coordinator"]["submodule"] == "Career"
 
 
+def test_safety_support_mode_reaches_career_without_details(client, user):
+    from safety.backend import safety_api
+    uid, H = user
+    base = dict(summary_text="I studied commerce and want to restart my career", weekly_hours=12)
+    assert client.post("/career/recommend", json=base, headers=H).json()["cross_module_context_used"]["recovery_mode"] is False
+    client.put("/safety/contacts/" + uid, json={"contacts": [{"name": "Mum", "phone": "+919800000000"}]}, headers=H)
+    s = client.post("/safety/sos", json={"user_id": uid}, headers=H)
+    assert s.status_code == 200, s.text
+    assert safety_api.SERVICE.safety_context(uid)["support_mode"] is True
+    r = client.post("/career/recommend", json=base, headers=H).json()
+    ctx = r["cross_module_context_used"]
+    assert ctx["recovery_mode"] is True
+    assert "sos" not in str(ctx).lower() and "safety" not in str(ctx).lower()
+    assert r["synergy"]["effective_weekly_hours"] < 12
+
+
 def test_career_signals_reach_finance_and_all_modules_in_one_call(client, user):
     uid, H = user
     client.post("/finance/me/profile", json=PROFILE, headers=H)

@@ -58,6 +58,29 @@ def load_model(model_dir=None):
     return _CACHE[model_dir]
 
 
+def describe_reliability(cfg):
+    """Plain-words reliability from the config's measured results. A result on a hospital never used in training
+    ("unseen ...") comes first, because new users' scans come from clinics the model has never seen."""
+    m = cfg.get("metrics", {})
+    unseen = [(k, v) for k, v in m.items() if k.startswith("unseen")]
+    ext = [(k, v) for k, v in m.items() if k.startswith("external")]
+
+    def _rates(v):
+        if "sensitivity" in v and "specificity" in v:
+            return (f": caught {round(100 * v['sensitivity'])}% of PCOS scans and correctly cleared "
+                    f"{round(100 * v['specificity'])}% of normal scans")
+        return ""
+    parts = [f"On a hospital never used in training (Borna): AUROC {v['auroc']}{_rates(v)}" for _, v in unseen]
+    parts += [f"On new patients of a hospital whose other scans were used in training (Borna): AUROC {v['auroc']}{_rates(v)}"
+              for _, v in ext]
+    if not parts:
+        return "not measured"
+    text = ". ".join(parts)
+    if not unseen and "borna" in cfg.get("trained_on", ""):
+        text += ". Results for scans from other clinics may be lower"
+    return text
+
+
 def analyse_scan(image_bytes, user_id, age=None, age_at_first_period=None,
                  reproductive_state="cycle_tracking", model_dir=None):
     if reproductive_state in PAUSED:
@@ -105,18 +128,7 @@ def analyse_scan(image_bytes, user_id, age=None, age_at_first_period=None,
     with torch.no_grad():
         p = float(torch.sigmoid(model(x)).reshape(-1)[0])
     likely = p >= cfg["threshold_higher"]
-    ext = {k: v for k, v in cfg.get("metrics", {}).items() if k.startswith("external")}
-    def _describe(k, v):
-        where = k.split(": ")[1].replace("borna", "the Borna hospital dataset", 1)
-        txt = f"AUROC {v['auroc']} on {where}"
-        if "sensitivity" in v and "specificity" in v:
-            txt += (f": caught {round(100 * v['sensitivity'])}% of PCOS scans and correctly cleared "
-                    f"{round(100 * v['specificity'])}% of normal scans")
-        return txt
-    reliability = ", ".join(_describe(k, v) for k, v in ext.items()) or "not measured"
-    if cfg.get("trained_on", "").find("borna") >= 0:
-        reliability += (". Measured on new patients of a hospital whose other scans were used in training; "
-                        "results for scans from other clinics may be lower")
+    reliability = describe_reliability(cfg)
     result = dict(
         ultrasound_finding="pcom_pattern_likely" if likely else "pcom_pattern_unlikely",
         suggest_doctor=bool(likely),

@@ -143,3 +143,17 @@ PostgreSQL 45; smoke ALL PASSED.
 - README_BACKEND.md: Safety packages, model files from the shared drive, `/demo`, current test counts.
 No route, rule or model changed. Tests: gateway SQLite 36 + 9 skipped, PostgreSQL 45; smoke ALL PASSED; every demo
 page clicked through with no JS errors.
+
+## 18 Dec (night): Safety signal reaches Career; ultrasound app model moves to VGG16
+- Safety -> Career: after a recent SOS or alert (Safety's `support_mode`, kept 7 days), Career lightens the roadmap the
+  same way it does for recovery (`recovery_mode` = true). Read through Safety's own adapter (`to_career_inputs`); only
+  yes/no reaches Career, never what happened, where or when. `gateway/cross_module.py`; test
+  `test_safety_support_mode_reaches_career_without_details`.
+- Ultrasound: the app model is now chosen by the unseen-hospital test. Fine-tuned VGG16 (v6 R1) 0.864 ± 0.006 vs
+  ViT-small 0.786 ± 0.062 on Borna when Borna is never used in training. New notebook
+  `healthcare/notebooks/pcos_ultrasound/HER360_PCOS_Ultrasound_v7_VGG16_AppModel.ipynb` trains it on PCOSGen + all Borna
+  and writes `pcos_us_model.pt` + `pcos_us_config.json`. Until those two files are copied into
+  `healthcare/models/pcos_ultrasound/deploy/`, the server keeps serving v3.1 (ViT-small). No route changed.
+- `us_service.py`: the reliability text now shows the result on a never-seen hospital first, then the cross-fitted one
+  (`describe_reliability`, with a test). Works with both the old and the new config.
+Tests: gateway SQLite 36 + 10 skipped, PostgreSQL 46; Healthcare 288 (tests/).

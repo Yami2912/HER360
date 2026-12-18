@@ -16,7 +16,7 @@ and its config change (see "Updating the ultrasound model"); no route or field c
 | PCOS 6-question screen (+ management plan) | `POST /pcos/screen` | logistic regression, band only | `pcos_lr_6q_v2` |
 | Adaptive question order | `POST /pcos/next-question` | early stopping, same band guaranteed | — |
 | Repeated screens over time | `POST /pcos/track` | rules | — |
-| Ultrasound image | `POST /pcos/scan` (multipart) | ViT-small, TorchScript | `pcos_us_multisource_vit_small_patch16_224_v3.1` |
+| Ultrasound image | `POST /pcos/scan` (multipart) | fine-tuned VGG16, TorchScript (v7; v3.1 ViT-small until the v7 files are copied in) | `pcos_us_multisource_vgg16_lastblock_v7` |
 | Radiologist report values | `POST /pcos/report-explain` | 2023 guideline thresholds | — |
 | Three-feature guideline summary | `POST /pcos/summary` | 2-of-3 rule with adolescent rules | — |
 | Lifestyle advice / log trends | `POST /pcos/lifestyle`, `POST /pcos/lifestyle-trends` | rules with citations | — |
@@ -132,8 +132,12 @@ Integration checklist (team backend):
 
 ## 6. Updating the ultrasound model later
 
-Fine-tuning experiments (v5/v6, 17 Dec) did not beat the deployed model in the app setting (0.921–0.932 vs 0.942), so v3.1 stays. If a later model beats
-the current app model (Borna cross-fitted AUROC 0.942) in the same app setting:
+Team decision (18 Dec): the app model is chosen by the **unseen-hospital test** (train on PCOSGen, test on all of Borna),
+because new users' scans come from clinics the model has never seen. On that test the fine-tuned VGG16 (v6 recipe R1, last
+convolutional block trained) scored 0.864 ± 0.006 over 5 seeds against 0.786 ± 0.062 for ViT-small, so the app model moves
+from ViT-small (v3.1) to VGG16. Notebook v7 (`HER360_PCOS_Ultrasound_v7_VGG16_AppModel.ipynb`) trains it on PCOSGen + all of
+Borna, measures it in the app setting and writes the two deploy files. Until those files are copied in, the server keeps
+serving v3.1. To switch (and for any later model):
 1. Replace `pcos_us_model.pt` (Drive) and `pcos_us_config.json` (git) with the new pair. The config carries the new
    `model_version`, cut-off and preprocessing; the service reads them, so **no code or route changes**.
 2. Update the SHA-256 in section 3 and the version in this file.
@@ -144,5 +148,5 @@ the current app model (Borna cross-fitted AUROC 0.942) in the same app setting:
 - Screening aids only, not diagnoses; all guidance needs clinical review before release.
 - Cycle model: trained on women aged 21–43 (FedCycleData, not Indian); refuses for irregular cycles by design.
 - PCOS questionnaire: one Kerala hospital sample (541 patients), nobody under 20 (ages 16–19 scored as 20).
-- Ultrasound: 0.942 AUROC in the app setting; about 0.78–0.84 on a hospital never seen in training, and the
-  cut-off may need re-setting for a new hospital. Not used within 8 years of the first period (guideline rule).
+- Ultrasound: VGG16 app model 0.864 AUROC on a hospital never seen in training (v6, 5 seeds); R1 was picked after
+  seeing those results, so this figure is slightly optimistic. The cut-off may need re-setting for a new hospital. Not used within 8 years of the first period (guideline rule).

@@ -60,3 +60,15 @@ def test_app_preprocessing_is_identical_to_the_training_notebook():
     exec(src[start:end], ns)
     g = load_gray_bytes(scan_bytes(follicles=12))
     assert np.array_equal(ns["prep_ours"](g), prep_ours(g, 96))
+
+
+def test_unseen_hospital_result_is_shown_first():
+    from us_service import describe_reliability
+    cfg = {"trained_on": "pcosgen+borna", "metrics": {
+        "external: borna (5-part cross-fitted estimate)": dict(auroc=0.93, sensitivity=0.9, specificity=0.8),
+        "unseen hospital: borna, never in training (v6, 5 seeds)": dict(auroc=0.864, sensitivity=0.669, specificity=0.821),
+        "internal test": dict(auroc=0.95, n=37)}}
+    text = describe_reliability(cfg)
+    assert text.startswith("On a hospital never used in training (Borna): AUROC 0.864")
+    assert "caught 67% of PCOS scans" in text and "0.93" in text and "0.95" not in text
+    assert describe_reliability({"metrics": {}}) == "not measured"
