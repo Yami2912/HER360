@@ -60,23 +60,31 @@ python -m venv .venv
 .venv\Scripts\activate.bat            (PowerShell: .venv\Scripts\Activate.ps1)
 pip install -r requirements.txt
 pip install -r requirements-career.txt     (large: Career's AI packages)
+pip install -r requirements-safety.txt     (Safety's sound detector)
+pip install tensorflow tensorflow-hub "setuptools<81"     (optional: Safety stage 2, YAMNet; about 500 MB)
 ```
 `.env` (copy `.env.example`): `DATABASE_URL`, `HER360_SECRET_KEY` (see INTEGRATION_HEALTHCARE_details.md §3 for PostgreSQL).
-Put `pcos_us_model.pt` in `healthcare/models/pcos_ultrasound/deploy/`.
+Set `HER360_DEMO=1` to see the messages SOS would send on the Safety pages (nobody is messaged).
+
+Model files are not in Git (too large); get them from the team's shared drive:
+- `pcos_us_model.pt` → `healthcare/models/pcos_ultrasound/deploy/`
+- `alarm_config.json`, `stage1_rf.joblib`, `stage2_lr.joblib` → `safety/models/` (directly, not in a subfolder)
+
+Without them everything still runs; the ultrasound check and the Walk With Me detector say the model is not loaded.
 
 ## Run
 `python run_backend.py` → prints `finance: running`, `career: running` (first start of Career downloads its models:
-needs internet, a few minutes), then the gateway. Open http://127.0.0.1:8000/docs. Logs: `finance_service.log`,
+needs internet, a few minutes), then the gateway. Open http://127.0.0.1:8000/demo (demo pages: one login for every module) or http://127.0.0.1:8000/docs (API). Logs: `finance_service.log`,
 `career_service.log`. If Career's packages are missing, everything else still works and `/career/...` says
 "Career service is not running".
 
 ## Test (in this order)
 | # | What | Command | Expected |
 |---|---|---|---|
-| 1 | each module alone | `cd healthcare` → `python -m pytest -q`; `cd finance` → `python -m pytest -q` (needs `DATABASE_URL` = a test DB); `cd career` → `python -m pytest tests -q` | 306 / 76 / 3 passed |
-| 2 | connections (Healthcare only, SQLite) | `python -m pytest gateway/tests -q` | 14 passed, 9 skipped |
-| 3 | connections incl. Finance + Career, PostgreSQL | set `TEST_DATABASE_URL` to `her360_test`, same command | **23 passed** |
-| 4 | running backend | terminal 1 `python run_backend.py`; terminal 2 `python tools/smoke_test.py` | **ALL PASSED** (25 checks) |
+| 1 | each module alone | `cd healthcare` → `python -m pytest -q`; `cd finance` → `python -m pytest -q` (needs `DATABASE_URL` = a test DB); `cd career` → `python -m pytest tests -q` | 306 / 76 / 3 passed; `cd safety` → `python -m pytest -q` → 83 passed |
+| 2 | connections (Healthcare only, SQLite) | `python -m pytest gateway/tests -q` | 36 passed, 9 skipped |
+| 3 | connections incl. Finance + Career, PostgreSQL | set `TEST_DATABASE_URL` to `her360_test`, same command | **45 passed** |
+| 4 | running backend | terminal 1 `python run_backend.py`; terminal 2 `python tools/smoke_test.py` | **ALL PASSED** (31 checks) |
 
 Test 3 starts the real Finance server and a Career stand-in (Career's real saved-data routes and synergy rules; its AI
 models replaced by fixed answers, because they need internet). Test 4 uses the real Career.

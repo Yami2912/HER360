@@ -198,5 +198,5 @@ def pcos_lifestyle_trends(req: TrendsRequest):
 @router.get("/gynae/nearby")
 def gynae_nearby(lat: Optional[float] = None, lon: Optional[float] = None, place: Optional[str] = None,
                  radius_km: float = 5):
-    """Gynaecologists and women's clinics near a point or a typed place (OpenStreetMap), plus a Google Maps link."""
+    """Google Maps search for gynaecologists near a point or a typed place: a map to show on screen and a link."""
     return find_nearby(lat=lat, lon=lon, place=place, radius_km=min(max(radius_km, 1), 25))

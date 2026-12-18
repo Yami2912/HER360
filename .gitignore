@@ -1,0 +1,14 @@
+HER360-Healthcare-ML/
+her360-backend-old/
+.venv/
+__pycache__/
+*.pyc
+.env
+kaggle.json
+*.db
+*.pt
+*.zip
+*_service.log
+finance_uploads/
+her360-backend/safety/*.joblib
+her360-backend/safety/alarm_config.json

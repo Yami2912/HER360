@@ -112,8 +112,24 @@ else:
     s, ra = call("POST", "/career/rights-assistant", dict(query="How many weeks of maternity leave am I entitled to?"), token=tok)
     check("Workplace rights assistant", s == 200, ra)
 
+# ---- Safety (inside the gateway) ----
+s, hl = call("GET", "/safety/helplines")
+check("Safety helplines open without login", s == 200, hl)
+s, _ = call("PUT", f"/safety/contacts/{uid}", {"contacts": [{"name": "Smoke Contact", "phone": "+919800000001"}]}, token=tok)
+s2, cs = call("GET", f"/safety/contacts/{uid}", token=tok)
+check("Safety trusted contact saved", s == 200 and s2 == 200 and cs["result"]["count"] == 1, cs)
+s, wk = call("POST", "/safety/walk/start", dict(user_id=uid, destination_label="Home", eta_minutes=20, listen_audio=False,
+                                                start_fix=dict(lat=19.07, lon=72.87)), token=tok)
+check("Walk Me Home started", s == 200 and wk.get("status") == "success", wk)
+if s == 200 and wk.get("status") == "success":
+    wid = wk["result"]["walk_id"]
+    s, done = call("POST", f"/safety/walk/{wid}/arrived", {}, token=tok)
+    check("Walk ended (arrived)", s == 200 and done.get("status") == "success", done)
+s, _ = call("GET", "/safety/contacts/USR_001", token=tok)
+check("another user's Safety contacts refused", s == 403)
+
 s, allm = call("GET", "/integrated/me/all-modules", token=tok)
-check("every module's result in one call", s == 200 and "healthcare" in allm, allm)
+check("every module's result in one call", s == 200 and "healthcare" in allm and "safety" in allm, allm)
 
 print("\nALL PASSED" if ok_all else "\nSOME CHECKS FAILED: read the FAIL lines above")
 print(f"(test user left in the database: {email})")
