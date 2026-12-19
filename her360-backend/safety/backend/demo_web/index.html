@@ -175,6 +175,19 @@ async function sendChunk(chunk) {
   sending = false;
 }
 
+const escH = t => String(t ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const linkify = t => escH(t).replace(/https?:\/\/[^\s<]+/g, u => `<a href="${u}" target="_blank" rel="noopener">${u.includes("maps.google") ? "Open location in Google Maps" : u}</a>`);
+async function showOutbox(v) {          // presentation only: what the contacts would receive
+  const box = $("outbox");
+  const maps = v && v.last_location_link
+    ? `<div><a href="${escH(v.last_location_link)}" target="_blank" rel="noopener">Open her last location in Google Maps</a></div>` : "";
+  let msgs = [];
+  try { const r = await api("/demo/outbox"); msgs = (r.result && r.result.messages) || []; } catch (e) {}
+  box.innerHTML = maps + (msgs.length
+    ? "<div style='margin-top:6px'><b>Message sent to contacts:</b></div>" + msgs.slice(-3).map(m => `<div style="margin:4px 0;padding:6px;border:1px solid var(--line,#ddd);border-radius:6px">${linkify(m)}</div>`).join("")
+    : "<div style='margin-top:6px'>The message text is shown only when the backend runs with HER360_DEMO=1 (set it in .env and restart).</div>");
+}
+
 function render(v) {
   if (!v) return;
   const s = v.state;
@@ -184,7 +197,7 @@ function render(v) {
   $("homeBtn").disabled = $("sosBtn").disabled = !(s === "active" || s === "countdown");
   if (s === "alerted" && $("alerted").style.display !== "block") {
     $("alerted").style.display = "block";
-    api("/demo/outbox").then(r => { $("outbox").textContent = (r.result.messages || []).slice(-1)[0] || ""; });
+    showOutbox(v);
     log("ALERT: contacts notified");
   }
   if (s === "ended" || s === "alerted") stopWalk(false);

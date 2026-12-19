@@ -554,7 +554,7 @@ async function sos() {
   const ob = await api("/safety/demo/outbox").catch(() => null);
   return `<p><span class="pill bad">${esc(x.state)}</span> ${esc(x.screen_message)} · contacts notified: <b>${esc(x.contacts_notified)}</b> · location ${fix ? "shared" : "not available"}</p>` +
     (x.suggested_actions || []).map(a => a.type === "open_dialer" ? `<p><a href="tel:${esc(a.number)}">Call ${esc(a.number)}</a> <span class="muted">${esc(a.note)}</span></p>` : "").join("") +
-    `<h3>Outbox (what contacts would get)</h3>` + ((ob && ob.result.messages || []).slice(-3).map(m => `<div class="item">${esc(m)}</div>`).join("") || `<p class="muted">Outbox is on only when HER360_DEMO=1.</p>`) + raw(r);
+    `<h3>Outbox (what contacts would get)</h3>` + ((ob && ob.result.messages || []).slice(-3).map(m => `<div class="item">${esc(m).replace(/https?:\/\/[^\s<]+/g, u => `<a href="${u}" target="_blank">${u.includes("maps.google") ? "Open location in Google Maps" : u}</a>`)}</div>`).join("") || `<p class="muted">Outbox is on only when HER360_DEMO=1.</p>`) + raw(r);
 }
 async function guide() {
   const r = await api(`/safety/help/report?situation=${encodeURIComponent($("sit").value)}&age=${+$("sage").value}`), g = r.result || {};
