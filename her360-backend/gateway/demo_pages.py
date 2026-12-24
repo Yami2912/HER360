@@ -458,14 +458,16 @@ async function recommend() {
   const ctxBits = [ctx.stress_level ? "stress " + nice(ctx.stress_level).toLowerCase() : "", ctx.recovery_mode ? "recovery mode on" : "",
     ctx.monthly_upskilling_budget_inr != null ? "learning budget ₹" + ctx.monthly_upskilling_budget_inr + "/month" : ""].filter(Boolean);
   let h = (ctxBits.length || s.wellness_adaptation_note) ? `<p class="muted">Adjusted for: ${esc(ctxBits.join(" · ") || "no signals yet")}${s.wellness_adaptation_note ? "<br>" + esc(s.wellness_adaptation_note) : ""}</p>` : "";
-  h += RECS.map((x, i) => { const rm = x.restart_roadmap || {}, ic = x.india_context || {};
+ h += RECS.map((x, i) => { const rm = x.restart_roadmap || {}, ic = x.india_context || {}, links = x.apply_links || [];
     return `<div class="rec"><div class="top"><span class="name">${i + 1}. ${esc(x.title)}</span><span class="pill ok">${(+x.hybrid_score * 100).toFixed(0)}% match</span></div>
       ${bar(x.hybrid_score)}${ic.estimated_reentry_ctc_inr ? `<div class="muted">Typical re-entry pay: ${esc(ic.estimated_reentry_ctc_inr)}</div>` : ""}
+      ${(ic.indian_job_titles || []).length ? `<div class="muted">Common India titles: ${esc(ic.indian_job_titles.join(", "))}</div>` : ""}
       ${(x.matched_core_skills || []).length ? `<div style="margin-top:6px;font-size:14px"><b>Skills you have:</b> ${pills(x.matched_core_skills, "ok")}</div>` : ""}
       ${(x.priority_skill_gaps || []).length ? `<div style="font-size:14px"><b>Skills to build:</b> ${pills(x.priority_skill_gaps, "warn")}</div>` : ""}
       ${(x.top_hot_tech_to_learn || []).length ? `<div style="font-size:14px"><b>Tools to learn:</b> ${pills(x.top_hot_tech_to_learn)}</div>` : ""}
       ${rm.Why_Recommended ? `<p style="font-size:14px;margin:8px 0 4px"><b>Why this role:</b> ${esc(rm.Why_Recommended)}</p>` : ""}
       ${(rm.Phases || []).length ? `<details><summary style="color:#7a1f3d;cursor:pointer">Restart roadmap (${rm.Phases.length} phases)</summary>${rm.Phases.map(p => `<div class="phase"><b>${esc(p.Phase)}</b><ul>${(p.Actions || []).map(a => `<li>${esc(a)}</li>`).join("")}</ul></div>`).join("")}</details>` : ""}
+      ${links.length ? `<div style="margin:10px 0 8px;font-size:14px"><b>Where to apply:</b><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">${links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;text-decoration:none;border:1px solid #7a1f3d;background:${l.type === "returnship" ? "#fdf2f5" : "#fff"};color:#7a1f3d">${esc(l.label)} ↗</a>`).join("")}</div></div>` : ""}
       <button class="ghost" onclick="save(${i}, this)">Save this roadmap</button></div>`; }).join("");
   return h + raw(r);
 }
@@ -485,14 +487,25 @@ async function tick(id, pi, ai, box) { try { await api(`/career/me/roadmaps/${id
 async function delRoadmap(id, b) { await api(`/career/me/roadmaps/${id}`, {method: "DELETE"}); b.closest(".item").remove(); }
 async function bookmark(i, b) { const c = CITES[i];
   await post("/career/me/bookmarks", {doc_id: c.doc_id || c.act_name, act_name: c.act_name || c.doc_id, section: c.section || "", source_url: c.source_url || null});
-  b.textContent = "Bookmarked ✓"; b.disabled = true; }
+  b.textContent = "Bookmarked ✓"; b.disabled = true;
+  try { $("bo").innerHTML = await bookmarks(); } catch (e) {} }
 async function bookmarks() { const r = await api("/career/me/bookmarks"), list = r.bookmarks || (Array.isArray(r) ? r : []);
-  return `<h3>My bookmarks</h3>` + (list.map(x => `<div class="item">${esc(x.act_name)} · ${esc(x.section)} ${x.source_url ? `<a href="${esc(x.source_url)}" target="_blank">source</a>` : ""}</div>`).join("") || `<p class="muted">No bookmarks yet.</p>`) + raw(r); }
+  return `<h3>My bookmarks</h3>` + (list.map(x => `<div class="item">${esc(x.act_name)} · ${esc(x.section)} ${x.source_url ? `<a href="${esc(x.source_url)}" target="_blank" rel="noopener noreferrer">source</a>` : ""}</div>`).join("") || `<p class="muted">No bookmarks yet.</p>`) + raw(r); }
 async function rights() {
   const r = await post("/career/rights-assistant", {query: $("rq").value});
-  return `<p><span class="pill ${r.status === "ANSWERED" ? "ok" : "warn"}">${esc(nice(String(r.status || "").toLowerCase()))}</span>${r.confidence_score != null ? ` <span class="muted">confidence ${esc(Math.round((+r.confidence_score <= 1 ? r.confidence_score * 100 : r.confidence_score)))}%</span>` : ""}</p><p style="white-space:pre-line">${esc(r.answer)}</p>` + (CITES.length || (r.citations || []).length ? "<h3>Sources in the law</h3>" : "") +
-    ((CITES = r.citations || []).map((c, i) => `<div class="item">${esc(c.act_name || c.doc_id)} · ${esc(c.section || "")} ${c.source_url ? `<a href="${esc(c.source_url)}" target="_blank">source</a>` : ""}
-      <button class="ghost" style="margin:0 0 0 8px;padding:3px 10px" onclick="bookmark(${i}, this)">Bookmark</button></div>`).join("")) +
+  CITES = r.citations || [];
+  const pts = r.key_points || [];
+  const summaryHtml = pts.length
+    ? `<ul style="margin:8px 0 10px 18px;font-size:14px;line-height:1.5">${pts.map(p => `<li style="margin-bottom:4px">${esc(p)}</li>`).join("")}</ul>`
+    : `<p style="white-space:pre-line">${esc(r.answer)}</p>`;
+  const fullLawHtml = r.full_legal_text
+    ? `<details style="margin:6px 0 12px"><summary style="color:#7a1f3d;cursor:pointer;font-size:14px">View full legal section</summary><div style="white-space:pre-line;font-size:13px;line-height:1.5;margin-top:8px;padding:10px 12px;background:#faf7f8;border:1px solid #eadce0;border-radius:8px">${esc(r.full_legal_text)}</div></details>`
+    : "";
+  return `<p><span class="pill ${r.status === "ANSWERED" ? "ok" : "warn"}">${esc(nice(String(r.status || "").toLowerCase()))}</span>${r.confidence_score != null ? ` <span class="muted">confidence ${esc(Math.round((+r.confidence_score <= 1 ? r.confidence_score * 100 : r.confidence_score)))}%</span>` : ""}</p>` +
+    summaryHtml + fullLawHtml +
+    (CITES.length ? "<h3>Sources in the law</h3>" : "") +
+    CITES.map((c, i) => `<div class="item">${esc(c.act_name || c.doc_id)} · ${esc(c.section || "")} ${c.source_url ? `<a href="${esc(c.source_url)}" target="_blank" rel="noopener noreferrer">source</a>` : ""}
+      <button class="ghost" style="margin:0 0 0 8px;padding:3px 10px" onclick="bookmark(${i}, this)">Bookmark</button></div>`).join("") +
     `<p class="muted">${esc(r.disclaimer || "")}</p>` + raw(r);
 }
 async function video() {

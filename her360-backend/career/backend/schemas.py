@@ -53,6 +53,12 @@ class IndiaLocalizationContext(BaseModel):
     indian_tools_context: List[str]
 
 
+class ApplyLink(BaseModel):
+    label: str
+    url: str
+    type: str  # "job_portal" or "returnship"
+
+
 class CareerRecommendationItem(BaseModel):
     onet_soc_code: str
     title: str
@@ -66,6 +72,10 @@ class CareerRecommendationItem(BaseModel):
     india_context: Optional[IndiaLocalizationContext] = Field(
         default=None,
         description="Indian labor market localization (NCO-2015 code, local titles, INR CTC range, and returnships)."
+    )
+    apply_links: List[ApplyLink] = Field(
+        default_factory=list,
+        description="Role-specific India job search URLs and curated returnship portal links.",
     )
 
 
@@ -100,6 +110,14 @@ class RightsQueryResponse(BaseModel):
     status: str  # "ANSWERED" or "ABSTAINED"
     confidence_score: float
     answer: str
+    key_points: List[str] = Field(
+        default_factory=list,
+        description="Concise, query-relevant statutory bullet points extracted from matched sections."
+    )
+    full_legal_text: Optional[str] = Field(
+        default=None,
+        description="Complete verbatim statutory text for expandable legal reference."
+    )
     citations: List[LegalCitation]
     disclaimer: str
     cross_module_actions: List[Dict[str, str]] = Field(

@@ -3,6 +3,7 @@ import re
 import subprocess
 from pathlib import Path
 from typing import Any, Dict, List, Optional
+from urllib.parse import quote_plus
 
 import av
 import cv2
@@ -214,6 +215,76 @@ def _minmax_norm(scores: np.ndarray) -> np.ndarray:
     if (s_max - s_min) < 1e-12:
         return np.zeros_like(scores, dtype=float)
     return (scores - s_min) / (s_max - s_min)
+
+
+_RETURNSHIP_URLS = {
+    "rebegin": ("TCS Rebegin Returnship", "https://www.tcs.com/careers/india/rebegin"),
+    "rekindle": ("Amazon Rekindle India", "https://atoz.amazon/en-us/jobs/career-programs/rekindle"),
+    "restart with infosys": ("Restart with Infosys", "https://www.infosys.com/careers/exclusive-programs.html"),
+    "herkey": ("HerKey (Women & Restarters)", "https://www.herkey.com/jobs"),
+    "jobsforher": ("HerKey (Women & Restarters)", "https://www.herkey.com/jobs"),
+}
+
+
+def build_apply_links(
+    role_title: str,
+    work_mode: str = "",
+    india_context: Optional[dict] = None,
+) -> List[dict]:
+    """Build role-specific India job search URLs and curated returnship portal links."""
+    indian_titles = []
+    returnship_programs = []
+    if isinstance(india_context, dict):
+        indian_titles = india_context.get("indian_job_titles") or []
+        returnship_programs = india_context.get("indian_returnship_programs") or []
+    elif india_context is not None:
+        indian_titles = getattr(india_context, "indian_job_titles", None) or []
+        returnship_programs = getattr(india_context, "indian_returnship_programs", None) or []
+
+    # Use localized Indian job title if present, else clean O*NET title
+    search_role = (indian_titles[0] if indian_titles else role_title.split(",")[0]).strip()
+    q = quote_plus(search_role)
+    slug = re.sub(r"[^a-z0-9]+", "-", search_role.lower()).strip("-")
+
+    linkedin_url = f"https://www.linkedin.com/jobs/search/?keywords={q}&location=India"
+    if "remote" in (work_mode or "").lower():
+        linkedin_url += "&f_WT=2"
+
+    links = [
+        {
+            "label": f"LinkedIn Jobs · {search_role}",
+            "url": linkedin_url,
+            "type": "job_portal",
+        },
+        {
+            "label": f"Naukri · {search_role}",
+            "url": f"https://www.naukri.com/{slug}-jobs-in-india?k={q}&l=india",
+            "type": "job_portal",
+        },
+        {
+            "label": f"Indeed India · {search_role}",
+            "url": f"https://in.indeed.com/jobs?q={q}&l=India",
+            "type": "job_portal",
+        },
+    ]
+
+    seen_urls = {item["url"] for item in links}
+
+    def _add_returnship(label: str, url: str) -> None:
+        if url not in seen_urls:
+            seen_urls.add(url)
+            links.append({"label": label, "url": url, "type": "returnship"})
+
+    _add_returnship("HerKey (Women & Restarters)", "https://www.herkey.com/jobs")
+    for prog in returnship_programs:
+        prog_l = str(prog).lower()
+        for key, (label, url) in _RETURNSHIP_URLS.items():
+            if key in prog_l:
+                _add_returnship(label, url)
+    _add_returnship("TCS Rebegin Returnship", "https://www.tcs.com/careers/india/rebegin")
+    _add_returnship("Amazon Rekindle India", "https://atoz.amazon/en-us/jobs/career-programs/rekindle")
+
+    return links
 
 
 class CareerRecommenderService:
@@ -445,6 +516,8 @@ class CareerRecommenderService:
                 elif is_hot and tool_text not in missing_hot_tools:
                     missing_hot_tools.append(tool_text)
 
+            india_ctx = self._get_india_localization(code)
+
             item = {
                 "onet_soc_code": code,
                 "title": title,
@@ -454,7 +527,8 @@ class CareerRecommenderService:
                 "matched_tools": matched_tools[:5],
                 "top_hot_tech_to_learn": missing_hot_tools[:5],
                 "related_transitions": self.occ_related_map.get(code, []),
-                "india_context": self._get_india_localization(code),
+                "india_context": india_ctx,
+                "apply_links": build_apply_links(title, work_mode, india_ctx),
             }
             recommendations.append(item)
 
@@ -531,10 +605,59 @@ class WorkplaceRightsService:
                 "official Government of India portals (India Code: https://www.indiacode.nic.in/, "
                 "Ministry of Labour & Employment: https://labour.gov.in/)."
             ),
+            "key_points": [],
+            "full_legal_text": None,
             "citations": [],
             "disclaimer": LEGAL_DISCLAIMER,
             "cross_module_actions": [],
         }
+
+    def _clean_clause(self, text: str, max_len: int = 240) -> str:
+        """Trim noisy statutory markers and cap length cleanly at a sentence/word boundary."""
+        cleaned = re.sub(r"\bIndiaCode\b:?\s*", "", text)
+        cleaned = re.sub(r"\s*Explanation\.?[—–-].*$", "", cleaned, flags=re.IGNORECASE)
+        cleaned = re.sub(r":?\s*Provided\s+(?:further\s+|also\s+)?that.*$", ".", cleaned, flags=re.IGNORECASE)
+        cleaned = re.sub(r"^\(\d+[a-z]?\)\s*", "", cleaned).strip()
+        cleaned = re.sub(r"\s+", " ", cleaned)
+        if len(cleaned) <= max_len:
+            return cleaned
+        cut = cleaned[:max_len]
+        for sep in (". ", "; ", ", "):
+            pos = cut.rfind(sep)
+            if pos >= max_len // 2:
+                return cut[:pos].rstrip(".,; ") + "."
+        return cut.rsplit(" ", 1)[0].rstrip(".,; ") + "..."
+
+    def _extract_key_points(self, row: pd.Series, q_emb: np.ndarray, max_clauses: int = 2) -> List[str]:
+        """Extract concise, query-matched points directly from a verified statutory row."""
+        points: List[str] = [f"{row['section']} ({row['act_name']}): {row['topic']}."]
+
+        raw_text = str(row.get("text") or "").strip()
+        if not raw_text:
+            return points
+
+        # Split by numbered statutory subsections like (1), (2), (3) first; fall back to sentences
+        chunks = re.split(r"(?=\(\d+\)\s)", raw_text)
+        if len(chunks) <= 1:
+            chunks = re.split(r"(?<=[.!?])\s+", raw_text)
+
+        candidates = []
+        for ch in chunks:
+            c = self._clean_clause(ch)
+            if len(c) >= 35 and c not in candidates:
+                candidates.append(c)
+
+        if not candidates:
+            return points
+
+        cand_embs = self.embed_model.encode(candidates, normalize_embeddings=True, show_progress_bar=False)
+        cand_scores = np.dot(cand_embs, q_emb)
+        best_indices = np.argsort(cand_scores)[::-1][:max_clauses]
+
+        for i in sorted(best_indices):
+            points.append(candidates[int(i)])
+
+        return points
 
     def ask(self, query: str, top_k: int = 2, threshold: float = ABSTENTION_THRESHOLD) -> dict:
         # Step 1: Jurisdictional scope guard (blocks foreign labor law queries immediately)
@@ -552,11 +675,13 @@ class WorkplaceRightsService:
             return self._abstain_response(query, confidence=top_score)
 
         citations = []
-        answer_parts = []
-        for idx in top_idx:
+        full_parts = []
+        key_points: List[str] = []
+
+        for rank, idx in enumerate(top_idx):
             if float(scores[idx]) >= threshold - 0.05:
                 row = self.corpus_df.iloc[idx]
-                answer_parts.append(f"[{row['section']} - {row['topic']}]: {row['text']}")
+                full_parts.append(f"[{row['section']} - {row['topic']}]\n{row['text']}")
                 citations.append({
                     "doc_id": row["doc_id"],
                     "act_name": row["act_name"],
@@ -566,14 +691,22 @@ class WorkplaceRightsService:
                     "last_verified_date": row["last_verified_date"],
                     "similarity_score": round(float(scores[idx]), 4),
                 })
+                # Primary section gets headline + 2 closest clauses; secondary gets headline only
+                if rank == 0:
+                    key_points.extend(self._extract_key_points(row, q_emb, max_clauses=2))
+                else:
+                    key_points.append(f"Related — {row['section']} ({row['act_name']}): {row['topic']}.")
 
         cross_module_actions = evaluate_rights_synergy(citations)
+        concise_answer = "\n".join(f"• {pt}" for pt in key_points)
 
         return {
             "query": query,
             "status": "ANSWERED",
             "confidence_score": round(top_score, 4),
-            "answer": " ".join(answer_parts),
+            "answer": concise_answer,
+            "key_points": key_points,
+            "full_legal_text": "\n\n".join(full_parts),
             "citations": citations,
             "disclaimer": LEGAL_DISCLAIMER,
             "cross_module_actions": cross_module_actions,
