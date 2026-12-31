@@ -72,6 +72,15 @@ class WalkStartRequest(BaseModel):
     checkin_every_min: Optional[int] = Field(default=None, ge=2, le=60)   # silent vibration check-ins
 
 
+class AutoModeRequest(BaseModel):
+    """One-time setup of automatic Walk With Me."""
+    display_name: str = Field(default="Your contact", min_length=1, max_length=40)
+    safe_places: List[GeoFix] = Field(default_factory=list, max_length=10)     # home, hostel, college: no listening there
+    safety_pin: Optional[str] = Field(default=None, pattern=PIN)      # asked before automatic mode can be turned off
+    duress_pin: Optional[str] = Field(default=None, pattern=PIN)
+    checkin_every_min: Optional[int] = Field(default=None, ge=2, le=60)
+
+
 class PinRequest(BaseModel):
     pin: Optional[str] = Field(default=None, pattern=PIN)
 

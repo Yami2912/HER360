@@ -25,6 +25,11 @@ class OvulationRequestV2(BaseModel):
     lh_surge_positive: Optional[bool] = None
     cervical_mucus_peak: Optional[bool] = None
 
+    # The same signs with the day they were seen. A dated sign sets the window; an undated flag only unlocks the calendar.
+    lh_surge_date: Optional[date] = None             # first day of a positive ovulation (LH) test
+    bbt_rise_date: Optional[date] = None             # first day the morning temperature stayed higher
+    cervical_mucus_peak_date: Optional[date] = None  # last day of clear, stretchy mucus
+
 
 class WarningV2(BaseModel):
     code: str
@@ -39,10 +44,12 @@ class OvulationResultV2(BaseModel):
     range_start_date: Optional[date] = None
     range_end_date: Optional[date] = None
     window_widened: bool = False
+    window_passed: Optional[bool] = None
     signals_used: List[str] = Field(default_factory=list)
     cycle_type_used: Literal[
         "calendar_previous_cycles",
         "multi_signal_widened_window",
+        "observed_signs",
         "insufficient_history",
         "abstained_high_uncertainty",
         "not_applicable",

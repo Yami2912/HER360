@@ -210,6 +210,11 @@ def wellbeing_page():
 <p class="muted">Fertility reads the period log kept by the Menstrual module. Log periods on the Menstrual + PCOS page, or load 6 sample periods here.</p>
 <button class="ghost" onclick="run(this,'ov',samplePeriods)">Load 6 sample periods</button> <button onclick="run(this,'ov',overview)">Show cycle overview</button>
 <div class="out" id="ov"></div></div>
+<div class="card"><h2>Ovulation signs (Fertility)</h2>
+<p class="muted">For irregular cycles or PCOS a calendar guess is not reliable, so Fertility uses what she observes. Log a sign and the day it was seen.</p>
+<div class="row"><div><label>Sign</label><select id="sg"><option value="lh_positive">Ovulation (LH) test positive</option><option value="temperature_rise">Morning temperature went up and stayed up (first day)</option><option value="mucus_peak">Last day of clear, stretchy mucus</option></select></div>
+<div><label>Day</label><input id="sd" type="date"></div></div>
+<button onclick="run(this,'so',addSign)">Save sign</button> <button class="ghost" onclick="run(this,'so',showSigns)">Show my signs</button><div class="out" id="so"></div></div>
 <div class="card"><h2>Reproductive state</h2><p class="muted">One setting for every module. Pregnancy, postpartum, loss or paused pauses Menstrual, PCOS and Fertility (no reason is shown).</p>
 <div class="row"><div><select id="rs"><option>cycle_tracking</option><option>active_pregnancy</option><option>postpartum</option><option>loss_confirmed</option><option>paused</option></select></div></div>
 <button onclick="run(this,'rso',setState)">Save and show the overview</button><div class="out" id="rso"></div></div>
@@ -220,7 +225,8 @@ For the demo, a partner account is created for you.</p>
 <button class="ghost" onclick="run(this,'pc',disconnect)">Disconnect</button><div class="out" id="pc"></div>
 <h3>What she shares</h3><div id="pperm" class="muted">Connect a partner first.</div>
 <button onclick="run(this,'pe',shareCycle)">Share my cycle update</button> <button class="ghost" onclick="run(this,'pe',shareTask)">Ask partner: "Buy a heating pad"</button>
-<button class="ghost" onclick="run(this,'pe',sendReminder)">Send partner a reminder</button><div class="out" id="pe"></div></div>
+<button class="ghost" onclick="run(this,'pe',sendReminder)">Send partner a reminder</button>
+<button class="ghost" onclick="run(this,'pe',partnerDashboard)">Open the partner's dashboard</button> <button class="ghost" onclick="run(this,'pe',transparency)">What exactly is shared?</button><div class="out" id="pe"></div></div>
 <div class="card"><h2>Mental Health support plan</h2><label>How are you feeling?</label>
 <textarea id="mt">I feel stressed and cannot sleep before my periods. Exams are next week.</textarea>
 <div class="row"><div><label>Stress (0–10)</label><input id="ms" type="number" min="0" max="10" value="6"></div></div>
@@ -247,10 +253,20 @@ async function overview() {
   const r = await api("/integrated/me/cycle-overview"), m = r.menstrual || {}, f = r.fertility || {}, c = r.cycle_context || {};
   const mr = m.result || {}, fr = f.result || {};
   let h = `<table><tr><td>Menstrual</td><td><span class="pill">${esc(m.status)}</span> ${mr.next_start_low ? `Next period <b>${esc(mr.next_start_low)} – ${esc(mr.next_start_high)}</b> · cycles ${esc(mr.cycle_regularity)}` : esc((m.warnings || []).map(w => w.message).join(" "))}</td></tr>`;
-  h += `<tr><td>Fertility</td><td><span class="pill">${esc(f.status)}</span> ${fr.range_start_date ? `Estimated fertile window <b>${esc(fr.range_start_date)} – ${esc(fr.range_end_date)}</b>` : esc((f.warnings || []).map(w => w.message).join(" "))}</td></tr>`;
+  h += `<tr><td>Fertility</td><td><span class="pill">${esc(f.status)}</span> ${fr.range_start_date ? `Estimated ovulation window <b>${esc(fr.range_start_date)} – ${esc(fr.range_end_date)}</b> <span class="muted">(${fr.cycle_type_used === "observed_signs" ? "from the signs she logged" : "from past cycle lengths"}, ${esc(fr.confidence_label)} confidence)</span>${(f.warnings || []).map(w => `<br><span class="muted">${esc(w.message)}</span>`).join("")}` : esc((f.warnings || []).map(w => w.message).join(" "))}</td></tr>`;
   h += `<tr><td>For other modules</td><td>Cycle day <b>${esc(c.cycle_day ?? "-")}</b> · phase <b>${esc(c.cycle_phase ?? "-")}</b></td></tr></table>`;
   return h + raw(r);
 }
+const SIGNS = {lh_positive: "LH test positive", temperature_rise: "Temperature rise", mucus_peak: "Mucus peak"};
+async function showSigns() {
+  const r = await api("/integrated/me/fertility-signs");
+  return (r.signs.map(s => `<div class="item">${esc(s.day)} · ${esc(SIGNS[s.sign])} <button class="ghost" onclick="run(this,'so',() => removeSign('${esc(s.day)}','${esc(s.sign)}'))">Remove</button></div>`).join("") || `<p class="muted">No signs logged yet.</p>`) + await overview();
+}
+async function addSign() {
+  if (!$("sd").value) throw new Error("Choose the day first.");
+  await post("/integrated/me/fertility-signs", {day: $("sd").value, sign: $("sg").value}); return await showSigns();
+}
+async function removeSign(day, sign) { await api(`/integrated/me/fertility-signs?day=${day}&sign=${sign}`, {method: "DELETE"}); return await showSigns(); }
 async function setState() { await put("/integrated/me/reproductive-state", {reproductive_state: $("rs").value}); return await overview(); }
 async function plan() {
   const r = await post("/mental-health/support-plan", {user_text: $("mt").value, stress_intensity_0_10: +$("ms").value});
@@ -311,12 +327,23 @@ async function shareTask() {
   const a = await asPartner("PATCH", `/partner/tasks/${t.id}/acknowledge`);
   return `<p>Task “${esc(t.title)}” sent; the partner tapped OK: <span class="pill ok">${esc(a.status)}</span></p>`;
 }
+async function partnerDashboard() {
+  const d = await asPartner("GET", "/partner/dashboard");
+  return `<h3>Partner's dashboard</h3>` + (d.shared_events.map(e => `<div class="item"><span class="pill">${esc(CATS[e.category] || e.category)}</span> ${esc(JSON.stringify(e.safe_payload))}</div>`).join("")
+    + d.shared_tasks.map(t => `<div class="item"><span class="pill">Task</span> ${esc(t.title)} · ${esc(t.status)}</div>`).join("") || `<p class="muted">Nothing is shared right now.</p>`) + `<p class="muted">${esc(d.notice)}</p>`;
+}
+async function transparency() {
+  let r; try { r = await api("/partner/transparency"); } catch (e) { throw new Error("Connect a partner first."); }
+  const say = l => l.map(x => esc(x.replaceAll("_", " "))).join(", ");
+  return `<h3>What exactly is shared</h3>` + r.categories.map(c => `<div class="item"><b>${esc(CATS[c.category] || c.category)}</b> <span class="pill ${c.state === "granted" ? "ok" : ""}">${c.state === "granted" ? "on" : c.state === "expired" ? "expired" : "off"}</span><br>
+    <span class="muted">${c.state === "granted" ? "Partner can see" : "If turned on, partner would see"}: ${say(c.included_fields)}. Never shown: ${say(c.excluded_fields)}.</span></div>`).join("");
+}
 async function sendReminder() {
   if (!P) throw new Error("Create a demo partner first.");
   let n; try { n = await post("/partner/notifications", {recipient_user_id: P.user.id, category: "reminders", message_id: "period_soon_" + Date.now()}); }
   catch (e) { throw new Error(e.message.includes("permission") ? "Turn on 'Reminders' first." : e.message); }
   const d = await post(`/partner/notifications/${n.id}/deliver`, {});
-  return `<p>Reminder queued, then <span class="pill ok">${esc(d.status)}</span>. If she sets pregnancy or loss, reminders stop.</p>`;
+  return `<p>Reminder queued, then <span class="pill ${d.status === "delivered" ? "ok" : "warn"}">${esc(d.status)}</span>${d.status === "delivered" ? "" : " because 'Reminders' is off"}. If she records a loss, pregnancy updates to the partner stop.</p>`;
 }
 // ---- check-in, trend, feedback ----
 async function checkin() {

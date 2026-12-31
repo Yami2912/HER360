@@ -6,6 +6,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 os.environ["DATABASE_URL"] = os.environ.get("TEST_DATABASE_URL") or f"sqlite:///{tempfile.gettempdir()}/her360_gateway_test_{uuid.uuid4().hex[:6]}.db"
 os.environ.setdefault("HER360_SECRET_KEY", "test-secret")
+os.environ["HER360_SAFETY_TUNING_DIR"] = tempfile.mkdtemp(prefix="her360_tuning_")
 
 import pytest
 from fastapi.testclient import TestClient

@@ -124,3 +124,11 @@ def test_demo_outbox_only_in_demo_mode(client, user, monkeypatch):
     monkeypatch.setattr(safety_bridge, "DEMO_MODE", True)
     assert client.get("/safety/demo/outbox").status_code == 401           # still needs login
     assert client.get("/safety/demo/outbox", headers=H).status_code == 200
+
+
+def test_automatic_mode_only_for_own_id(client, user):
+    uid, H = user
+    assert client.get(f"/safety/auto/{uid}").status_code == 401
+    assert client.post("/safety/auto/someone_else/location", json={"lat": 1, "lon": 1}, headers=H).status_code == 403
+    client.put(f"/safety/contacts/{uid}", json=C, headers=H)
+    assert client.put(f"/safety/auto/{uid}", json={}, headers=H).json()["result"]["automatic"] is True

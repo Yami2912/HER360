@@ -26,6 +26,9 @@ FLAG_CODES = {
     "ABSTAINED_HIGH_UNCERTAINTY",
     "INSUFFICIENT_HISTORY",
     "IMPLAUSIBLE_LENGTH_IGNORED",
+    "SIGNS_DISAGREE",
+    "PCOS_SIGNS_LESS_RELIABLE",
+    "WINDOW_PASSED",
     "PAUSED",
     "INVALID_INPUT",
     "FUTURE_PERIOD_DATE",
@@ -71,7 +74,8 @@ def to_coordinator_format_v2(envelope: Dict[str, Any]) -> Dict[str, Any]:
 
     factors: List[str] = []
     if status == "success":
-        factors.append("previous_cycle_lengths")
+        if result.get("cycle_type_used") != "observed_signs":
+            factors.append("previous_cycle_lengths")
         factors.extend(result.get("signals_used") or [])
 
     details: Dict[str, Any] = {}
@@ -86,6 +90,7 @@ def to_coordinator_format_v2(envelope: Dict[str, Any]) -> Dict[str, Any]:
                 "range_start_date",
                 "range_end_date",
                 "window_widened",
+                "window_passed",
                 "signals_used",
                 "cycle_type_used",
                 "missing_inputs",

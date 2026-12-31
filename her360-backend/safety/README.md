@@ -100,8 +100,17 @@ the way Face ID enrols a face:
 | Scream enrolment | 3-5 recordings of her scream: windows that sound like them (YAMNet embedding), are as high-pitched and clearly louder than the background count as hers; the threshold moves halfway between background and her weakest scream |
 | Help words | the browser's speech recogniser (Chrome; en-IN / hi-IN / mr-IN) sends text; "help", "bachao", "chhodo", "koi hai", "बचाओ", ... start the same cancellable countdown |
 
+| Talking check | when YAMNet hears speech and almost no distress, our own model's score is ignored for that second (loud talking is not a scream) |
+
+**Automatic mode** (`backend/auto_trip.py`): set up once with `PUT /safety/auto/{user_id}` (safe places, optional PINs), then the
+phone only sends `POST /safety/auto/{user_id}/location`. The answer's `listen` says whether the microphone should be on.
+Contacts are not told about ordinary trips. Limits: settings are in memory, so after a server restart the phone sends the
+setup again (it gets the warning `AUTO_OFF`); being held still in one place for 20 minutes ends the listening; Android and
+iPhone do not let an app switch the microphone on from the background, so the app must be opened once (or a notification
+tapped) before it can listen by itself.
+
 Nothing here changes the model's weights: the "fine-tuning" is to her voice and place (thresholds and enrolled
-examples), which needs seconds, not a GPU. Audio is never saved; Chrome's speech recogniser does send audio to Google.
+examples), which needs seconds, not a GPU. Audio is never saved (her thresholds and enrolment numbers are, in `safety/tuning/`); Chrome's speech recogniser does send audio to Google.
 
 **Run it (Python 3.10-3.12 recommended):**
 ```

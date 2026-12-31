@@ -55,6 +55,11 @@ lifestyle_logs = Table("hc_lifestyle_logs", meta,
                        Column("user_id", String(40), ForeignKey("hc_users.id", ondelete="CASCADE"), index=True),
                        Column("day", Date, nullable=False), Column("data", JSON),
                        UniqueConstraint("user_id", "day"))
+fertility_signs = Table("hc_fertility_signs", meta,                 # ovulation signs she logs (Fertility)
+                        Column("id", Integer, primary_key=True, autoincrement=True),
+                        Column("user_id", String(40), ForeignKey("hc_users.id", ondelete="CASCADE"), index=True),
+                        Column("day", Date, nullable=False), Column("sign", String(30), nullable=False),
+                        UniqueConstraint("user_id", "day", "sign"))
 meta.create_all(engine)
 
 
@@ -95,7 +100,7 @@ def update_user(uid, **fields):
 
 def delete_user(uid):
     with engine.begin() as c:
-        for t in (periods, symptom_logs, pcos_screens, scans, lifestyle_logs):
+        for t in (periods, symptom_logs, pcos_screens, scans, lifestyle_logs, fertility_signs):
             c.execute(delete(t).where(t.c.user_id == uid))
         c.execute(delete(users).where(users.c.id == uid))
 
@@ -138,6 +143,27 @@ def add_symptom_day(uid, day, data): _upsert_day(symptom_logs, uid, day, data)
 def get_symptom_days(uid): return _days(symptom_logs, uid)
 def add_lifestyle_day(uid, day, data): _upsert_day(lifestyle_logs, uid, day, data)
 def get_lifestyle_days(uid): return _days(lifestyle_logs, uid)
+
+
+# ---------- ovulation signs ----------
+def add_sign(uid, day, sign):
+    t = fertility_signs
+    with engine.begin() as c:
+        if not c.execute(select(t.c.id).where(t.c.user_id == uid, t.c.day == day, t.c.sign == sign)).first():
+            c.execute(insert(t).values(user_id=uid, day=day, sign=sign))
+
+
+def delete_sign(uid, day, sign):
+    t = fertility_signs
+    with engine.begin() as c:
+        c.execute(delete(t).where(t.c.user_id == uid, t.c.day == day, t.c.sign == sign))
+
+
+def get_signs(uid):
+    t = fertility_signs
+    with engine.begin() as c:
+        return [dict(day=r.day, sign=r.sign) for r in c.execute(select(t.c.day, t.c.sign).where(t.c.user_id == uid)
+                                                                 .order_by(t.c.day, t.c.sign))]
 
 
 # ---------- PCOS screens and scans ----------

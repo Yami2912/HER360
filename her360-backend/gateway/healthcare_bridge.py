@@ -9,6 +9,7 @@ What flows where
                             (hc_users.diagnosed_pcos); a PCOS screening band is never passed as a diagnosis
   Menstrual + Fertility -> everyone : cycle_day and cycle_phase (needed by Fertility's partner sharing
                             "cycle_updates" and by Mental Health's coordinator payloads; no module computed them)
+  Sign log   -> Fertility : ovulation signs she logs (LH test, temperature rise, mucus peak) with their dates
   Profile    -> all       : reproductive_state, ONE value for every module (hc_users.reproductive_state)
 
 Two gaps found while checking the contracts, handled here instead of editing the modules:
@@ -88,12 +89,33 @@ def fertility_payload(uid, hc, menstrual_env):
         payload.update(reproductive_state="paused", last_period_date=date.today().isoformat())   # gap 1 (placeholder)
     elif not payload.get("last_period_date"):
         payload.update(last_period_date=date.today().isoformat(), previous_cycle_lengths=[])      # gap 2 (placeholder)
+    else:
+        payload.update(sign_dates(hc_db.get_signs(uid), date.fromisoformat(str(payload["last_period_date"]))))
     return payload
+
+
+SIGN_FIELD = {"lh_positive": "lh_surge_date", "temperature_rise": "bbt_rise_date", "mucus_peak": "cervical_mucus_peak_date"}
+
+
+def sign_dates(signs, last_period):
+    """This cycle's signs as Fertility's dated inputs. A positive test on several days in a row counts from its first
+    day; if a sign was logged at two separate times in the cycle, the later one is used."""
+    out = {}
+    for sign, field in SIGN_FIELD.items():
+        days = sorted(s["day"] for s in signs if s["sign"] == sign and s["day"] >= last_period)
+        if not days:
+            continue
+        k = len(days) - 1
+        while sign == "lh_positive" and k > 0 and (days[k] - days[k - 1]).days == 1:
+            k -= 1
+        out[field] = days[k].isoformat()
+    return out
 
 
 def run_fertility(payload, version=None):
     version = version or config.FERTILITY_OVULATION_VERSION
     if version == "v1":
+        payload = {k: v for k, v in payload.items() if k not in SIGN_FIELD.values()}               # v1 knows no signs
         env = ov_v1.predict_ovulation(payload)
         return env, ov_adapter_v1.to_coordinator_format(env)
     env = ov_v2.predict_ovulation_v2(payload)
@@ -118,7 +140,7 @@ def cycle_context(menstrual_env, fertility_env):
             phase = "estimated_fertile_window"
         else:
             phase = "luteal"
-        basis = "Fertility ovulation estimate range"
+        basis = "ovulation signs she logged" if fr.get("cycle_type_used") == "observed_signs" else "Fertility ovulation estimate range"
     else:
         phase, basis = "unknown", "no ovulation estimate (irregular or short history)"
     return {"cycle_day": day, "cycle_phase": phase, "phase_basis": basis, "is_estimate": True}
@@ -141,6 +163,35 @@ def cycle_overview(uid: str = Depends(current_user), fertility_version: Optional
     ctx = cycle_context(m_env, f_env)
     return {"user_id": uid, "menstrual": m_env, "fertility": f_env, "cycle_context": ctx,
             "coordinator": [m_adapter.to_coordinator_format(m_env), f_coord]}
+
+
+class SignIn(BaseModel):
+    day: date
+    sign: Literal["lh_positive", "temperature_rise", "mucus_peak"]
+
+
+@router.get("/me/fertility-signs")
+def list_signs(uid: str = Depends(current_user)):
+    """Ovulation signs she has logged, oldest first."""
+    _sync_age(uid)
+    return {"user_id": uid, "signs": hc_db.get_signs(uid)}
+
+
+@router.post("/me/fertility-signs")
+def add_sign(s: SignIn, uid: str = Depends(current_user)):
+    """Log one ovulation sign for one day. Fertility then uses it instead of the calendar for this cycle."""
+    _sync_age(uid)
+    if s.day > date.today():
+        raise HTTPException(422, "the day cannot be in the future")
+    hc_db.add_sign(uid, s.day, s.sign)
+    return {"user_id": uid, "signs": hc_db.get_signs(uid)}
+
+
+@router.delete("/me/fertility-signs")
+def remove_sign(day: date, sign: Literal["lh_positive", "temperature_rise", "mucus_peak"], uid: str = Depends(current_user)):
+    _sync_age(uid)
+    hc_db.delete_sign(uid, day, sign)
+    return {"user_id": uid, "signs": hc_db.get_signs(uid)}
 
 
 @router.get("/me/coordinator-payload")

@@ -72,3 +72,17 @@ def test_unseen_hospital_result_is_shown_first():
     assert text.startswith("On a hospital never used in training (Borna): AUROC 0.864")
     assert "catching 67% of PCOS scans" in text and "0.93" in text and "0.95" not in text
     assert describe_reliability({"metrics": {}}) == "not measured"
+
+
+def test_known_weakness_of_the_test_data_is_said_first():
+    from us_service import DEFAULT_DIR, describe_reliability
+    cfg = json.loads((pathlib.Path(DEFAULT_DIR) / "pcos_us_config.json").read_text(encoding="utf-8"))
+    assert describe_reliability(cfg).startswith("Early research result")
+
+
+def test_too_new_pytorch_is_reported_not_a_crash(model_dir, monkeypatch, capsys):
+    import torch, us_service
+    monkeypatch.delattr(torch.jit, "load")
+    monkeypatch.setattr(us_service, "_CACHE", {})
+    assert us_service.load_model(model_dir) is None
+    assert "torch<2.16" in capsys.readouterr().out

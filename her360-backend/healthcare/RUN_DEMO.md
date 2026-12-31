@@ -12,7 +12,7 @@ pip install -r requirements-demo.txt
 
 `python --version` should say 3.10 or newer. If `python` is not found, try `py` instead.
 If torch is slow to download, use the smaller CPU build:
-`pip install torch --index-url https://download.pytorch.org/whl/cpu`
+`pip install "torch<2.16" --index-url https://download.pytorch.org/whl/cpu`
 
 ## 2. Put the ultrasound model in place
 Copy `pcos_us_model.pt` (about 59 MB, from Drive: the v7 VGG16 run) into
@@ -54,9 +54,9 @@ If port 8000 is busy: `set PORT=8010` then `python run_demo.py`.
    (lower / moderate / higher) with reasons, never a percentage.
 4. **Ultrasound image**: click the 8 sample scans. They are held-out test images the model never saw; the expert
    label is shown after each check. Expect **7 of 8** agreeing: Sample 4 is a real miss, which shows
-   the model is not perfect. Say the numbers: AUROC 0.94 on unseen patients of the Borna hospital, sensitivity
-   96%, specificity 84%; 24 of 27 correct on the held-out PCOSGen test scans. Results on other clinics' machines
-   are lower: trained on PCOSGen only and tested on Borna, a hospital it never saw, the AUROC was about 0.80 (v3.2). That's why it says "screening aid".
+   the model is not perfect. Do **not** quote 0.94 or 0.86 as its
+   accuracy: in the Borna test data the polycystic scans all come from one machine and most normal scans from others, so
+   those figures partly measure the machine. Compared on one machine only, VGG16 models scored AUROC 0.66 to 0.79 (v9). That's why it says "screening aid".
 5. **Report explainer**: type 24 follicles, transvaginal. Shows PCOM met, threshold 20 (2023 guideline rec 1.4.4),
    and says PCOM alone is not PCOS. Try age 16 to show it refuses (no adolescent criteria, rec 1.4.6).
 6. **PCOS summary**: combines all three features with the guideline's "two of three" rule, to take to a doctor.

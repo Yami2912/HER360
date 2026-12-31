@@ -106,6 +106,7 @@ class Walk:
     stop_flagged: bool = False                 # one check-in per stop until she moves again
     off_route_flagged: bool = False
     rule: Optional[AlarmRule] = None           # her personal calibrated rule (live mode); None = service default
+    auto: bool = False                         # started by itself (auto_trip.py): no destination, no ETA
     trigger_note: Optional[str] = None         # internal only (e.g. which help word); never shown on her screen
 
 
@@ -144,7 +145,7 @@ class SafetyService:
             w.next_checkin_at = now + timedelta(minutes=checkin_every_min)
         if start_fix:
             self._record_fix(w, start_fix)
-        w.recent_scores = deque(maxlen=max(self.rule.n, 1))
+        w.recent_scores = deque(maxlen=max(self.rule.n, 8))
         with self._lock:
             self.walks[w.walk_id] = w
         return w
@@ -162,7 +163,7 @@ class SafetyService:
         w.last_fix = fix
         self._record_fix(w, fix)
         w = self.tick(walk_id)
-        if w.state == "active":
+        if w.state == "active" and not w.auto:
             self._check_movement(w)
         return w
 
@@ -187,7 +188,7 @@ class SafetyService:
         for s in scores:
             w.recent_scores.append(float(s))
             w.windows_scored += 1
-            above = sum(x >= r.threshold for x in w.recent_scores)
+            above = sum(x >= r.threshold for x in list(w.recent_scores)[-r.n:])   # only the last n windows vote
             now = self.clock()
             cooled = w.last_alarm_at is None or (now - w.last_alarm_at).total_seconds() >= r.refractory_s
             if above >= r.k and cooled:
@@ -260,7 +261,7 @@ class SafetyService:
             if verdict == "duress":
                 self._silent_alert(w, shown="ended")
                 return w
-            for c in w.contacts:
+            for c in [] if w.auto else w.contacts:          # contacts were never told about an automatic trip
                 w.deliveries.append(self.notifier.send(c, f"HER360: {w.display_name} has reached {w.destination_label} safely."))
             w.state, w.ended_at, w.countdown_ends_at = "ended", self.clock(), None
         return w
@@ -271,7 +272,7 @@ class SafetyService:
         now = self.clock()
         if w.state == "countdown" and w.countdown_ends_at and now >= w.countdown_ends_at:
             self._alert(w, w.countdown_reason or "sound")
-        elif w.state == "active" and now >= w.eta_at + timedelta(minutes=ETA_GRACE_MIN):
+        elif w.state == "active" and not w.auto and now >= w.eta_at + timedelta(minutes=ETA_GRACE_MIN):
             self._start_countdown(w, "eta", CHECKIN_COUNTDOWN_S)
         elif w.state == "active" and w.next_checkin_at and now >= w.next_checkin_at:
             self._start_countdown(w, "checkin", CHECKIN_REPLY_S)

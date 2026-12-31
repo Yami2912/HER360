@@ -106,3 +106,47 @@ def test_v2_post_ovulation_bbt_only_widens_further_and_warns():
     lh_span = lh_env["result"]["range_end_day"] - lh_env["result"]["range_start_day"]
     bbt_span = bbt_env["result"]["range_end_day"] - bbt_env["result"]["range_start_day"]
     assert bbt_span >= lh_span
+
+
+def _signs(today=date(2026, 11, 20), **kw):
+    p = {"user_id": "u_s", "last_period_date": date(2026, 11, 1), "previous_cycle_lengths": [52, 31, 41],
+         "cycle_regularity": "irregular", "pcos_diagnosis_status": "confirmed", **kw}
+    return predict_ovulation_v2(p, today=today)
+
+
+def test_v2_dated_lh_test_sets_the_window_not_the_calendar():
+    env = _signs(lh_surge_date=date(2026, 11, 20))
+    r = env["result"]
+    assert env["status"] == "success" and r["cycle_type_used"] == "observed_signs"
+    assert (r["range_start_date"], r["estimated_ovulation_date"], r["range_end_date"]) == ("2026-11-20", "2026-11-21", "2026-11-22")
+    assert r["confidence_label"] == "low" and r["window_passed"] is False                 # PCOS: tests are less reliable
+    assert "PCOS_SIGNS_LESS_RELIABLE" in [w["code"] for w in env["warnings"]]
+    assert to_coordinator_format_v2(env)["contributing_factors"] == ["lh_surge_positive"]
+
+
+def test_v2_temperature_rise_never_gives_a_future_window():
+    r = _signs(bbt_rise_date=date(2026, 11, 20))["result"]
+    assert r["range_end_date"] == "2026-11-20" and r["estimated_ovulation_date"] == "2026-11-19"
+
+
+def test_v2_works_with_no_cycle_history_and_regular_users_get_moderate():
+    env = _signs(previous_cycle_lengths=[], cycle_regularity="insufficient_history", pcos_diagnosis_status="unknown",
+                 lh_surge_date=date(2026, 11, 14))
+    assert env["status"] == "success" and env["data_quality"] == "limited"
+    assert env["result"]["confidence_label"] == "moderate" and env["result"]["window_passed"] is True
+
+
+def test_v2_ignores_signs_from_an_earlier_cycle_or_the_future():
+    for d in (date(2026, 10, 20), date(2026, 11, 25)):
+        assert _signs(lh_surge_date=d)["status"] == "abstained"
+
+
+def test_v2_signs_that_disagree_are_flagged():
+    env = _signs(pcos_diagnosis_status="unknown", lh_surge_date=date(2026, 11, 18), bbt_rise_date=date(2026, 11, 10))
+    assert env["result"]["confidence_label"] == "low" and "SIGNS_DISAGREE" in [w["code"] for w in env["warnings"]]
+    ok = _signs(pcos_diagnosis_status="unknown", lh_surge_date=date(2026, 11, 14), bbt_rise_date=date(2026, 11, 17))
+    assert ok["result"]["confidence_label"] == "moderate" and len(ok["result"]["signals_used"]) == 2
+
+
+def test_v2_signs_do_not_override_a_paused_state():
+    assert _signs(reproductive_state="active_pregnancy", lh_surge_date=date(2026, 11, 20))["status"] == "paused"

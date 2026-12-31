@@ -1,8 +1,10 @@
 """Shared test setup: repo root on the path, synthetic audio, and a tiny trained model folder."""
 import io
 import json
+import os
 import pathlib
 import sys
+import tempfile
 from datetime import datetime, timedelta, timezone
 
 import numpy as np
@@ -12,6 +14,8 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 from safety.ml import audio_features as AF  # noqa: E402
+
+os.environ["HER360_SAFETY_TUNING_DIR"] = tempfile.mkdtemp(prefix="her360_tuning_")   # never the real folder
 
 SR = AF.SR
 

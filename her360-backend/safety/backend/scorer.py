@@ -41,6 +41,13 @@ def melstats(w: np.ndarray) -> np.ndarray:
 AUDIOSET_DISTRESS = ("Screaming", "Yell", "Crying, sobbing", "Wail, moan", "Battle cry", "Whimper")
 
 
+# Ordinary talking, however loud. Measured 26 Dec 2026 with YAMNet on speech (normal and overdriven) and screams:
+# talking scored ~0 on every distress class, screams scored high on them and low on speech.
+AUDIOSET_TALKING = ("Speech", "Child speech, kid speaking", "Conversation", "Narration, monologue", "Shout")
+TALK_MIN, TALK_DISTRESS_MAX = 0.2, 0.05     # "talking" = speech at least this, and almost no distress heard
+SCREAM_GAIN = 3.0                           # YAMNet is cautious about "Screaming" in 1-s windows: 0.2 already counts as 0.6
+
+
 class _YamnetEmbedder:
     """Pretrained YAMNet (AudioSet). Gives our classifier its 1,024-number embedding, and its own AudioSet scores."""
     def __init__(self) -> None:
@@ -50,6 +57,8 @@ class _YamnetEmbedder:
         self.tf, self.model = tf, hub.load("https://tfhub.dev/google/yamnet/1")
         self.names = [r["display_name"] for r in csv.DictReader(open(self.model.class_map_path().numpy().decode()))]
         self.distress_idx = [self.names.index(c) for c in AUDIOSET_DISTRESS if c in self.names]
+        self.talking_idx = [self.names.index(c) for c in AUDIOSET_TALKING if c in self.names]
+        self.scream_idx = self.names.index("Screaming")
 
     def run(self, windows):
         """-> (embeddings (n, 1024) of the loudness-normalised windows, AudioSet scores (n, 521) of the raw windows)."""
@@ -62,6 +71,10 @@ class _YamnetEmbedder:
 
     def __call__(self, windows) -> np.ndarray:
         return self.run(windows)[0]
+
+
+def is_talking(speech: np.ndarray, distress: np.ndarray) -> np.ndarray:
+    return (np.asarray(speech) >= TALK_MIN) & (np.asarray(distress) < TALK_DISTRESS_MAX)
 
 
 class AudioScorer:
@@ -128,7 +141,11 @@ class AudioScorer:
             s2 = probs[:, [self.classes.index(k) for k in self.distress]].sum(axis=1)
             out["general"] = s2 if self.method == "stage 2 only" else (s1 if self.method == "stage 1 only"
                                                                          else np.where(s1 >= self.t1, s2, 0.0))
-            out["audioset"] = sc[:, self.embedder.distress_idx].max(axis=1)
+            distress = sc[:, self.embedder.distress_idx].max(axis=1)
+            # loud talking is not a scream: our own model's score does not count on windows YAMNet hears as only talking
+            out["talking"] = is_talking(sc[:, self.embedder.talking_idx].max(axis=1), distress)
+            out["general"] = np.where(out["talking"], 0.0, out["general"])
+            out["audioset"] = np.maximum(distress, np.minimum(1.0, SCREAM_GAIN * sc[:, self.embedder.scream_idx]))
             out["emb"] = emb
             out["label"] = [self.embedder.names[i] for i in sc.argmax(axis=1)]
             out["class_probs"] = probs
@@ -140,6 +157,11 @@ class AudioScorer:
         if "audioset" in out:
             out["audioset"] = np.where(q, 0.0, out["audioset"])
         return out
+
+    @property
+    def hears_talking(self) -> bool:
+        """True when YAMNet is loaded, so loud talking can be told apart from screams."""
+        return isinstance(getattr(self, "embedder", None), _YamnetEmbedder)
 
     def _score_v3(self, w) -> np.ndarray:
         s1 = self.s1.predict_proba(AF.batch_features(w, "mfcc_plus", normalize=True))[:, 1]
@@ -170,7 +192,8 @@ class AudioScorer:
 
     def info(self) -> Dict:
         d = {"model": self.model_name, "model_version": self.version, "budget_per_hour": self.budget_per_hour,
-             "rule": self.rule.to_dict(), "quick_run": self.config.get("quick_run", False)}
+             "rule": self.rule.to_dict(), "quick_run": self.config.get("quick_run", False),
+             "can_tell_talking_from_screams": self.hears_talking}
         if self.config.get("version") == "v3":
             d["stage1_threshold"] = self.t1
             if self.note:

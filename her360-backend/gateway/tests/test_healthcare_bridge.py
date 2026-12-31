@@ -110,3 +110,30 @@ def test_every_module_uses_the_same_database(client):
     from gateway.accounts import engine
     tables = set(inspect(engine).get_table_names())
     assert {"her360_users", "hc_users", "hc_periods", "mh_checkins", "mh_support_plans", "partner_connections"} <= tables
+
+
+def test_logged_ovulation_signs_give_a_window_where_the_calendar_cannot(client, user):
+    """Irregular cycles + diagnosed PCOS: Fertility abstained and there was nowhere to enter the signs it asked for."""
+    uid, H = user
+    _log(client, uid, H, _dates([29, 45, 33, 52, 31]))
+    client.post(f"/healthcare/users/{uid}/diagnosed", json=dict(diagnosed=True), headers=H)
+    assert _overview(client, H)["fertility"]["status"] == "abstained"
+    d = lambda n: (T - timedelta(days=n)).isoformat()
+    for n in (30, 1, 0):                                     # one from an earlier cycle, then two positive days in a row
+        assert client.post("/integrated/me/fertility-signs", json=dict(day=d(n), sign="lh_positive"), headers=H).status_code == 200
+    o = _overview(client, H)
+    r = o["fertility"]["result"]
+    assert o["fertility"]["status"] == "success" and r["cycle_type_used"] == "observed_signs"
+    assert r["range_start_date"] == d(1) and r["range_end_date"] == d(-1)      # counted from the first positive day
+    assert o["cycle_context"]["cycle_phase"] == "estimated_fertile_window"
+    for n in (1, 0):
+        client.delete(f"/integrated/me/fertility-signs?day={d(n)}&sign=lh_positive", headers=H)
+    assert _overview(client, H)["fertility"]["status"] == "abstained"
+
+
+def test_ovulation_signs_are_private_and_validated(client, user):
+    uid, H = user
+    tomorrow = (T + timedelta(days=1)).isoformat()
+    assert client.post("/integrated/me/fertility-signs", json=dict(day=tomorrow, sign="lh_positive"), headers=H).status_code == 422
+    assert client.post("/integrated/me/fertility-signs", json=dict(day=T.isoformat(), sign="guess"), headers=H).status_code == 422
+    assert client.get("/integrated/me/fertility-signs").status_code == 401

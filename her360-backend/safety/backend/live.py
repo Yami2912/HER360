@@ -15,10 +15,15 @@ setting. On a real walk (and in a live demo) we can do better, the way Face ID e
 4. Help words: the phone/browser's speech recogniser sends what it heard; "help", "bachao", "chhodo", "save me" and
    similar start the same cancellable countdown.
 
-Nothing here stores audio. Only scores, a few embeddings of her own enrolment clips, and thresholds are kept.
+Nothing here stores audio. Only scores, a few embeddings of her own enrolment clips, and thresholds are kept. They are
+saved in safety/tuning/ on the server (never in git), so a restart does not undo her tuning; "Reset my tuning" deletes them.
 """
 from __future__ import annotations
 
+import hashlib
+import json
+import os
+import pathlib
 import re
 import unicodedata
 from dataclasses import dataclass, field
@@ -42,8 +47,13 @@ HELP_WORDS = [
     "help", "help me", "save me", "somebody help", "someone help", "stop it", "leave me", "let me go", "police",
     "bachao", "bachaao", "bacha lo", "bachalo", "chhodo", "chodo", "chhod do", "chod do", "mujhe chhodo",
     "koi hai", "madad", "vachva", "vachava", "sodun dya", "sod",
-    "बचाओ", "बचाव", "बचा लो", "छोड़ो", "छोड़ दो", "मुझे छोड़ो", "कोई है", "मदद", "पुलिस", "वाचवा", "सोडा",
+    "बचाओ", "बचाव", "बचा लो", "छोड़ो", "छोड़ दो", "मुझे छोड़ो", "कोई है", "मदद", "पुलिस", "वाचवा",
+    # "help" said in English while the recogniser is set to Hindi or Marathi comes back in Devanagari
+    "हेल्प", "हेल्प मी", "सेव मी",
+    # Marathi: help, let me go, police
+    "मदत", "मदत करा", "मला सोडा", "सोडा मला", "मला सोड", "सोड मला", "सोडून द्या", "पोलीस", "पोलिस", "madat", "mala soda",
 ]
+ONLY_ALONE = {"सोडा"}        # also means soda water: counts only when it is all she says ("सोडा! सोडा!")
 
 
 def _norm(text: str) -> str:
@@ -57,6 +67,9 @@ _HELP_PATTERNS = sorted({_norm(h) for h in HELP_WORDS}, key=len, reverse=True)
 
 def match_help_words(text: str) -> Optional[str]:
     """The help phrase found in recognised speech, or None. Whole words only ("helpful" does not count)."""
+    words = _norm(text).split()
+    if words and set(words) <= {_norm(w) for w in ONLY_ALONE}:
+        return words[0]
     t = f" {_norm(text)} "
     for h in _HELP_PATTERNS:
         if h == "sod":
@@ -103,9 +116,54 @@ class LiveDetector:
     def __init__(self, scorer) -> None:
         self.scorer = scorer
         self.profiles: Dict[str, PersonalProfile] = {}
+        # Without YAMNet nothing here can tell loud talking from a scream, so the stricter rule that the notebook
+        # calibrated on everyday audio is used instead of the live default, and tuning can only make it stricter.
+        calibrated = getattr(scorer, "rule", None)
+        self.strict = calibrated is not None and not getattr(scorer, "hears_talking", False)
+        self.base_rule: AlarmRule = calibrated if self.strict else DEFAULT_RULE
 
     def profile(self, user_id: str) -> PersonalProfile:
-        return self.profiles.setdefault(user_id, PersonalProfile(user_id))
+        if user_id not in self.profiles:
+            self.profiles[user_id] = self._load(user_id) or PersonalProfile(user_id, rule=self.base_rule)
+        return self.profiles[user_id]
+
+    # ---------- her tuning survives a restart (numbers only, never audio) ----------
+    def _file(self, user_id: str) -> pathlib.Path:
+        d = pathlib.Path(os.environ.get("HER360_SAFETY_TUNING_DIR") or pathlib.Path(__file__).resolve().parents[1] / "tuning")
+        return d / (hashlib.sha256(user_id.encode()).hexdigest()[:32] + ".npz")
+
+    def _detector_id(self) -> str:
+        """Tuning only fits the detector it was made with (another model gives other scores)."""
+        return f"{getattr(self.scorer, 'version', type(self.scorer).__name__)}|talking={not self.strict}|2"
+
+    def _save(self, p: PersonalProfile) -> None:
+        arrays = {k: getattr(p, k) for k in ("bg_embs", "emb_mu", "emb_sd") if getattr(p, k) is not None}
+        if p.scream_embs:
+            arrays["scream_embs"] = np.stack(p.scream_embs)
+        keep = ("bg_seconds", "bg_max_score", "bg_rms", "bg_false_alarms", "sim_floor", "min_centroid_hz", "min_general",
+                "bg_level", "scream_peaks")
+        meta = {"detector": self._detector_id(), "rule": p.rule.to_dict(), **{k: getattr(p, k) for k in keep}}
+        try:
+            f = self._file(p.user_id)
+            f.parent.mkdir(parents=True, exist_ok=True)
+            tmp = f.with_name(f.stem + ".tmp.npz")
+            np.savez_compressed(tmp, meta=np.array(json.dumps(meta)), **arrays)
+            os.replace(tmp, f)
+        except OSError:
+            pass                                        # tuning still works until the next restart
+
+    def _load(self, user_id: str) -> Optional[PersonalProfile]:
+        try:
+            with np.load(self._file(user_id), allow_pickle=False) as z:
+                meta = json.loads(str(z["meta"]))
+                if meta.pop("detector") != self._detector_id():
+                    return None
+                p = PersonalProfile(user_id, rule=AlarmRule(**meta.pop("rule")), **meta)
+                p.bg_embs, p.emb_mu, p.emb_sd = (z[k] if k in z.files else None for k in ("bg_embs", "emb_mu", "emb_sd"))
+                p.scream_embs = list(z["scream_embs"]) if "scream_embs" in z.files else []
+                return p
+        except (OSError, ValueError, KeyError, TypeError):
+            return None
 
     # ---------- scoring ----------
     def _personal(self, p: PersonalProfile, a: Dict) -> np.ndarray:
@@ -121,6 +179,8 @@ class LiveDetector:
             score = np.where(a["centroid"] >= CENTROID_RATIO * p.min_centroid_hz, score, 0.0)
         if p.min_general is not None:                   # and the general detector must partly agree
             score = np.where(np.asarray(a["general"]) >= GENERAL_RATIO * p.min_general, score, 0.0)
+        if "talking" in a:                              # her own loud talking is not her scream
+            score = np.where(a["talking"], 0.0, score)
         return np.where(a["quiet"], 0.0, score)
 
     def score(self, user_id: str, y: np.ndarray) -> Dict:
@@ -133,7 +193,7 @@ class LiveDetector:
         combined = np.maximum.reduce([general, audioset, personal])
         top = int(np.argmax(combined)) if len(combined) else 0
         return {"combined": combined, "general": general, "audioset": audioset, "personal": personal,
-                "labels": a.get("label"), "emb": a.get("emb"), "rms": a["rms"], "quiet": a["quiet"],
+                "talking": a.get("talking"), "labels": a.get("label"), "emb": a.get("emb"), "rms": a["rms"], "quiet": a["quiet"],
                 "centroid": a.get("centroid"),
                 "peak": {"combined": float(combined.max()) if len(combined) else 0.0,
                          "general": float(general.max()) if len(general) else 0.0,
@@ -159,20 +219,23 @@ class LiveDetector:
         p.bg_level = float(np.quantile(comb, 0.995)) if len(comb) else 0.0
         self._set_threshold(p)
         p.bg_false_alarms = len(alarm_times(comb, p.rule))
+        self._save(p)
         return p.to_dict()
 
-    @staticmethod
-    def _set_threshold(p: PersonalProfile) -> None:
+    def _set_threshold(self, p: PersonalProfile) -> None:
         """Above the background by MARGIN; once screams are enrolled, halfway between background and her weakest
         enrolled scream (so loud non-scream sounds that only the general model half-likes do not reach it)."""
         if p.bg_level is None:
-            thr = DEFAULT_RULE.threshold
+            thr = self.base_rule.threshold
         else:
             thr = p.bg_level + MARGIN
             if p.scream_peaks:
                 thr = max(thr, (p.bg_level + min(p.scream_peaks)) / 2)
         thr = float(np.clip(thr, MIN_THRESHOLD, MAX_THRESHOLD))
-        p.rule = AlarmRule(threshold=thr, k=DEFAULT_RULE.k, n=DEFAULT_RULE.n, refractory_s=DEFAULT_RULE.refractory_s)
+        b = self.base_rule
+        if self.strict:
+            thr = max(thr, b.threshold)
+        p.rule = AlarmRule(threshold=thr, k=b.k, n=b.n, refractory_s=b.refractory_s)
 
     def enroll_scream(self, user_id: str, y: np.ndarray) -> Dict:
         """One recording of her scream (1-5 s). Keeps the two loudest windows' embeddings and reports whether the
@@ -198,11 +261,13 @@ class LiveDetector:
         if loud:
             p.scream_peaks.append(float(min(again["combined"][i] for i in loud)))
             self._set_threshold(p)
+        self._save(p)
         return {**p.to_dict(), "enrolled": True, "would_trigger": self._would_trigger(p, again["combined"]),
                 "peak": again["peak"]}
 
     def reset(self, user_id: str) -> Dict:
         self.profiles.pop(user_id, None)
+        self._file(user_id).unlink(missing_ok=True)
         return self.profile(user_id).to_dict()
 
     def _update_sim_floor(self, p: PersonalProfile) -> None:

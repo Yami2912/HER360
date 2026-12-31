@@ -8,6 +8,7 @@ Routes
   /mental-health/...        Mental Health (healthcare/fertility/backend/app/routes/mental_health.py), unchanged
   /mental-health/me/psychiatrists/nearby   psychiatrist finder (gateway/mental_health_bridge.py)
   /partner/...              Fertility partner sharing (healthcare/fertility/backend/app/routes/partner.py), unchanged
+                            + /partner/dashboard and /partner/transparency (gateway/partner_bridge.py)
   /integrated/...           connections between the Healthcare modules (gateway/healthcare_bridge.py)
                             + /integrated/me/all-modules: every module's Coordinator result in one call
   /finance/...              Finance (Flask, its own server) through the gateway (gateway/finance_bridge.py)
@@ -31,6 +32,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from gateway import accounts, links, healthcare_bridge, finance_bridge, career_bridge, services  # noqa: F401
+from gateway import partner_bridge                                      # partner dashboard + guarded reminders
 from gateway import mental_health_bridge                                # psychiatrist finder (route was missing)
 from gateway import safety_bridge                                       # Safety module (feature/safety), unchanged
 from gateway import demo_pages                                          # /demo pages for the review
@@ -46,7 +48,7 @@ LOGIN_REQUIRED = ("/healthcare/users", "/mental-health", "/partner", "/integrate
 # open to everyone, even without an account: someone in trouble must reach help and helplines without logging in
 PUBLIC = ("/safety/health", "/safety/helplines", "/safety/help/", "/safety/f4/")
 # paths that carry a user id: it must be the logged-in user's own id
-OWN_ID = re.compile(r"^/(?:healthcare/users|mental-health/trends|safety/contacts|safety/context|safety/personal)/([^/]+)")
+OWN_ID = re.compile(r"^/(?:healthcare/users|mental-health/trends|safety/contacts|safety/context|safety/personal|safety/auto)/([^/]+)")
 # Safety: a walk belongs to one user; these requests carry user_id in their JSON body
 SAFETY_WALK = re.compile(r"^/safety/walk/([^/]+)(?:/|$)")
 SAFETY_BODY_USER = ("/safety/walk/start", "/safety/sos")
@@ -100,6 +102,7 @@ def create_app() -> FastAPI:
     app.include_router(healthcare_user_router)
     app.include_router(mental_health_bridge.router)                # before Yami's router, so /me/... is matched here
     app.include_router(mental_health_router)
+    app.include_router(partner_bridge.router)                      # before Yami's router: it guards two of her routes
     app.include_router(partner_router)
     app.include_router(healthcare_bridge.router)
     app.include_router(finance_bridge.router)

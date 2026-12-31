@@ -52,6 +52,9 @@ def load_model(model_dir=None):
     if not (os.path.exists(cfg_p) and os.path.exists(mod_p)):
         return None
     import torch
+    if not hasattr(torch.jit, "load"):                      # removed in PyTorch 2.16
+        print(f"Ultrasound model not loaded: PyTorch {torch.__version__} is too new. Run: pip install \"torch<2.16\"")
+        return None
     model = torch.jit.load(mod_p, map_location="cpu").eval()
     cfg = json.load(open(cfg_p))
     _CACHE[model_dir] = (model, cfg)
@@ -76,6 +79,8 @@ def describe_reliability(cfg):
     if not parts:
         return "not measured"
     text = ". ".join(parts)
+    if cfg.get("reliability_caution"):                       # a known weakness of the test itself is said first
+        text = cfg["reliability_caution"] + ". " + text
     if not unseen and "borna" in cfg.get("trained_on", ""):
         text += ". Results for scans from other clinics may be lower"
     return text

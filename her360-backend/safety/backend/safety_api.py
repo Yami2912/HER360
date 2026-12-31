@@ -19,10 +19,12 @@ import numpy as np
 from fastapi import APIRouter, Body, File, Form, Query, UploadFile
 from fastapi.responses import HTMLResponse
 
+from .auto_trip import AutoTrips
 from .drivers import EmergencyNumberBlocked, StubNotifier, is_emergency_number
 from .help_content import HELPLINES, REPORT_GUIDES, f4_takedown_notice, f4_triage, image_abuse_steps, report_steps
 from .live import LiveDetector, match_help_words
 from .schemas import (
+    AutoModeRequest,
     ContactsRequest,
     GeoFix,
     ImageAbuseTriageRequest,
@@ -72,7 +74,7 @@ def reset(model_dir: Optional[str] = None, clock=None) -> SafetyService:
     """Used by tests and the demo to start clean (optionally with another model folder or a fake clock)."""
     global _scorer, _scorer_error, SERVICE, _live
     _scorer, _scorer_error, _live = None, None, None
-    TAILS.clear()
+    TAILS.clear(); AUTO.guards.clear()
     if model_dir:
         os.environ["HER360_SAFETY_MODEL_DIR"] = model_dir
     NOTIFIER.outbox.clear(); NOTIFIER.messages.clear(); CONTACTS.clear()
@@ -83,6 +85,7 @@ def reset(model_dir: Optional[str] = None, clock=None) -> SafetyService:
 
 
 SERVICE = SafetyService(NOTIFIER)
+AUTO = AutoTrips(lambda: SERVICE)
 CONTACTS: dict = {}          # user_id -> saved trusted contacts (memory for the demo; PostgreSQL in the team backend)
 
 
@@ -136,6 +139,10 @@ def _contacts_for(user_id: str, given):
     return list(given) if given else list(CONTACTS.get(user_id, []))
 
 
+AUTO.contacts_for = lambda uid: _contacts_for(uid, None)
+AUTO.can_listen = lambda: get_scorer() is not None
+
+
 def _no_contacts(feature: str, user_id: str):
     return envelope(feature, "insufficient_data", "insufficient", {}, [Warning_(
         code="NO_CONTACTS", message="Add at least one trusted contact first (PUT /safety/contacts/{user_id}).")], user_id)
@@ -178,6 +185,53 @@ def walk_start(req: WalkStartRequest):
     warnings = [] if (sc or not req.listen_audio) else [
         Warning_(code="AUDIO_OFF", message="Sound detection is unavailable; the walk uses the arrival check only.")]
     return _walk_env(w, warnings=warnings)
+
+
+# ---------- automatic mode: she sets it up once, trips start and end by themselves ----------
+def _auto_env(user_id: str, warnings=None):
+    g = AUTO.guards.get(user_id)
+    w = AUTO.trip(g) if g else None
+    return envelope("safety_auto", "success", "sufficient", {
+        "automatic": g is not None, "travelling": w is not None,
+        "listen": bool(w and w.state == "active" and w.listen_audio),      # the phone keeps the microphone off otherwise
+        "safe_places": len(g.safe_places) if g else 0, "pin_required": bool(g and g.pin_hash),
+        "walk": walk_view(w, SERVICE) if w else None}, warnings, user_id)
+
+
+@router.put("/auto/{user_id}")
+def auto_on(user_id: str, req: AutoModeRequest):
+    """One-time setup. After this the phone only sends its location; walks start and end by themselves."""
+    if not _contacts_for(user_id, None):
+        return _no_contacts("safety_auto", user_id)
+    try:
+        AUTO.turn_on(user_id, req.display_name, req.safe_places, req.safety_pin, req.duress_pin, req.checkin_every_min)
+    except ValueError as e:
+        code = "AUTO_ALREADY_ON" if user_id in AUTO.guards else "BAD_PIN_SETUP"
+        return envelope("safety_auto", "error", "not_applicable", {}, [Warning_(code=code, message=str(e))], user_id)
+    return _auto_env(user_id)
+
+
+@router.get("/auto/{user_id}")
+def auto_status(user_id: str):
+    return _auto_env(user_id)
+
+
+@router.post("/auto/{user_id}/location")
+def auto_location(user_id: str, fix: GeoFix):
+    """The phone's background location. Starts a walk when she travels, ends it when she is back or settled."""
+    g = AUTO.guards.get(user_id)
+    if g is None:
+        return _auto_env(user_id, [Warning_(code="AUTO_OFF", message="Automatic mode is off. Send the setup again.")])
+    AUTO.on_fix(g, fix)
+    return _auto_env(user_id)
+
+
+@router.post("/auto/{user_id}/off")
+def auto_off(user_id: str, body: Optional[PinRequest] = Body(default=None)):
+    """Turn automatic mode off. Needs her safety PIN if she set one, so nobody else can switch it off."""
+    if not AUTO.turn_off(user_id, _pin(body)):
+        return _auto_env(user_id, [Warning_(code="PIN_WRONG", message="That PIN did not match.")])
+    return _auto_env(user_id)
 
 
 @router.get("/walk/{walk_id}")

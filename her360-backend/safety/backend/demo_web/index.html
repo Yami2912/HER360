@@ -79,7 +79,19 @@
   </section>
 
   <section class="card">
-    <h2>3 · Walk</h2>
+    <h2>3 · Automatic mode</h2>
+    <p class="small">Set it up once. When you travel, Walk With Me starts by itself; when you are back or settled, it stops. Nothing is listened to in between.</p>
+    <div class="status" id="autoState" style="font-size:20px">Off</div>
+    <div class="small" id="autoInfo"></div>
+    <button id="autoBtn">Turn on automatic mode (I am at a safe place now)</button>
+    <input id="autoPin" inputmode="numeric" placeholder="PIN (if you set one)" style="display:none;margin-top:10px">
+    <button id="simGo" class="secondary" disabled>Demo: simulate leaving</button>
+    <button id="simBack" class="secondary" disabled>Demo: simulate arriving back</button>
+    <p class="small">The demo buttons send made-up locations, because a laptop on a table does not travel. A phone sends its real location.</p>
+  </section>
+
+  <section class="card">
+    <h2>4 · Walk</h2>
     <div class="status" id="state">Not walking</div>
     <div class="meter"><div id="mfill"></div><span class="thr" id="mthr" style="left:60%"></span></div>
     <div class="small">Danger score (line = your alarm threshold) · <span id="mlabel">–</span></div>
@@ -88,7 +100,7 @@
       <span>AudioSet scream</span><div class="b"><div id="baud"></div></div><span id="vaud">–</span>
       <span>Your voice</span><div class="b"><div id="bper"></div></div><span id="vper">–</span>
     </div>
-    <div style="margin-top:8px"><span class="small">Heard: </span><span class="transcript" id="heard"></span></div>
+    <div style="margin-top:8px"><span class="pill" id="hwState">Help words: off</span> <span class="small">Heard: </span><span class="transcript" id="heard"></span></div>
     <button id="startBtn">Start walk with me</button>
     <button id="homeBtn" class="secondary" disabled>I'm home</button>
     <button id="sosBtn" class="danger" disabled>SOS now</button>
@@ -203,14 +215,19 @@ function render(v) {
   if (s === "ended" || s === "alerted") stopWalk(false);
 }
 
+const sentPhrases = new Set();
 async function loadInfo() {
   const r = await api("/health"), m = r.audio_model;
   $("modelinfo").textContent = m ? `Detector: ${m.model} · tuned for ${m.budget_per_hour} false alarms/h${m.note ? " · " + m.note : ""}`
                                  : "Detector NOT loaded: " + r.audio_model_error;
+  if (m && m.can_tell_talking_from_screams === false) {
+    $("modelinfo").innerHTML += "<br><b style='color:var(--bad)'>YAMNet is not loaded, so loud talking cannot be told apart from screams. A stricter rule is used. Install TensorFlow and restart with internet on.</b>";
+    log("WARNING: YAMNet not loaded, detection is weaker");
+  }
 }
 
 $("bgBtn").onclick = async () => {
-  await mic(); $("bgBtn").disabled = true;
+  await mic(); await ctx.resume(); $("bgBtn").disabled = true;
   for (let i = 30; i > 0; i -= 5) { $("calib").textContent = `Recording background… ${i}s left (stay quiet, normal room noise is fine)`; if (i === 30) var p = record(30); await new Promise(r => setTimeout(r, 5000)); }
   const y = await p;
   const fd = new FormData(); fd.append("file", wav16(y), "bg.wav");
@@ -233,7 +250,7 @@ $("bgFile").onchange = async e => {
   log("background calibrated from file " + f.name);
 };
 $("scBtn").onclick = async () => {
-  await mic(); $("scBtn").disabled = true;
+  await mic(); await ctx.resume(); $("scBtn").disabled = true;
   for (const n of [3, 2, 1]) { $("calib").textContent = `Scream in ${n}…`; await new Promise(r => setTimeout(r, 700)); }
   $("calib").textContent = "SCREAM NOW (3 s)";
   const y = await record(3);
@@ -247,7 +264,7 @@ $("scBtn").onclick = async () => {
 };
 $("rsBtn").onclick = async () => { await api(`/personal/${encodeURIComponent($("uid").value)}`, { method: "DELETE" }); $("calib").textContent = "Tuning reset."; };
 $("practiceBtn").onclick = async () => {
-  await mic();
+  await mic(); await ctx.resume();
   if (mode === "practice") { mode = null; $("practiceBtn").textContent = "Practice meter (no walk)"; $("state").textContent = "Not walking"; return; }
   if (mode === "walk") return;
   mode = "practice"; buf = []; $("practiceBtn").textContent = "Stop practice"; log("practice meter on");
@@ -255,21 +272,91 @@ $("practiceBtn").onclick = async () => {
 
 function startSpeech() {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SR) { log("speech recogniser not available in this browser (use Chrome) — help words off"); return; }
-  recognizer = new SR(); recognizer.lang = $("lang").value; recognizer.continuous = true; recognizer.interimResults = true;
-  let lastSent = "";
-  recognizer.onresult = e => {
-    const res = e.results[e.results.length - 1], text = res[0].transcript.trim();
-    $("heard").textContent = text;
-    if (walkId && text && text !== lastSent) { lastSent = text; api(`/walk/${walkId}/speech`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text }) }).then(r => render(r.result)); }
+  const show = (t, bad) => { $("hwState").textContent = "Help words: " + t; $("hwState").style.color = bad ? "var(--bad)" : ""; };
+  if (!SR) { show("not available, use Chrome", true); log("speech recogniser not available in this browser (use Chrome): help words off"); return; }
+  if (recognizer) return;
+  const me = recognizer = new SR(); let session = 0, wait = 300;
+  me.lang = $("lang").value; me.continuous = true; me.interimResults = true; me.maxAlternatives = 3;
+  sentPhrases.clear();
+  me.onstart = () => { session++; show("on (" + me.lang + ")"); };
+  me.onresult = e => {
+    wait = 300;
+    for (let i = e.resultIndex; i < e.results.length; i++) {        // every new phrase, and what else it may have been
+      const res = e.results[i], texts = [...res].map(a => a.transcript.trim()).filter(Boolean);
+      if (texts.length) $("heard").textContent = texts[0];
+      for (const text of texts) {
+        const key = session + "/" + i + "/" + text;                 // the same words said again are a new phrase
+        if (!walkId || sentPhrases.has(key)) continue;
+        sentPhrases.add(key);
+        api(`/walk/${walkId}/speech`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: text.slice(-500) }) }).then(r => render(r.result)).catch(() => {});
+      }
+    }
   };
-  recognizer.onend = () => { if (mode === "walk") try { recognizer.start(); } catch (e) {} };
-  recognizer.onerror = e => log("speech: " + e.error);
-  try { recognizer.start(); log("listening for help words (" + recognizer.lang + ")"); } catch (e) {}
+  me.onend = () => setTimeout(() => { if (recognizer === me && mode === "walk") try { me.start(); } catch (e) {} }, wait);
+  me.onerror = e => {
+    if (e.error === "no-speech" || e.error === "aborted") return;     // normal silence: it restarts
+    wait = 3000;
+    show(e.error === "network" ? "OFF, needs internet" : "OFF (" + e.error + ")", true); log("speech: " + e.error);
+  };
+  try { me.start(); log("listening for help words (" + me.lang + ")"); } catch (e) {}
 }
 
+// ---------- automatic mode ----------
+let auto = false, sim = null, simTimer = null, homeFix = null;
+const put = (path, body, method = "POST") => api(path, { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+const hereNow = () => new Promise(res => navigator.geolocation ? navigator.geolocation.getCurrentPosition(
+  p => res({ lat: p.coords.latitude, lon: p.coords.longitude }), () => res(null), { timeout: 8000, maximumAge: 60000 }) : res(null));
+function showAuto(v) {
+  auto = !!v.automatic;
+  $("autoState").textContent = !auto ? "Off" : v.travelling ? "Travelling · listening" : "On · not travelling, not listening";
+  $("autoBtn").textContent = auto ? "Turn off automatic mode" : "Turn on automatic mode (I am at a safe place now)";
+  $("autoPin").style.display = auto && v.pin_required ? "block" : "none";
+  $("simGo").disabled = $("simBack").disabled = !auto;
+}
+async function sendAutoFix(f) {
+  const r = await put(`/auto/${encodeURIComponent($("uid").value)}/location`, f); if (!r.result) return;
+  showAuto(r.result);
+  const w = r.result.walk;
+  if (w && w.state === "active" && walkId !== w.walk_id) {            // a trip started by itself
+    walkId = w.walk_id; mode = "walk"; buf = []; $("alerted").style.display = "none"; $("startBtn").disabled = true;
+    if (ctx) ctx.resume();
+    log("travel detected: Walk With Me started by itself"); render(w); startSpeech(); poll();
+  } else if (w) render(w);
+}
+function stopAuto() { clearInterval(simTimer); simTimer = null; sim = null; if (ctx && !walkId) ctx.suspend(); }
+$("autoBtn").onclick = async () => {
+  const uid = encodeURIComponent($("uid").value);
+  if (auto) {
+    const r = await put(`/auto/${uid}/off`, $("autoPin").value ? { pin: $("autoPin").value } : {});
+    $("autoInfo").textContent = (r.warnings[0] || {}).message || ""; $("autoPin").value = "";
+    if (r.result && !r.result.automatic) { stopAuto(); if (walkId) { stopWalk(); $("state").textContent = "Walk ended"; $("homeBtn").disabled = $("sosBtn").disabled = true; } }
+    if (r.result) showAuto(r.result);
+    return;
+  }
+  await mic(); if (mode !== "walk") ctx.suspend();                     // permission is asked once, now
+  const c = await put(`/contacts/${uid}`, { contacts: [{ name: $("cname").value, phone: $("cphone").value }] }, "PUT");
+  if (c.status !== "success") { log("contact refused: " + (c.warnings[0] || {}).message); return; }
+  homeFix = await hereNow() || { lat: 19.0330, lon: 73.0297 };
+  const body = { display_name: $("uname").value, safe_places: [homeFix] };
+  if ($("pin").value) body.safety_pin = $("pin").value;
+  if ($("dpin").value) body.duress_pin = $("dpin").value;
+  const r = await put(`/auto/${uid}`, body, "PUT");
+  $("autoInfo").textContent = (r.warnings[0] || {}).message || "This place is saved as safe.";
+  if (r.status === "success") { showAuto(r.result); await sendAutoFix(homeFix); log("automatic mode on"); }
+  else if ((r.warnings[0] || {}).code === "AUTO_ALREADY_ON") showAuto((await api(`/auto/${uid}`)).result);
+};
+function simulate(step) {
+  clearInterval(simTimer);
+  const go = () => { sim = step(sim || homeFix); sendAutoFix({ lat: sim.lat, lon: sim.lon, accuracy_m: 10 }); };
+  go(); simTimer = setInterval(go, 3000);
+}
+$("simGo").onclick = () => { log("demo: simulated travel"); simulate(p => ({ lat: p.lat + 0.0009, lon: p.lon })); };          // 100 m every 3 s
+$("simBack").onclick = () => { log("demo: simulated arrival at the safe place (ends after 1 minute)"); simulate(() => homeFix); };
+if (navigator.geolocation) navigator.geolocation.watchPosition(p => { if (auto && !simTimer) sendAutoFix({ lat: p.coords.latitude,
+  lon: p.coords.longitude, accuracy_m: p.coords.accuracy }); }, () => {}, { enableHighAccuracy: true });
+
 $("startBtn").onclick = async () => {
-  await mic();
+  await mic(); await ctx.resume();
   const uid = $("uid").value;
   const c = await api(`/contacts/${encodeURIComponent(uid)}`, { method: "PUT", headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ contacts: [{ name: $("cname").value, phone: $("cphone").value }] }) });
@@ -287,8 +374,9 @@ $("startBtn").onclick = async () => {
 };
 async function poll() { while (walkId) { const r = await api(`/walk/${walkId}`); render(r.result); await new Promise(r => setTimeout(r, 1000)); } }
 function stopWalk(reset = true) {
-  mode = null; if (recognizer) { try { recognizer.onend = null; recognizer.stop(); } catch (e) {} recognizer = null; }
-  $("startBtn").disabled = false; if (reset) walkId = null; else setTimeout(() => (walkId = null), 1500);
+  mode = null; if (recognizer) { try { recognizer.onend = null; recognizer.stop(); } catch (e) {} recognizer = null; $("hwState").textContent = "Help words: off"; }
+  if (auto && ctx) ctx.suspend();
+  $("startBtn").disabled = false; if (reset) walkId = null; else { const old = walkId; setTimeout(() => { if (walkId === old) walkId = null; }, 1500); };
 }
 const pinBody = () => ($("cpin").value ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pin: $("cpin").value }) } : { method: "POST" });
 $("cancelBtn").onclick = async () => { const r = await api(`/walk/${walkId}/cancel`, pinBody()); render(r.result); $("cpin").value = ""; log("cancel pressed"); };

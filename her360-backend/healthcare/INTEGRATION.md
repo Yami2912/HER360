@@ -40,7 +40,7 @@ app.include_router(healthcare_user_router)   # /healthcare/users/...
 ```
 
 Install: `pip install -r HER360-Healthcare-ML/requirements-demo.txt` (CPU torch is enough;
-`pip install torch --index-url https://download.pytorch.org/whl/cpu` for the small build).
+`pip install "torch<2.16" --index-url https://download.pytorch.org/whl/cpu` for the small build).
 
 ### Environment variables
 
@@ -149,5 +149,9 @@ ResNet-50 (0.921) in the same setting. The v7 files are now the app model. To sw
 - Screening aids only, not diagnoses; all guidance needs clinical review before release.
 - Cycle model: trained on women aged 21–43 (FedCycleData, not Indian); refuses for irregular cycles by design.
 - PCOS questionnaire: one Kerala hospital sample (541 patients), nobody under 20 (ages 16–19 scored as 20).
-- Ultrasound: VGG16 app model 0.864 AUROC on a hospital never seen in training (v6, 5 seeds); R1 was picked after
-  seeing those results, so this figure is slightly optimistic. The cut-off may need re-setting for a new hospital. Not used within 8 years of the first period (guideline rule).
+- Ultrasound, **read first** (v9 notebook): the Borna figures below and in section 6 are partly inflated. All 113 polycystic
+  Borna scans come from one machine, but only 10 of the 38 normal ones do. On that machine alone, 12 VGG16 settings scored mean
+  AUROC 0.66-0.79 (only 10 normal scans, so uncertain). The app text now says this first (`reliability_caution` in the config).
+- Ultrasound: VGG16 app model setting 0.838 mean AUROC on a hospital never seen in training (10 runs, range 0.676-0.915):
+  v6 gave 0.864 +/- 0.006 and its repeat in v8 gave 0.812 +/- 0.095, so single runs vary a lot. The setting was picked after
+  seeing the v6 results, so the figure is optimistic. In v8, MobileNetV2 scored 0.880 +/- 0.024; the app model is not changed yet. The cut-off may need re-setting for a new hospital. Not used within 8 years of the first period (guideline rule).

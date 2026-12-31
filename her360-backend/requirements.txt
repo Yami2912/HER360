@@ -12,7 +12,8 @@ scipy
 scikit-learn
 opencv-python-headless
 Pillow
-torch
+# not 2.16 or newer: it removed torch.jit.load, which opens the ultrasound model
+torch>=2.2,<2.16
 torchvision
 httpx
 requests

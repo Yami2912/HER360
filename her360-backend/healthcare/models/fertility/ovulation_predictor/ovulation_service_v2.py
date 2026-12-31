@@ -68,6 +68,57 @@ def _classify_signals(req: OvulationRequestV2):
     return pre_ovulation, post_ovulation
 
 
+# Days from a dated sign to ovulation: (earliest, most likely, latest). Rules, not a trained model; for clinical review.
+#   LH test: ovulation about 16-48 hours after the surge starts (HealthLink BC, "Find Your Ovulation Day").
+#   Temperature: rises about a day after ovulation, so ovulation has already happened (same source).
+#   Mucus: clear and stretchy up to the day of ovulation, then changes (same source); widened by the project.
+SIGN_WINDOWS = {
+    "lh_surge_positive": ("lh_surge_date", 0, 1, 2),
+    "bbt_rise_detected": ("bbt_rise_date", -2, -1, 0),
+    "cervical_mucus_peak": ("cervical_mucus_peak_date", -2, 0, 2),
+}
+SIGNS_VERSION = "ovulation-signs-rules-v1"
+
+
+def _dated_signs(req, today):
+    """Dated signs seen in the current cycle, most informative first. Older or future dates are ignored."""
+    out = []
+    for name, (field, lo, mid, hi) in SIGN_WINDOWS.items():
+        d = getattr(req, field)
+        if d is not None and req.last_period_date <= d <= today:
+            out.append((name, d + timedelta(days=lo), d + timedelta(days=mid), d + timedelta(days=hi)))
+    return out
+
+
+def _estimate_from_signs(req, signs, today, lengths):
+    """Window from what she observed, used instead of the calendar. Works for irregular cycles and PCOS."""
+    name, lo, mid, hi = signs[0]
+    lo = max(lo, req.last_period_date)
+    warnings, conf = [], "moderate"
+    if any(l > hi or h < lo for _, l, _, h in signs[1:]):
+        conf = "low"
+        warnings.append(WarningV2(code="SIGNS_DISAGREE", message=(
+            "The signs you logged point to different days, so this window is uncertain. Check the dates you entered.")))
+    if name == "cervical_mucus_peak":
+        conf = "low"
+    if req.pcos_diagnosis_status == "confirmed":
+        conf = "low"
+        warnings.append(WarningV2(code="PCOS_SIGNS_LESS_RELIABLE", message=(
+            "With PCOS an ovulation test can be positive without ovulation. A later temperature rise makes it more likely "
+            "that ovulation happened; a doctor can confirm it.")))
+    passed = hi < today
+    if passed:
+        warnings.append(WarningV2(code="WINDOW_PASSED", message="By these signs, the ovulation window of this cycle has passed."))
+    warnings.append(WarningV2(code="ESTIMATE_ONLY", message="This is an estimate, not proof of ovulation and not contraception."))
+    day = lambda d: (d - req.last_period_date).days + 1
+    return _envelope("success", "sufficient" if len(lengths) >= N_LAGS else "limited", user_id=req.user_id, warnings=warnings,
+                     result=OvulationResultV2(
+                         estimated_ovulation_day=day(max(mid, lo)), estimated_ovulation_date=max(mid, lo),
+                         range_start_day=day(lo), range_end_day=day(hi), range_start_date=lo, range_end_date=hi,
+                         window_passed=passed, signals_used=[s[0] for s in signs], cycle_type_used="observed_signs",
+                         confidence_label=conf, model_version=SIGNS_VERSION))
+
+
 def predict_ovulation_v2(payload, artefact=None, today=None):
     """Confidence-gated ovulation estimation with pre/post-ovulation signal handling."""
     artefact = artefact or load_artefact()
@@ -120,6 +171,12 @@ def predict_ovulation_v2(payload, artefact=None, today=None):
             )
         )
     lengths = valid[-N_LAGS:]
+
+    signs = _dated_signs(req, today)
+    if signs:                                        # what she observed this cycle beats a calendar average
+        env = _estimate_from_signs(req, signs, today, lengths)
+        env["warnings"] = [w.model_dump() for w in warnings] + env["warnings"]
+        return env
 
     if req.pcos_diagnosis_status == "confirmed":
         warnings.append(

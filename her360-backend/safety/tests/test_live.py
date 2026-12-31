@@ -7,7 +7,7 @@ import soundfile as sf
 from fastapi.testclient import TestClient
 
 from safety.backend import safety_api
-from safety.backend.live import DEFAULT_RULE, LiveDetector, match_help_words
+from safety.backend.live import LiveDetector, match_help_words
 from safety.backend.safety_app import app
 from safety.ml import audio_features as AF
 
@@ -80,7 +80,7 @@ def test_live_audio_chunks_and_personal_routes(api):
     for _ in range(3):
         r = api.post(f"/safety/walk/{wid}/audio", files={"file": ("c.wav", wav(tone(300, 1, 0.02)), "audio/wav")}).json()
     assert r["result"]["state"] == "active" and "live" in r["result"]
-    assert r["result"]["live"]["vote"] == f"{DEFAULT_RULE.k}/{DEFAULT_RULE.n}"
+    assert r["result"]["live"]["vote"] == "3/4"      # no YAMNet here: the model's own calibrated rule
     assert len(safety_api.TAILS[wid]) == SR // 2
     short = api.post("/safety/personal/lv2/background", files={"file": ("b.wav", wav(tone(300, 3, 0.02)), "audio/wav")}).json()
     assert short["warnings"][0]["code"] == "TOO_SHORT"
@@ -103,3 +103,46 @@ def test_background_from_phone_format_and_long_file(api, tmp_path):
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-c:a", "aac", str(m4a)], check=True)
     r = api.post("/safety/personal/lv3/background", files={"file": ("walk.m4a", m4a.read_bytes(), "audio/mp4")}).json()
     assert r["status"] == "success" and r["result"]["background_seconds"] == 600.0
+
+
+@pytest.mark.parametrize("text,hit", [("help help", True), ("हेल्प हेल्प", True), ("मदत करा", True), ("सोडा सोडा", True),
+                                      ("मला सोडा", True), ("एक सोडा पाणी द्या", False), ("he helped me", False)])
+def test_help_words_hindi_marathi(text, hit):
+    assert bool(match_help_words(text)) is hit
+
+
+def test_same_help_word_works_again_after_cancel(api):
+    wid = _walk(api, "again")
+    for _ in range(3):
+        assert api.post(f"/safety/walk/{wid}/speech", json={"text": "help help"}).json()["result"]["state"] == "countdown"
+        assert api.post(f"/safety/walk/{wid}/cancel").json()["result"]["state"] == "active"
+
+
+def test_talking_is_not_a_scream():
+    from safety.backend.scorer import is_talking
+    # speech, distress: loud talking; scream; scream while people talk; street
+    assert is_talking([0.9, 0.05, 0.7, 0.05], [0.01, 0.7, 0.3, 0.0]).tolist() == [True, False, False, False]
+
+    class Talk(FakeScorer):
+        hears_talking = True
+        def analyze(self, y):
+            a = super().analyze(y); n = len(a["general"])
+            return {**a, "talking": np.ones(n, bool), "general": np.zeros(n)}
+    live = LiveDetector(Talk())
+    live.enroll_scream("t", tone(2000, 3, amp=0.5))
+    assert live.score("t", tone(2000, 2, amp=0.5))["peak"]["personal"] == 0.0
+
+
+def test_tuning_survives_restart_and_reset_deletes_it():
+    a = LiveDetector(FakeScorer())
+    a.calibrate_background("keep", tone(300, 30, amp=0.02)); a.enroll_scream("keep", tone(2000, 3, amp=0.5))
+    b = LiveDetector(FakeScorer())                                   # the server restarted
+    assert b.profile("keep").to_dict() == a.profile("keep").to_dict()
+    y = tone(2050, 2, amp=0.5, seed=3)
+    assert np.allclose(b.score("keep", y)["combined"], a.score("keep", y)["combined"])
+
+    class Other(FakeScorer):
+        version = "another model"
+    assert not LiveDetector(Other()).profile("keep").scream_embs     # tuning of another detector is not reused
+    b.reset("keep")
+    assert not LiveDetector(FakeScorer()).profile("keep").scream_embs

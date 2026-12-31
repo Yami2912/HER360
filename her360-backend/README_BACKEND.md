@@ -9,6 +9,7 @@ her360-backend/
 │   ├── accounts.py            signup / login (one account for every module)
 │   ├── links.py               which Finance profile / Career number belongs to which account
 │   ├── healthcare_bridge.py   Menstrual ↔ Fertility ↔ PCOS ↔ Mental Health
+│   ├── partner_bridge.py      partner dashboard, sharing overview, guarded reminders
 │   ├── finance_bridge.py      /finance/... routes
 │   ├── career_bridge.py       /career/... routes
 │   ├── cross_module.py        what Healthcare, Finance and Career tell each other
@@ -68,6 +69,8 @@ Set `HER360_DEMO=1` to see the messages SOS would send on the Safety pages (nobo
 
 Model files are not in Git (too large); get them from the team's shared drive:
 - `pcos_us_model.pt` → `healthcare/models/pcos_ultrasound/deploy/`
+- `feature_c_vocal_model.pt` → `career/backend/models/` (Bhoomika's video interview check; also on the `feature/career` branch under
+  the same folder). Without it only the video interview check is unavailable.
 - `alarm_config.json`, `stage1_rf.joblib`, `stage2_lr.joblib` → `safety/models/` (directly, not in a subfolder)
 
 Without them everything still runs; the ultrasound check and the Walk With Me detector say the model is not loaded.
